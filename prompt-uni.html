@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Prompt Engineering — Gestión Administrativa UNI</title>
+
+  <!-- Fuente Inter de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de paleta institucional UNI -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            uni: {
+              burgundy: '#0F6B4F',
+              burgundyDark: '#0A4D38',
+              burgundyLight: '#ECF7F3',
+              slate: '#0E2A47',
+              bg: '#F3F6F4',
+              gold: '#C5A059',
+              goldLight: '#FCF8EE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Transiciones sutiles para paneles dinámicos y toast */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  
+    /* Barra de navegación global del curso */
+    .coursenav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#0e1714;border-bottom:1px solid #2a3d34;font:700 12px/1.2 Inter,system-ui,sans-serif}
+    .coursenav a{color:#cfe0d7;text-decoration:none;border:1px solid #2a3d34;border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .15s,color .15s}
+    .coursenav a:hover{background:#193129;color:#fff}
+    .coursenav a[aria-current=page]{background:#0f6b4f;color:#fff;border-color:#4fd1a1}
+  </style>
+</head>
+<body class="bg-uni-bg text-uni-slate font-sans antialiased selection:bg-uni-burgundy selection:text-white overflow-x-hidden">
+  <nav class="coursenav" aria-label="Navegación del curso">
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia de la IA</a>
+    <a href="aprende.html">Aprende IA</a>
+    <a href="prompts.html">Arte del Prompt</a>
+    <a href="agentes.html">Agentes de Código</a>
+    <a href="markdown.html">Markdown &amp; Pandoc</a>
+    <a href="codigos-imagen.html">Códigos de Imagen IA</a>
+    <a href="diagramas.html">Diagramas con IA</a>
+    <a href="word-copilot.html">Word + Copilot</a>
+    <a href="gestion.html">Gestión universitaria</a>
+    <a href="directorio.html">Directorio</a>
+    <a href="prompt-uni.html" aria-current="page">Prompt UNI</a>
+    <a href="documentos-uni.html">Taller Documentos</a>
+    <a href="sesion4-analisis.html">Sesión 4: Datos IA</a>
+  </nav>
+
+
+  <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Identidad Institucional -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-uni-burgundy flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-uni-burgundyDark transition-colors border-b-2 border-uni-gold">
+            UNI
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold text-uni-slate">Prompt Engineering</span>
+            <span class="block text-xs text-slate-500 font-medium">Gestión Administrativa</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+          <a href="#anatomia" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            1. R-C-T-F-R
+          </a>
+          <a href="#tecnicas" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            2. Técnicas
+          </a>
+          <a href="#plantillas" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            3. Plantillas
+          </a>
+          <a href="#plantillas-oficiales" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            4. Formatos .docx
+          </a>
+          <a href="#constructor" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-uni-burgundy text-white hover:bg-uni-burgundyDark shadow-sm transition-colors">
+            5. Constructor
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-uni-burgundy focus:outline-none focus:ring-2 focus:ring-uni-burgundy"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#anatomia" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">1. Marco R-C-T-F-R</a>
+      <a href="#tecnicas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">2. Las 4 Técnicas Clave</a>
+      <a href="#plantillas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">3. Plantillas Maestras</a>
+      <a href="#plantillas-oficiales" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">4. Prompts con Plantillas Oficiales</a>
+      <a href="#constructor" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-uni-burgundy text-white text-center mt-2">5. Constructor Interactivo</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO INSTITUCIONAL ==================== -->
+  <section id="inicio" class="relative bg-gradient-to-br from-uni-burgundy via-uni-burgundyDark to-uni-slate text-white overflow-hidden">
+    <!-- Detalle decorativo sutil -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C59B27 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-uni-gold/40 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-uni-gold"></span>
+          DESARROLLO GLOBAL · Escuela de Gestión Pública | UNI
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          Guía Interactiva de Prompt Engineering
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+          Aprende a redactar <strong class="text-white">oficios, memorandos, cartas e informes</strong> con precisión institucional aplicando el marco <span class="text-amber-300 font-semibold">R-C-T-F-R</span> y las cuatro técnicas esenciales de Inteligencia Artificial.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#anatomia" class="px-5 py-3 rounded-xl bg-uni-gold text-uni-slate font-bold text-sm hover:bg-amber-400 transition-colors shadow-md inline-flex items-center gap-2">
+            Explorar el Marco R-C-T-F-R
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#plantillas-oficiales" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-uni-gold/50 text-amber-200 font-semibold text-sm transition-colors inline-flex items-center gap-2">
+            Prompts con Plantillas .docx
+          </a>
+          <a href="#constructor" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors inline-flex items-center gap-2">
+            Ir al Constructor
+          </a>
+          <a href="plantillas/Plantilla_Oficio_Adaptada.docx" download class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition-colors shadow-md inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Descargar Plantilla Oficio (.docx)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- ==================== SECCIÓN 1: ANATOMÍA R-C-T-F-R ==================== -->
+    <section id="anatomia" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 1 · Fundamentos
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Anatomía del Prompt: El Marco R-C-T-F-R
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Haz clic en cada componente para ver su descripción y un ejemplo universitario.
+        </p>
+      </div>
+
+      <!-- 5 Tarjetas Interactivas en Fila -->
+      <div id="rctfr-buttons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-6" role="tablist" aria-label="Componentes del marco R-C-T-F-R">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Panel de Detalle Dinámico -->
+      <div id="rctfr-detail-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 transition-all">
+        <!-- Contenido dinámico inyectado por JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: LAS 4 TÉCNICAS CLAVE ==================== -->
+    <section id="tecnicas" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 2 · Estrategias de Redacción
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Las 4 Técnicas Clave aplicadas a Documentos de la UNI
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          El marco R-C-T-F-R es el <strong>esqueleto</strong> del prompt; estas cuatro técnicas son la <strong>estrategia</strong> según el tipo de documento que necesites redactar.
+        </p>
+      </div>
+
+      <!-- Selector de Pestañas -->
+      <div id="technique-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist" aria-label="Técnicas de Prompt Engineering">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Contenido de la Pestaña Activa -->
+      <div id="technique-content" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Guía Rápida de Escritorio -->
+      <div class="bg-uni-slate text-white rounded-2xl p-6 sm:p-7 shadow-md border-t-4 border-uni-gold">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-8 h-8 rounded-lg bg-uni-gold/20 text-amber-300 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold">Guía rápida: ¿Qué técnica elijo en mi escritorio?</h3>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 hover:border-uni-gold/60 transition-colors">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Si el documento es rápido</span>
+            <p class="text-sm font-bold text-white mt-1">Usa Zero-Shot</p>
+            <p class="text-xs text-slate-300 mt-1">Ideal para memorandos y avisos operativos directos.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 hover:border-uni-gold/60 transition-colors">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Si quieres copiar formato</span>
+            <p class="text-sm font-bold text-white mt-1">Usa Few-Shot</p>
+            <p class="text-xs text-slate-300 mt-1">Ideal para cartas y respuestas estandarizadas.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 hover:border-uni-gold/60 transition-colors">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Si analiza datos o reglas</span>
+            <p class="text-sm font-bold text-white mt-1">Usa Chain-of-Thought</p>
+            <p class="text-xs text-slate-300 mt-1">Ideal para informes técnicos, plazos y observaciones.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-4 border border-white/10 hover:border-uni-gold/60 transition-colors">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Si va a una autoridad</span>
+            <p class="text-sm font-bold text-white mt-1">Usa Role Prompting</p>
+            <p class="text-xs text-slate-300 mt-1">Ideal para oficios formales de alto protocolo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: PLANTILLAS MAESTRAS ==================== -->
+    <section id="plantillas" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 3 · Biblioteca Lista para Usar
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Plantillas Maestras Reutilizables por Documento
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Copia cualquiera de estas plantillas y reemplaza los textos resaltados entre <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 font-semibold text-xs">[CORCHETES]</span>, o cárgalas directamente en el constructor.
+        </p>
+      </div>
+
+      <!-- Cuadrícula de 4 Tarjetas -->
+      <div id="templates-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 4: PROMPTS CON PLANTILLAS OFICIALES ==================== -->
+    <section id="plantillas-oficiales" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 4 · Formatos Institucionales (.docx / Texto Base)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Prompts con Plantillas Oficiales de la UNI
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Aprende a indicarle a la IA que redacte <strong>respetando estrictamente</strong> el membrete, la numeración y las secciones oficiales de tus documentos institucionales.
+        </p>
+      </div>
+
+      <!-- Banner Explicativo: Flujo en 3 Pasos -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-7 mb-8 border-t-4 border-t-uni-burgundy">
+        <div class="flex items-center gap-2.5 mb-5">
+          <span class="w-8 h-8 rounded-lg bg-uni-burgundyLight text-uni-burgundy flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </span>
+          <h3 class="text-base sm:text-lg font-extrabold text-uni-slate">Flujo de trabajo en 3 pasos para usar tus plantillas oficiales</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-uni-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <h4 class="text-sm font-bold text-uni-slate">Adjunta o pega la plantilla</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Sube tu archivo <code class="px-1 py-0.5 bg-white border border-slate-200 rounded font-semibold">.docx</code> oficial al chat o pega su estructura de texto entre comillas triples (<code class="font-semibold">"""..."""</code>).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-uni-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <h4 class="text-sm font-bold text-uni-slate">Refuerza F y R</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                En <strong>Formato (F)</strong> ordena usar la plantilla tal cual y en <strong>Restricciones (R)</strong> prohíbe alterar membretes, códigos o secciones.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex items-start gap-3">
+            <span class="w-7 h-7 rounded-full bg-uni-gold text-uni-slate font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <h4 class="text-sm font-bold text-uni-slate">Completa y revisa (80/20)</h4>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Reemplaza los datos entre <span class="px-1 py-0.5 bg-amber-100 text-amber-900 rounded font-semibold">[corchetes]</span>, verifica fechas y correlativos antes de imprimir o firmar.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Descarga Directa de Plantilla Oficial (.docx) -->
+      <div class="bg-gradient-to-r from-uni-slate to-uni-burgundyDark text-white rounded-2xl p-5 sm:p-6 mb-8 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-uni-gold">
+        <div class="flex items-start gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-white/15 border border-white/20 flex items-center justify-center shrink-0 text-amber-300 font-extrabold text-xs">.DOCX</div>
+          <div>
+            <p class="text-xs uppercase tracking-wider text-emerald-200 font-bold">Material descargable para esta práctica</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Plantilla_Oficio_Adaptada.docx</h3>
+            <p class="text-xs sm:text-sm text-slate-200 mt-0.5">Descarga la plantilla oficial en Word para subirla junto a tu prompt R-C-T-F-R y practicar en vivo.</p>
+          </div>
+        </div>
+        <a href="plantillas/Plantilla_Oficio_Adaptada.docx" download class="shrink-0 px-5 py-3 rounded-xl bg-uni-gold hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-sm transition-colors inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Descargar plantilla (.docx)
+        </a>
+      </div>
+
+      <!-- Selector de Pestañas para los 4 Casos con Plantilla Oficial -->
+      <div id="official-template-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6" role="tablist" aria-label="Casos de prompts con plantillas oficiales">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+
+      <!-- Panel Activo: Prompt R-C-T-F-R + Vista Paralela de Plantilla Oficial -->
+      <div id="official-template-content" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 5: CONSTRUCTOR INTERACTIVO ==================== -->
+    <section id="constructor" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 5 · Laboratorio Práctico
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Constructor Interactivo de Prompts (R-C-T-F-R)
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Arma tu propio prompt paso a paso, carga una plantilla base o adjunta el texto de tu formato oficial de la UNI para ensamblar el prompt completo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna Izquierda: Botones Rápidos + 5 Campos Editables + Plantilla Opcional -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+          <div class="space-y-3">
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Cargar ejemplo base (sin plantilla):
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadTemplateIntoBuilder('oficio')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white text-uni-slate transition-colors">
+                  Oficio
+                </button>
+                <button type="button" onclick="loadTemplateIntoBuilder('memorando')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white text-uni-slate transition-colors">
+                  Memorando
+                </button>
+                <button type="button" onclick="loadTemplateIntoBuilder('carta')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white text-uni-slate transition-colors">
+                  Carta
+                </button>
+                <button type="button" onclick="loadTemplateIntoBuilder('informe')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white text-uni-slate transition-colors">
+                  Informe
+                </button>
+                <button type="button" onclick="clearBuilder()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors ml-auto">
+                  Limpiar campos
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block text-xs font-bold uppercase tracking-wider text-uni-burgundy mb-2">
+                Cargar ejemplo con plantilla oficial (.docx / texto):
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="loadOfficialIntoBuilder('oficio-navidad')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uni-goldLight hover:bg-uni-gold text-amber-950 border border-amber-300 transition-colors">
+                  Oficio Navidad FIIS + Plantilla
+                </button>
+                <button type="button" onclick="loadOfficialIntoBuilder('memorando-sistema')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uni-goldLight hover:bg-uni-gold text-amber-950 border border-amber-300 transition-colors">
+                  Memorando + Plantilla
+                </button>
+                <button type="button" onclick="loadOfficialIntoBuilder('carta-proveedor')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uni-goldLight hover:bg-uni-gold text-amber-950 border border-amber-300 transition-colors">
+                  Carta Proveedor + Plantilla
+                </button>
+                <button type="button" onclick="loadOfficialIntoBuilder('informe-expedientes')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uni-goldLight hover:bg-uni-gold text-amber-950 border border-amber-300 transition-colors">
+                  Informe Técnico + Plantilla
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <hr class="border-slate-100" />
+
+          <!-- Campos R-C-T-F-R -->
+          <div class="space-y-4">
+            <!-- R: Rol -->
+            <div>
+              <label for="input-rol" class="flex items-center gap-2 text-sm font-bold text-uni-slate mb-1.5">
+                <span class="w-6 h-6 rounded-md bg-rose-100 text-uni-burgundy flex items-center justify-center text-xs font-extrabold">R</span>
+                Rol <span class="text-xs font-normal text-slate-500">(¿Quién es la IA?)</span>
+              </label>
+              <textarea
+                id="input-rol"
+                rows="2"
+                placeholder="Ej. Actúa como un especialista senior en redacción administrativa de la UNI..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              ></textarea>
+            </div>
+
+            <!-- C: Contexto -->
+            <div>
+              <label for="input-contexto" class="flex items-center gap-2 text-sm font-bold text-uni-slate mb-1.5">
+                <span class="w-6 h-6 rounded-md bg-blue-100 text-blue-800 flex items-center justify-center text-xs font-extrabold">C</span>
+                Contexto <span class="text-xs font-normal text-slate-500">(¿Cuál es la situación?)</span>
+              </label>
+              <textarea
+                id="input-contexto"
+                rows="2"
+                placeholder="Ej. Trabajo en la Facultad de Ingeniería Mecánica y necesitamos coordinar..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              ></textarea>
+            </div>
+
+            <!-- T: Tarea -->
+            <div>
+              <label for="input-tarea" class="flex items-center gap-2 text-sm font-bold text-uni-slate mb-1.5">
+                <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-extrabold">T</span>
+                Tarea <span class="text-xs font-normal text-slate-500">(¿Qué debe hacer?)</span>
+              </label>
+              <textarea
+                id="input-tarea"
+                rows="2"
+                placeholder="Ej. Redacta un Oficio formal solicitando..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              ></textarea>
+            </div>
+
+            <!-- F: Formato -->
+            <div>
+              <label for="input-formato" class="flex items-center gap-2 text-sm font-bold text-uni-slate mb-1.5">
+                <span class="w-6 h-6 rounded-md bg-amber-100 text-amber-800 flex items-center justify-center text-xs font-extrabold">F</span>
+                Formato <span class="text-xs font-normal text-slate-500">(¿Cómo debe presentarse?)</span>
+              </label>
+              <textarea
+                id="input-formato"
+                rows="2"
+                placeholder="Ej. Estructura oficial de oficio peruano, máximo 3 párrafos..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              ></textarea>
+            </div>
+
+            <!-- R: Restricciones -->
+            <div>
+              <label for="input-restricciones" class="flex items-center gap-2 text-sm font-bold text-uni-slate mb-1.5">
+                <span class="w-6 h-6 rounded-md bg-purple-100 text-purple-800 flex items-center justify-center text-xs font-extrabold">R</span>
+                Restricciones <span class="text-xs font-normal text-slate-500">(¿Qué NO debe hacer?)</span>
+              </label>
+              <textarea
+                id="input-restricciones"
+                rows="2"
+                placeholder="Ej. No inventes números de expediente ni fechas; usa [COMPLETAR]..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              ></textarea>
+            </div>
+
+            <!-- Nuevo Bloque Opcional: Plantilla Oficial -->
+            <div class="pt-3 border-t border-slate-200">
+              <div class="flex items-center justify-between gap-3 mb-2">
+                <label for="toggle-official-template" class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    id="toggle-official-template"
+                    type="checkbox"
+                    class="w-4 h-4 rounded border-slate-300 text-uni-burgundy focus:ring-uni-burgundy cursor-pointer"
+                  />
+                  <span class="text-sm font-bold text-uni-slate">
+                    Incluir texto de tu plantilla oficial <span class="text-xs font-normal text-slate-500">(opcional)</span>
+                  </span>
+                </label>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-uni-goldLight text-amber-900 border border-amber-200">
+                  Formato .docx
+                </span>
+              </div>
+
+              <div id="official-template-input-wrapper" class="hidden space-y-2 mt-2">
+                <p class="text-xs text-slate-500">
+                  Pega aquí el texto base de tu plantilla (membrete, encabezados, bloques de firma). El constructor lo anexará automáticamente entre comillas triples con la instrucción de respeto estricto.
+                </p>
+                <textarea
+                  id="input-official-template"
+                  rows="5"
+                  placeholder="UNIVERSIDAD NACIONAL DE INGENIERÍA&#10;FACULTAD DE...&#10;OFICIO N.° [____]-2026-...&#10;Asunto: [Escriba el asunto]..."
+                  class="w-full rounded-xl border border-amber-300 bg-amber-50/40 px-3.5 py-2.5 text-xs font-mono text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Vista Previa en Tiempo Real + Progreso -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 bg-uni-slate text-white rounded-2xl shadow-lg p-5 sm:p-7 space-y-5 border-t-4 border-uni-gold">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+              <svg class="w-5 h-5 text-uni-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Vista Previa del Prompt
+            </h3>
+            <div class="flex items-center gap-1.5">
+              <span id="builder-template-badge" class="hidden px-2 py-0.5 rounded-full text-[11px] font-bold bg-uni-gold/20 text-amber-200 border border-uni-gold/40">
+                + Plantilla
+              </span>
+              <span id="builder-counter-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/10 text-amber-300">
+                0/5 listos
+              </span>
+            </div>
+          </div>
+
+          <!-- Barra de Progreso -->
+          <div>
+            <div class="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span id="builder-status-text">0/5 componentes R-C-T-F-R listos</span>
+              <span id="builder-percent">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-700 rounded-full overflow-hidden">
+              <div id="builder-progress-bar" class="h-full bg-uni-gold transition-all duration-300 rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Área de Vista Previa -->
+          <div id="builder-preview" class="bg-slate-900/80 border border-slate-700 rounded-xl p-4 min-h-[260px] max-h-[420px] overflow-y-auto text-sm leading-relaxed text-slate-200 whitespace-pre-wrap font-normal">
+            <span class="text-slate-400 italic">Empieza a escribir en los campos de la izquierda o haz clic en un botón de ejemplo rápido para ensamblar tu prompt en tiempo real...</span>
+          </div>
+
+          <!-- Botón Copiar Prompt -->
+          <button
+            id="copy-builder-btn"
+            type="button"
+            onclick="copyBuilderPrompt()"
+            class="w-full py-3.5 px-5 rounded-xl bg-uni-gold hover:bg-amber-400 text-uni-slate font-extrabold text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-[0.99]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            Copiar Prompt Ensamblado
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+
+      <!-- Recuadro Regla de Oro 80/20 -->
+      <div class="bg-uni-burgundyLight border-l-4 border-uni-burgundy rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-12 h-12 rounded-xl bg-uni-burgundy text-white flex items-center justify-center shrink-0 font-extrabold text-sm shadow-sm">
+          80/20
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-uni-burgundy mb-1">
+            Regla de Oro 80/20 en la Gestión Pública
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            La Inteligencia Artificial genera el <strong>80% del borrador</strong> en segundos, pero el <strong>20% final</strong> (verificar datos, normativa vigente de la UNI y firma) siempre es responsabilidad del servidor público.
+          </p>
+        </div>
+      </div>
+
+      <!-- Recordatorio de Seguridad -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5">
+        <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <p class="text-sm text-amber-900 leading-relaxed">
+          <strong>Recordatorio de Seguridad de Datos:</strong> Nunca subas DNIs, sueldos, contraseñas, teléfonos privados ni expedientes reservados o confidenciales a herramientas públicas de IA. Anonimiza siempre los datos sensibles usando <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">[CORCHETES]</code> antes de enviar tu prompt o plantilla.
+        </p>
+      </div>
+
+      <!-- Créditos institucionales -->
+      <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="font-medium">Guía Interactiva de Prompt Engineering — Gestión Administrativa UNI</p>
+        <p><strong class="text-slate-700">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-uni-slate text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 max-w-xs sm:max-w-sm"
+  >
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+    </span>
+    <span id="toast-message" class="text-sm font-medium">¡Prompt copiado al portapapeles!</span>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 1. DATOS DEL MARCO R-C-T-F-R (SECCIÓN 1)
+    // =========================================================================
+    const rctfrData = [
+      {
+        id: 'rol',
+        letter: 'R',
+        name: 'Rol',
+        question: '¿Quién es la IA?',
+        description: 'Define el perfil profesional y el nivel de experiencia que debe asumir la IA para usar el vocabulario correcto.',
+        example: 'Actúa como un especialista senior en gestión pública y redacción administrativa de la UNI.',
+        badgeColor: 'bg-rose-100 text-uni-burgundy border-rose-200'
+      },
+      {
+        id: 'contexto',
+        letter: 'C',
+        name: 'Contexto',
+        question: '¿Cuál es la situación?',
+        description: 'Explica el escenario, quién envía el documento, quién lo recibe y por qué motivo.',
+        example: 'El laboratorio de cómputo de la FIIS necesita mantenimiento preventivo antes del inicio del ciclo 2026-2.',
+        badgeColor: 'bg-blue-100 text-blue-800 border-blue-200'
+      },
+      {
+        id: 'tarea',
+        letter: 'T',
+        name: 'Tarea',
+        question: '¿Qué debe hacer?',
+        description: 'Indica la acción exacta y el tipo de documento que necesitas generar.',
+        example: 'Redacta un oficio solicitando la programación del servicio a la Oficina de Servicios Generales.',
+        badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-200'
+      },
+      {
+        id: 'formato',
+        letter: 'F',
+        name: 'Formato',
+        question: '¿Cómo debe presentarse?',
+        description: 'Especifica la estructura visual, extensión, tono y secciones obligatorias del documento.',
+        example: 'Usa la estructura formal de oficio peruano (Número, A, De, Asunto, Referencia, Cuerpo en 3 párrafos, Despedida). Máximo 1 página.',
+        badgeColor: 'bg-amber-100 text-amber-800 border-amber-200'
+      },
+      {
+        id: 'restricciones',
+        letter: 'R',
+        name: 'Restricciones',
+        question: '¿Qué NO debe hacer?',
+        description: 'Pone límites para evitar errores, datos inventados o tonos inadecuados.',
+        example: 'No inventes números de expediente ni fechas; deja espacios entre [corchetes] para completarlos. Evita lenguaje coloquial.',
+        badgeColor: 'bg-purple-100 text-purple-800 border-purple-200'
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATOS DE LAS 4 TÉCNICAS CLAVE (SECCIÓN 2)
+    // =========================================================================
+    const techniquesData = [
+      {
+        id: 'zero-shot',
+        tabTitle: 'Zero-Shot',
+        docType: 'Memorando',
+        fullTitle: 'Zero-Shot + Memorando',
+        why: 'El memorando es directo y cotidiano; no necesitas darle ejemplos previos ni análisis complejos. Basta con una instrucción clara a la primera.',
+        parts: [
+          { tag: 'R - Rol', color: 'rose', text: 'Actúa como jefe de la Unidad de Servicios Generales de la UNI.' },
+          { tag: 'C - Contexto', color: 'blue', text: 'Este sábado 29 de noviembre se cortará el fluido eléctrico en el Pabellón Central de 8:00 a. m. a 1:00 p. m. por mantenimiento preventivo de tableros.' },
+          { tag: 'T - Tarea — Técnica Zero-Shot', color: 'emerald', text: 'Redacta directamente un Memorando dirigido a las oficinas administrativas del pabellón informando el corte y pidiendo desconectar equipos de cómputo el viernes antes de retirarse.' },
+          { tag: 'F - Formato', color: 'amber', text: 'Estructura de memorando (A, De, Asunto, Fecha y cuerpo de 2 párrafos cortos).' },
+          { tag: 'R - Restricciones', color: 'purple', text: 'No uses lenguaje excesivamente protocolar ni inventes nombres de jefes; usa [COMPLETAR].' }
+        ]
+      },
+      {
+        id: 'few-shot',
+        tabTitle: 'Few-Shot',
+        docType: 'Carta',
+        fullTitle: 'Few-Shot + Carta',
+        why: 'Cuando respondes a estudiantes, egresados o proveedores, necesitas que todas las cartas de tu oficina suenen igual. Al darle 1 o 2 ejemplos previos, la IA clona el estilo exacto de tu área.',
+        parts: [
+          { tag: 'R - Rol', color: 'rose', text: 'Actúa como coordinador de atención al usuario de la Facultad de Ingeniería Eléctrica y Electrónica (FIEE-UNI).' },
+          { tag: 'C - Contexto', color: 'blue', text: 'Debo responder por carta a un egresado que solicitó un duplicado de constancia de egresado, pero adjuntó un comprobante de pago ilegible.' },
+          { tag: 'T - Tarea — Técnica Few-Shot', color: 'emerald', text: 'Redacta una Carta formal respondiendo al egresado, imitando exactamente el tono, la brevedad y la estructura de este ejemplo previo:\nEjemplo modelo: "Estimado Sr. [Nombre]: En atención a su solicitud de fecha [Fecha], le informamos que para continuar con el trámite de certificado de estudios es indispensable presentar el formulario F-02 debidamente firmado. Agradeceremos subsanar esta observación en un plazo de 3 días hábiles por Mesa de Partes virtual. Atentamente, [Oficina]."' },
+          { tag: 'F - Formato', color: 'amber', text: 'Carta breve de 1 solo párrafo, con fecha, destinatario, asunto y cierre igual al modelo.' },
+          { tag: 'R - Restricciones', color: 'purple', text: 'No cambies el tono cordial ni agregues párrafos adicionales de explicación.' }
+        ]
+      },
+      {
+        id: 'chain-of-thought',
+        tabTitle: 'Chain-of-Thought',
+        docType: 'Informe',
+        fullTitle: 'Chain-of-Thought + Informe',
+        why: 'Un informe requiere evaluar hechos, plazos o requisitos antes de concluir algo. Obligar a la IA a "pensar paso a paso" evita errores lógicos o conclusiones equivocadas.',
+        parts: [
+          { tag: 'R - Rol', color: 'rose', text: 'Actúa como analista administrativo senior de la Oficina de Logística de la UNI.' },
+          { tag: 'C - Contexto', color: 'blue', text: 'La empresa "Soluciones Tech SAC" entregó 10 impresoras con la Orden de Compra N.° 112-2026. El plazo máximo de entrega vencía el 10 de noviembre, pero llegaron el 14 de noviembre y 2 equipos vinieron sin cable de poder.' },
+          { tag: 'T - Tarea — Técnica Chain-of-Thought', color: 'emerald', text: 'Antes de redactar el documento, analiza el caso paso a paso:\n1. Calcula cuántos días de retraso hubo en la entrega.\n2. Evalúa si el bien cumple con estar completo para recibir la conformidad o si debe ser observado.\n3. Determina las 2 acciones que debe tomar la oficina (aplicar penalidad por retraso y exigir reposición de cables).\n4. Recién después de ese análisis, redacta el borrador del Informe Técnico dirigido a la Jefatura de Administración.' },
+          { tag: 'F - Formato', color: 'amber', text: 'Primero muestra tu análisis numerado (pasos 1 al 3) y luego el informe con las secciones: I. Antecedentes, II. Análisis, III. Conclusiones y IV. Recomendaciones.' },
+          { tag: 'R - Restricciones', color: 'purple', text: 'No calcules montos de penalidad en soles (ya que no te di el monto del contrato); solo señala que corresponde evaluar penalidad según normativa vigente.' }
+        ]
+      },
+      {
+        id: 'role-prompting',
+        tabTitle: 'Role Prompting',
+        docType: 'Oficio',
+        fullTitle: 'Role Prompting + Oficio',
+        why: 'Al darle a la IA un perfil muy específico de gestión pública, domina las fórmulas protocolares, la jerarquía y el vocabulario oficial sin necesidad de grandes correcciones.',
+        parts: [
+          { tag: 'R - Rol — Técnica Role Prompting', color: 'rose', text: 'Actúa como un secretario general con 15 años de experiencia en gestión pública universitaria en el Perú, experto en la Ley Universitaria y en el protocolo de redacción de documentos oficiales de la Universidad Nacional de Ingeniería (UNI).' },
+          { tag: 'C - Contexto', color: 'blue', text: 'El Decanato de la Facultad de Ingeniería Industrial y de Sistemas (FIIS) necesita solicitar al Vicerrectorado Académico la autorización para realizar un seminario internacional de inteligencia artificial en el Auditorio Central el 18 de diciembre.' },
+          { tag: 'T - Tarea', color: 'emerald', text: 'Redacta un Oficio formal elevando esta solicitud y destacando el beneficio académico para los estudiantes.' },
+          { tag: 'F - Formato', color: 'amber', text: 'Estructura oficial de oficio peruano (Oficio N.° [...], Lima y fecha, Destinatario con cargo, Asunto, Referencia, Cuerpo en 3 párrafos y fórmula de despedida institucional).' },
+          { tag: 'R - Restricciones', color: 'purple', text: 'Mantén un tono estrictamente solemne y respetuoso. No inventes números de resolución ni nombres propios; deja espacios con [COMPLETAR].' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. DATOS DE PLANTILLAS MAESTRAS REUTILIZABLES (SECCIÓN 3 Y 4)
+    // =========================================================================
+    const templatesData = {
+      oficio: {
+        id: 'oficio',
+        title: 'Oficio',
+        badge: 'Alta Formalidad',
+        usage: 'Comunicaciones formales entre autoridades, facultades, oficinas centrales o entidades externas.',
+        rol: 'Actúa como un especialista en redacción administrativa de universidades públicas en el Perú.',
+        contexto: 'Trabajo en [NOMBRE DE TU OFICINA/FACULTAD] de la UNI y necesitamos coordinar con [OFICINA O AUTORIDAD DESTINO] para [MOTIVO].',
+        tarea: 'Redacta un Oficio formal realizando esta solicitud y pidiendo confirmación en un plazo de [NÚMERO] días hábiles.',
+        formato: 'Usa la estructura estándar de la gestión pública peruana: Encabezado (Oficio N.° [...], Lima y fecha), Destinatario, Asunto, Referencia (si aplica), Cuerpo claro y conciso (máximo 3 párrafos) y fórmula protocolar de despedida.',
+        restricciones: 'No inventes nombres de autoridades, números de resolución ni datos que no te haya dado; coloca [COMPLETAR] donde falte información. Mantén un tono estrictamente protocolar y respetuoso.'
+      },
+      memorando: {
+        id: 'memorando',
+        title: 'Memorando',
+        badge: 'Comunicación Interna',
+        usage: 'Comunicaciones internas rápidas, directivas operativas o avisos dentro de una misma oficina o facultad.',
+        rol: 'Actúa como un jefe de área administrativa en una universidad pública.',
+        contexto: 'Debo comunicar a [DESTINATARIOS] que [SITUACIÓN].',
+        tarea: 'Redacta un Memorando interno informando esta disposición e indicando las acciones preventivas que debe tomar el personal.',
+        formato: 'Estructura de memorando (A, De, Asunto, Fecha, Cuerpo breve). Incluye una lista con viñetas de 3 recomendaciones prácticas para el equipo. Extensión máxima: media página.',
+        restricciones: 'No uses saludos excesivamente largos ni lenguaje burocrático innecesario. Sé directo, claro y cordial.'
+      },
+      carta: {
+        id: 'carta',
+        title: 'Carta',
+        badge: 'Usuarios y Proveedores',
+        usage: 'Comunicaciones dirigidas a personas naturales, proveedores, empresas externas, estudiantes o egresados.',
+        rol: 'Actúa como un coordinador administrativo universitario experto en atención a usuarios y proveedores.',
+        contexto: 'Necesito responder a [DESTINATARIO] respecto a [TEMA].',
+        tarea: 'Redacta una Carta formal comunicando [MENSAJE PRINCIPAL].',
+        formato: 'Formato de carta formal (Fecha, Destinatario, Asunto, Saludo cordial, Cuerpo organizado en párrafos cortos y cierre). Tono firme pero respetuoso.',
+        restricciones: 'No uses un tono agresivo ni amenazante. No inventes cláusulas legales ni montos económicos; usa marcadores [COMPLETAR] para los detalles específicos.'
+      },
+      informe: {
+        id: 'informe',
+        title: 'Informe',
+        badge: 'Sustento Técnico',
+        usage: 'Reportar hechos, sustentar requerimientos, dar conformidad de servicios o presentar resultados a una jefatura.',
+        rol: 'Actúa como un analista administrativo senior de la Universidad Nacional de Ingeniería.',
+        contexto: 'Debo elevar un informe a [JEFE O AUTORIDAD] sobre [TEMA]. Los datos clave son: [PEGAR 3 O 4 DATOS CLAVE].',
+        tarea: 'Redacta un Informe Administrativo que resuma la situación, explique brevemente la causa de los pendientes y proponga 2 acciones de mejora.',
+        formato: 'Estructura técnica obligatoria: I. Antecedentes, II. Análisis (incluye una tabla resumen con los datos), III. Conclusiones (en viñetas) y IV. Recomendaciones.',
+        restricciones: 'No alteres ni redondees las cifras que te entregué. No saques conclusiones que no estén respaldadas por los datos proporcionados. Mantén un tono técnico, objetivo e impersonal.'
+      }
+    };
+
+    // =========================================================================
+    // 3B. DATOS DE PROMPTS CON PLANTILLAS OFICIALES (SECCIÓN 4)
+    // =========================================================================
+    const officialTemplatesData = [
+      {
+        id: 'oficio-navidad',
+        tabLabel: 'Oficio FIIS-UNI',
+        docType: 'Oficio Oficial (.docx)',
+        title: 'Oficio con Plantilla Oficial: Apoyo Económico de Navidad (FIIS-UNI)',
+        subtitle: 'Caso práctico: Solicitud de apoyo económico o auspicio navideño 2026 a empresas privadas respetando la plantilla del Decanato de la FIIS.',
+        rol: 'Actúa como un especialista senior en gestión pública y redacción administrativa de la Universidad Nacional de Ingeniería (UNI).',
+        contexto: 'Trabajo en el Decanato de la Facultad de Ingeniería Industrial y de Sistemas (FIIS-UNI) y necesito solicitar apoyo económico o auspicio a empresas privadas para organizar nuestra actividad navideña institucional 2026.',
+        tarea: 'Redacta un Oficio formal dirigido a representantes de empresas solicitando este apoyo, explicando el fin social y de confraternidad de la actividad y mostrando disposición para coordinar detalles o emitir el agradecimiento institucional.',
+        formato: 'Utiliza estrictamente la plantilla oficial proporcionada (Plantilla_Oficio_Adaptada.docx). Respeta sin modificar el membrete institucional, la estructura del encabezado (OFICIO N.° [____]-2026-D-FIIS/UNI), el bloque de destinatario, el Asunto, la Referencia, los 3 párrafos del cuerpo, la fórmula de despedida, el bloque de firma y C. c.: Archivo.',
+        restricciones: 'No agregues ni elimines secciones de la plantilla. No inventes números de oficio, nombres de gerentes, nombres de empresas ni resoluciones; deja esos datos entre [corchetes] listos para completar. Mantén un tono protocolar, cordial y respetuoso acorde a la gestión pública peruana.',
+        templateText: `UNIVERSIDAD NACIONAL DE INGENIERÍA
+FACULTAD DE INGENIERÍA INDUSTRIAL Y DE SISTEMAS
+DECANATO
+
+OFICIO N.° [____]-2026-D-FIIS/UNI
+
+Lima, [día] de [mes] de 2026
+
+Señor(a):
+[NOMBRES Y APELLIDOS]
+[Cargo]
+[Institución]
+Presente.-
+
+Asunto: [Escriba el asunto del oficio]
+Referencia: [Documento de referencia, si corresponde]
+
+De mi especial consideración:
+
+Tengo el agrado de dirigirme a usted para [indicar el motivo de la comunicación institucional].
+
+[Segundo párrafo: antecedentes, fundamentos y relevancia de lo solicitado].
+
+[Tercer párrafo: solicitud concreta y disposición para brindar información complementaria].
+
+Sin otro particular, expreso a usted los sentimientos de mi especial consideración.
+
+Atentamente,
+
+[FIRMA Y SELLO]
+[NOMBRES Y APELLIDOS]
+[CARGO]
+[DEPENDENCIA]
+
+C. c.: Archivo.`
+      },
+      {
+        id: 'memorando-sistema',
+        tabLabel: 'Memorando Interno',
+        docType: 'Memorando (.docx)',
+        title: 'Memorando con Plantilla Interna: Actualización del Sistema de Trámite',
+        subtitle: 'Caso práctico: Disposición operativa interna comunicando ventana de mantenimiento y acciones preventivas del personal.',
+        rol: 'Actúa como jefe de área administrativa en una facultad de la Universidad Nacional de Ingeniería (UNI).',
+        contexto: 'Debo comunicar al personal administrativo de la facultad que este viernes de 2:00 p. m. a 4:00 p. m. se ejecutará la actualización del sistema de trámite documentario, por lo que no habrá acceso durante ese horario.',
+        tarea: 'Redacta un Memorando interno informando esta disposición operativa e indicando 3 acciones preventivas que debe tomar el personal antes de las 2:00 p. m.',
+        formato: 'Utiliza estrictamente la plantilla oficial de Memorando Interno proporcionada, respetando el membrete, la numeración MEMORANDO N.° [____]-2026-[SIGLAS]/UNI, los campos A, DE, ASUNTO, FECHA, cuerpo breve con viñetas y bloque de firma.',
+        restricciones: 'No cambies el orden de los campos del encabezado ni agregues saludos protocolares extensos. No inventes nombres de funcionarios ni números de documento; usa [corchetes] para completar.',
+        templateText: `UNIVERSIDAD NACIONAL DE INGENIERÍA
+[NOMBRE DE LA FACULTAD U OFICINA]
+
+MEMORANDO N.° [____]-2026-[SIGLAS]/UNI
+
+A         : [DESTINATARIOS / PERSONAL ADMINISTRATIVO]
+DE        : [CARGO DEL REMITENTE]
+ASUNTO    : [Asunto breve y directo]
+FECHA     : Lima, [día] de [mes] de 2026
+____________________________________________________________________
+
+Por medio del presente, me dirijo a usted(es) para comunicar que [descripción de la disposición operativa y horario].
+
+En tal sentido, se solicita tomar las siguientes acciones preventivas:
+• [Acción preventiva 1]
+• [Acción preventiva 2]
+• [Acción preventiva 3]
+
+Agradezco de antemano el cumplimiento oportuno de lo dispuesto.
+
+Atentamente,
+
+[FIRMA Y SELLO]
+[NOMBRES Y APELLIDOS]
+[CARGO]
+C. c.: Archivo.`
+      },
+      {
+        id: 'carta-proveedor',
+        tabLabel: 'Carta Proveedores',
+        docType: 'Carta Oficial (.docx)',
+        title: 'Carta con Plantilla Oficial: Observaciones a Orden de Servicio',
+        subtitle: 'Caso práctico: Comunicación formal a un proveedor detallando observaciones técnicas y otorgando plazo de subsanación.',
+        rol: 'Actúa como coordinador administrativo universitario experto en contrataciones y atención a proveedores en universidades públicas del Perú.',
+        contexto: 'La empresa proveedora ejecutó el servicio de mantenimiento según Orden de Servicio N.° [___]-2026, pero al verificar los trabajos se detectaron 2 observaciones menores que impiden emitir la conformidad.',
+        tarea: 'Redacta una Carta formal comunicando las observaciones encontradas y otorgando un plazo máximo de 3 días hábiles para su subsanación antes de tramitar la conformidad del servicio.',
+        formato: 'Utiliza estrictamente la plantilla oficial de Carta proporcionada, respetando el membrete, código CARTA N.° [____]-2026, bloque del proveedor, Asunto, Referencia, cuerpo estructurado y despedida formal.',
+        restricciones: 'No utilices un tono agresivo ni amenazante. No inventes cláusulas contractuales, montos en soles ni nombres de empresas; mantén todos los datos variables entre [corchetes].',
+        templateText: `UNIVERSIDAD NACIONAL DE INGENIERÍA
+[DEPENDENCIA / OFICINA ADMINISTRATIVA]
+
+CARTA N.° [____]-2026-[SIGLAS]/UNI
+
+Lima, [día] de [mes] de 2026
+
+Señores:
+[NOMBRE DE LA EMPRESA PROVEEDORA]
+Atención: [Nombre del Representante Legal]
+[Dirección o correo electrónico]
+Presente.-
+
+Asunto     : Comunicación de observaciones a la Orden de Servicio N.° [____]-2026.
+Referencia : [Orden de Servicio / Acta de Verificación]
+
+Estimados señores:
+
+Es grato dirigirme a ustedes en relación con el servicio ejecutado en nuestras instalaciones, a fin de comunicarles que, tras la verificación técnica correspondiente, se han identificado las siguientes observaciones:
+
+1. [Detalle de la observación 1]
+2. [Detalle de la observación 2]
+
+En ese sentido, agradeceremos proceder con la subsanación en un plazo máximo de [número] días hábiles contados a partir de la recepción de la presente, a fin de continuar con el trámite de conformidad.
+
+Sin otro particular, quedo de ustedes.
+
+Atentamente,
+
+[FIRMA Y SELLO]
+[NOMBRES Y APELLIDOS]
+[CARGO]
+C. c.: Archivo.`
+      },
+      {
+        id: 'informe-expedientes',
+        tabLabel: 'Informe Técnico',
+        docType: 'Informe (.docx)',
+        title: 'Informe Administrativo con Plantilla Técnica: Reporte Mensual de Expedientes',
+        subtitle: 'Caso práctico: Informe elevado a jefatura respetando estrictamente las 4 secciones técnicas (Antecedentes, Análisis con tabla, Conclusiones y Recomendaciones).',
+        rol: 'Actúa como analista administrativo senior de la Universidad Nacional de Ingeniería (UNI).',
+        contexto: 'Debo elevar a la Jefatura el reporte mensual de expedientes recibidos en octubre: 45 expedientes ingresados, 38 atendidos dentro del plazo y 7 observados por documentación incompleta o falta de firma.',
+        tarea: 'Redacta un Informe Administrativo que presente estos resultados, analice las causas de las observaciones y proponga 2 recomendaciones prácticas para reducir expedientes observados el próximo mes.',
+        formato: 'Utiliza estrictamente la plantilla técnica de Informe proporcionada, respetando el encabezado INFORME N.° [____]-2026 y las cuatro secciones obligatorias: I. ANTECEDENTES, II. ANÁLISIS (incluyendo la tabla resumen), III. CONCLUSIONES y IV. RECOMENDACIONES.',
+        restricciones: 'No alteres ni redondees las cifras entregadas (45, 38 y 7). No agregues conclusiones sin sustento en los datos ni inventes normativa. Mantén un tono técnico, objetivo e impersonal.',
+        templateText: `UNIVERSIDAD NACIONAL DE INGENIERÍA
+[DEPENDENCIA / OFICINA]
+
+INFORME N.° [____]-2026-[SIGLAS]/UNI
+
+A          : [NOMBRES Y APELLIDOS DEL JEFE O AUTORIDAD]
+             [Cargo]
+DE         : [NOMBRES Y APELLIDOS DEL ANALISTA]
+             [Cargo]
+ASUNTO     : Reporte mensual de atención de expedientes correspondiente a [Mes] de 2026.
+REFERENCIA : [Documento de referencia, si aplica]
+FECHA      : Lima, [día] de [mes] de 2026
+____________________________________________________________________
+
+I. ANTECEDENTES
+[Contexto breve del periodo evaluado y alcance del reporte].
+
+II. ANÁLISIS
+| Indicador | Cantidad | Porcentaje |
+| :--- | :---: | :---: |
+| Expedientes ingresados | [dato] | 100% |
+| Expedientes atendidos | [dato] | [%] |
+| Expedientes observados | [dato] | [%] |
+
+[Explicación técnica de los hallazgos y causas de las observaciones].
+
+III. CONCLUSIONES
+• [Conclusión 1 basada en datos]
+• [Conclusión 2 basada en datos]
+
+IV. RECOMENDACIONES
+• [Recomendación práctica 1]
+• [Recomendación práctica 2]
+
+Es todo cuanto informo a usted para los fines pertinentes.
+
+Atentamente,
+
+[FIRMA]
+[NOMBRES Y APELLIDOS]
+[CARGO]`
+      }
+    ];
+
+    // Mapa de estilos de etiquetas por color
+    const tagStyleMap = {
+      rose: 'bg-rose-100 text-uni-burgundy border-rose-200',
+      blue: 'bg-blue-100 text-blue-800 border-blue-200',
+      emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      amber: 'bg-amber-100 text-amber-800 border-amber-200',
+      purple: 'bg-purple-100 text-purple-800 border-purple-200'
+    };
+
+    // Estado activo de las secciones interactivas
+    let activeRctfrIndex = 0;
+    let activeTechniqueIndex = 0;
+    let activeOfficialIndex = 0;
+    let toastTimer = null;
+
+    // =========================================================================
+    // UTILIDADES: ESCAPE HTML, RESALTADO DE VARIABLES Y COPIA AL PORTAPAPELES
+    // =========================================================================
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Resalta visualmente cualquier texto entre [CORCHETES]
+    function highlightVariables(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-amber-100 text-amber-900 font-semibold text-xs border border-amber-300">[$1]</span>');
+    }
+
+    // Copia texto al portapapeles de forma compatible con iframes (document.execCommand)
+    function copyTextToClipboard(text, successMsg) {
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = text;
+        tempTextarea.setAttribute('readonly', '');
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.left = '-9999px';
+        tempTextarea.style.top = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+
+        const copied = document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+
+        if (copied) {
+          showToast(successMsg || '¡Prompt copiado al portapapeles!');
+        } else {
+          showToast('No se pudo copiar automáticamente. Selecciona el texto manualmente.');
+        }
+      } catch (err) {
+        console.error('Error al copiar:', err);
+        showToast('Error al copiar al portapapeles.');
+      }
+    }
+
+    // Muestra notificación toast animada
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toastEl || !msgEl) return;
+
+      msgEl.textContent = message;
+      toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // RENDERIZADO SECCIÓN 1: MARCO R-C-T-F-R
+    // =========================================================================
+    function renderRctfr() {
+      const btnContainer = document.getElementById('rctfr-buttons');
+      const detailPanel = document.getElementById('rctfr-detail-panel');
+      if (!btnContainer || !detailPanel) return;
+
+      btnContainer.innerHTML = rctfrData.map((item, idx) => {
+        const isActive = idx === activeRctfrIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectRctfr(${idx})"
+            class="group text-left rounded-2xl p-4 sm:p-5 border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              isActive
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md -translate-y-0.5'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/50 hover:shadow-sm'
+            }"
+          >
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl font-black transition-colors ${
+                isActive
+                  ? 'bg-white/15 text-amber-300 border border-uni-gold/50'
+                  : 'bg-uni-burgundyLight text-uni-burgundy group-hover:bg-uni-burgundy group-hover:text-white'
+              }">
+                ${item.letter}
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider ${isActive ? 'text-amber-200' : 'text-slate-400'}">
+                0${idx + 1}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold ${isActive ? 'text-white' : 'text-uni-slate'}">
+              ${item.name}
+            </h3>
+            <p class="text-xs mt-0.5 ${isActive ? 'text-rose-100' : 'text-slate-500'}">
+              ${item.question}
+            </p>
+          </button>
+        `;
+      }).join('');
+
+      const active = rctfrData[activeRctfrIndex];
+      detailPanel.innerHTML = `
+        <div class="animate-fade-slide grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold border ${active.badgeColor}">
+                Componente ${active.letter} · ${active.name}
+              </span>
+              <span class="text-sm font-semibold text-uni-burgundy">${active.question}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-uni-slate">
+              ${active.letter} — ${active.name}
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              ${active.description}
+            </p>
+          </div>
+          <div class="lg:col-span-6">
+            <div class="bg-slate-50 rounded-xl border border-slate-200 p-5 border-l-4 border-l-uni-gold">
+              <span class="block text-xs font-bold uppercase tracking-wider text-uni-gold mb-2">
+                Ejemplo Universitario (UNI)
+              </span>
+              <p class="text-uni-slate text-sm sm:text-base font-medium italic leading-relaxed">
+                "${highlightVariables(active.example)}"
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectRctfr(idx) {
+      activeRctfrIndex = idx;
+      renderRctfr();
+    }
+
+    // =========================================================================
+    // RENDERIZADO SECCIÓN 2: LAS 4 TÉCNICAS CLAVE
+    // =========================================================================
+    function renderTechniques() {
+      const tabsContainer = document.getElementById('technique-tabs');
+      const contentContainer = document.getElementById('technique-content');
+      if (!tabsContainer || !contentContainer) return;
+
+      tabsContainer.innerHTML = techniquesData.map((tech, idx) => {
+        const isActive = idx === activeTechniqueIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectTechnique(${idx})"
+            class="rounded-xl p-4 text-left border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              isActive
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40 hover:bg-slate-50'
+            }"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider mb-1 ${isActive ? 'text-amber-300' : 'text-uni-burgundy'}">
+              Técnica 0${idx + 1} · ${tech.docType}
+            </span>
+            <span class="block text-base font-extrabold">
+              ${tech.tabTitle}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const active = techniquesData[activeTechniqueIndex];
+
+      const partsHtml = active.parts.map((part) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+          <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-2 ${tagStyleMap[part.color]}">
+            [${part.tag}]
+          </span>
+          <p class="text-sm text-uni-slate leading-relaxed whitespace-pre-line">
+            ${highlightVariables(part.text)}
+          </p>
+        </div>
+      `).join('');
+
+      contentContainer.innerHTML = `
+        <div class="animate-fade-slide">
+          <!-- Cabecera de la técnica -->
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-uni-slate">${active.fullTitle}</h3>
+              <p class="text-sm text-slate-600 mt-1">
+                <strong class="text-uni-burgundy">¿Por qué elegir esta técnica?</strong> ${active.why}
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="copyActiveTechniquePrompt()"
+              class="shrink-0 px-4 py-2.5 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-sm shadow-sm transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+              </svg>
+              Copiar Prompt
+            </button>
+          </div>
+
+          <!-- Cuerpo del prompt desglosado -->
+          <div class="p-6 space-y-3">
+            ${partsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTechnique(idx) {
+      activeTechniqueIndex = idx;
+      renderTechniques();
+    }
+
+    function copyActiveTechniquePrompt() {
+      const active = techniquesData[activeTechniqueIndex];
+      const fullText = active.parts.map((p) => `[${p.tag}] ${p.text}`).join('\n\n');
+      copyTextToClipboard(fullText, `Prompt "${active.fullTitle}" copiado`);
+    }
+
+    // =========================================================================
+    // RENDERIZADO SECCIÓN 3: PLANTILLAS MAESTRAS REUTILIZABLES
+    // =========================================================================
+    function formatTemplateText(tpl) {
+      return `[R - Rol] ${tpl.rol}\n[C - Contexto] ${tpl.contexto}\n[T - Tarea] ${tpl.tarea}\n[F - Formato] ${tpl.formato}\n[R - Restricciones] ${tpl.restricciones}`;
+    }
+
+    function renderTemplates() {
+      const grid = document.getElementById('templates-grid');
+      if (!grid) return;
+
+      const keys = ['oficio', 'memorando', 'carta', 'informe'];
+      grid.innerHTML = keys.map((key) => {
+        const tpl = templatesData[key];
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden">
+            <!-- Encabezado de tarjeta -->
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-8 rounded-full bg-uni-burgundy"></span>
+                <h3 class="text-lg font-extrabold text-uni-slate">${tpl.title}</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-uni-goldLight text-amber-900 border border-amber-200">
+                ${tpl.badge}
+              </span>
+            </div>
+
+            <!-- Uso habitual y cuerpo del prompt -->
+            <div class="p-6 flex-1 flex flex-col space-y-4">
+              <p class="text-xs sm:text-sm text-slate-600">
+                <strong class="text-uni-slate">Uso habitual:</strong> ${tpl.usage}
+              </p>
+
+              <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-2.5 text-xs sm:text-sm leading-relaxed text-uni-slate flex-1">
+                <p><strong class="text-uni-burgundy">[R - Rol]</strong> ${highlightVariables(tpl.rol)}</p>
+                <p><strong class="text-blue-800">[C - Contexto]</strong> ${highlightVariables(tpl.contexto)}</p>
+                <p><strong class="text-emerald-800">[T - Tarea]</strong> ${highlightVariables(tpl.tarea)}</p>
+                <p><strong class="text-amber-800">[F - Formato]</strong> ${highlightVariables(tpl.formato)}</p>
+                <p><strong class="text-purple-800">[R - Restricciones]</strong> ${highlightVariables(tpl.restricciones)}</p>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+                <button
+                  type="button"
+                  onclick="copyMasterTemplate('${tpl.id}')"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-uni-slate font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  Copiar plantilla
+                </button>
+                <button
+                  type="button"
+                  onclick="personalizeTemplate('${tpl.id}')"
+                  class="flex-1 py-2.5 px-4 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                  </svg>
+                  Personalizar en el Constructor
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function copyMasterTemplate(id) {
+      const tpl = templatesData[id];
+      if (!tpl) return;
+      copyTextToClipboard(formatTemplateText(tpl), `Plantilla de ${tpl.title} copiada`);
+    }
+
+    function personalizeTemplate(id) {
+      loadTemplateIntoBuilder(id);
+      const section = document.getElementById('constructor');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO SECCIÓN 4: PROMPTS CON PLANTILLAS OFICIALES
+    // =========================================================================
+    function formatOfficialPromptOnly(item) {
+      return `[R - Rol] ${item.rol}\n\n[C - Contexto] ${item.contexto}\n\n[T - Tarea] ${item.tarea}\n\n[F - Formato — Uso de plantilla] ${item.formato}\n\n[R - Restricciones] ${item.restricciones}`;
+    }
+
+    function formatOfficialPromptWithTemplate(item) {
+      return `${formatOfficialPromptOnly(item)}\n\nPLANTILLA OFICIAL A RESPETAR (NO ALTERAR MEMBRETE NI SECCIONES):\n"""\n${item.templateText}\n"""`;
+    }
+
+    function renderOfficialTemplates() {
+      const tabsEl = document.getElementById('official-template-tabs');
+      const contentEl = document.getElementById('official-template-content');
+      if (!tabsEl || !contentEl) return;
+
+      tabsEl.innerHTML = officialTemplatesData.map((item, idx) => {
+        const isActive = idx === activeOfficialIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectOfficialTemplate(${idx})"
+            class="rounded-xl p-4 text-left border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              isActive
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40 hover:bg-slate-50'
+            }"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider mb-1 ${isActive ? 'text-amber-300' : 'text-uni-burgundy'}">
+              Caso 0${idx + 1} · ${item.docType}
+            </span>
+            <span class="block text-sm sm:text-base font-extrabold">
+              ${item.tabLabel}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      const active = officialTemplatesData[activeOfficialIndex];
+      contentEl.innerHTML = `
+        <div class="animate-fade-slide">
+          <!-- Cabecera del caso -->
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-5 space-y-4">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-uni-slate">${active.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">${active.subtitle}</p>
+            </div>
+
+            <!-- 3 Botones de Acción -->
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onclick="copyOfficialPromptOnly()"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-uni-slate border border-slate-300 font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4 text-uni-burgundy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                Copiar solo Prompt (para adjuntar .docx)
+              </button>
+
+              <button
+                type="button"
+                onclick="copyOfficialPromptAndTemplate()"
+                class="px-4 py-2.5 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                Copiar Prompt + Plantilla (pegar todo en el chat)
+              </button>
+
+              <button
+                type="button"
+                onclick="sendOfficialToBuilder()"
+                class="px-4 py-2.5 rounded-xl bg-uni-gold hover:bg-amber-400 text-uni-slate font-bold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Enviar al Constructor
+              </button>
+            </div>
+          </div>
+
+          <!-- Vista Paralela: Prompt R-C-T-F-R (Izquierda) + Plantilla Oficial (Derecha) -->
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Columna Prompt -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-uni-burgundy">
+                  1. Prompt R-C-T-F-R con Instrucción de Plantilla
+                </span>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.rose}">[R - Rol]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(active.rol)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.blue}">[C - Contexto]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(active.contexto)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.emerald}">[T - Tarea]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(active.tarea)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.amber}">[F - Formato — Uso de plantilla]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(active.formato)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-purple-50/60 border border-purple-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.purple}">[R - Restricciones]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(active.restricciones)}</p>
+              </div>
+            </div>
+
+            <!-- Columna Plantilla Oficial -->
+            <div class="lg:col-span-6 flex flex-col">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-uni-slate">
+                  2. Estructura Exacta de la Plantilla Oficial
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-600">
+                  Texto base .docx
+                </span>
+              </div>
+              <div class="flex-1 bg-white rounded-xl border-2 border-dashed border-slate-300 p-5 shadow-inner overflow-x-auto">
+                <pre class="text-xs sm:text-[13px] font-mono text-uni-slate whitespace-pre-wrap leading-relaxed">${highlightVariables(active.templateText)}</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectOfficialTemplate(idx) {
+      activeOfficialIndex = idx;
+      renderOfficialTemplates();
+    }
+
+    function copyOfficialPromptOnly() {
+      const active = officialTemplatesData[activeOfficialIndex];
+      copyTextToClipboard(formatOfficialPromptOnly(active), 'Prompt copiado (listo para adjuntar tu .docx)');
+    }
+
+    function copyOfficialPromptAndTemplate() {
+      const active = officialTemplatesData[activeOfficialIndex];
+      copyTextToClipboard(formatOfficialPromptWithTemplate(active), 'Prompt + Plantilla oficial copiados');
+    }
+
+    function sendOfficialToBuilder() {
+      const active = officialTemplatesData[activeOfficialIndex];
+      loadOfficialIntoBuilder(active.id);
+      const section = document.getElementById('constructor');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // =========================================================================
+    // SECCIÓN 5: CONSTRUCTOR INTERACTIVO DE PROMPTS
+    // =========================================================================
+    const builderInputs = {
+      rol: () => document.getElementById('input-rol'),
+      contexto: () => document.getElementById('input-contexto'),
+      tarea: () => document.getElementById('input-tarea'),
+      formato: () => document.getElementById('input-formato'),
+      restricciones: () => document.getElementById('input-restricciones')
+    };
+
+    function getAssembledBuilderText() {
+      const parts = [];
+      const rol = builderInputs.rol().value.trim();
+      const contexto = builderInputs.contexto().value.trim();
+      const tarea = builderInputs.tarea().value.trim();
+      const formato = builderInputs.formato().value.trim();
+      const restricciones = builderInputs.restricciones().value.trim();
+
+      if (rol) parts.push(`[R - Rol] ${rol}`);
+      if (contexto) parts.push(`[C - Contexto] ${contexto}`);
+      if (tarea) parts.push(`[T - Tarea] ${tarea}`);
+      if (formato) parts.push(`[F - Formato] ${formato}`);
+      if (restricciones) parts.push(`[R - Restricciones] ${restricciones}`);
+
+      const count = parts.length;
+      const toggleEl = document.getElementById('toggle-official-template');
+      const tplInputEl = document.getElementById('input-official-template');
+      const templateText = toggleEl && toggleEl.checked && tplInputEl ? tplInputEl.value.trim() : '';
+      const hasTemplate = Boolean(templateText);
+
+      if (hasTemplate) {
+        parts.push(
+          `INSTRUCCIÓN ADICIONAL DE FORMATO: Respeta estrictamente la siguiente plantilla oficial sin alterar membretes, encabezados ni el orden de sus secciones.\n\nPLANTILLA OFICIAL A RESPETAR:\n"""\n${templateText}\n"""`
+        );
+      }
+
+      return {
+        text: parts.join('\n\n'),
+        count,
+        hasTemplate
+      };
+    }
+
+    function updateBuilderPreview() {
+      const previewEl = document.getElementById('builder-preview');
+      const badgeEl = document.getElementById('builder-counter-badge');
+      const templateBadgeEl = document.getElementById('builder-template-badge');
+      const statusTextEl = document.getElementById('builder-status-text');
+      const percentEl = document.getElementById('builder-percent');
+      const progressBarEl = document.getElementById('builder-progress-bar');
+
+      const { text, count, hasTemplate } = getAssembledBuilderText();
+      const percent = Math.round((count / 5) * 100);
+
+      badgeEl.textContent = `${count}/5 listos`;
+      statusTextEl.textContent = `${count}/5 componentes R-C-T-F-R listos`;
+      percentEl.textContent = `${percent}%`;
+      progressBarEl.style.width = `${percent}%`;
+
+      if (templateBadgeEl) {
+        templateBadgeEl.classList.toggle('hidden', !hasTemplate);
+      }
+
+      if (count === 5) {
+        progressBarEl.classList.remove('bg-uni-gold');
+        progressBarEl.classList.add('bg-emerald-400');
+      } else {
+        progressBarEl.classList.add('bg-uni-gold');
+        progressBarEl.classList.remove('bg-emerald-400');
+      }
+
+      if (!text) {
+        previewEl.innerHTML = '<span class="text-slate-400 italic">Empieza a escribir en los campos de la izquierda o haz clic en un botón de ejemplo rápido para ensamblar tu prompt en tiempo real...</span>';
+      } else {
+        const safe = escapeHtml(text)
+          .replace(/\[(R - Rol|C - Contexto|T - Tarea|F - Formato|R - Restricciones)\]/g, '<strong class="text-amber-300">[$1]</strong>')
+          .replace(/(PLANTILLA OFICIAL A RESPETAR:|INSTRUCCIÓN ADICIONAL DE FORMATO:)/g, '<strong class="text-emerald-300">$1</strong>');
+        previewEl.innerHTML = safe;
+      }
+    }
+
+    function syncOfficialTemplateToggleUI() {
+      const toggleEl = document.getElementById('toggle-official-template');
+      const wrapperEl = document.getElementById('official-template-input-wrapper');
+      if (toggleEl && wrapperEl) {
+        wrapperEl.classList.toggle('hidden', !toggleEl.checked);
+      }
+      updateBuilderPreview();
+    }
+
+    function loadTemplateIntoBuilder(id) {
+      const tpl = templatesData[id];
+      if (!tpl) return;
+
+      builderInputs.rol().value = tpl.rol;
+      builderInputs.contexto().value = tpl.contexto;
+      builderInputs.tarea().value = tpl.tarea;
+      builderInputs.formato().value = tpl.formato;
+      builderInputs.restricciones().value = tpl.restricciones;
+
+      const toggleEl = document.getElementById('toggle-official-template');
+      const tplInputEl = document.getElementById('input-official-template');
+      if (toggleEl) toggleEl.checked = false;
+      if (tplInputEl) tplInputEl.value = '';
+      syncOfficialTemplateToggleUI();
+
+      showToast(`Plantilla base de ${tpl.title} cargada en el constructor`);
+    }
+
+    function loadOfficialIntoBuilder(id) {
+      const item = officialTemplatesData.find((entry) => entry.id === id);
+      if (!item) return;
+
+      builderInputs.rol().value = item.rol;
+      builderInputs.contexto().value = item.contexto;
+      builderInputs.tarea().value = item.tarea;
+      builderInputs.formato().value = item.formato;
+      builderInputs.restricciones().value = item.restricciones;
+
+      const toggleEl = document.getElementById('toggle-official-template');
+      const tplInputEl = document.getElementById('input-official-template');
+      if (toggleEl) toggleEl.checked = true;
+      if (tplInputEl) tplInputEl.value = item.templateText;
+      syncOfficialTemplateToggleUI();
+
+      showToast(`"${item.tabLabel}" + plantilla oficial cargados en el constructor`);
+    }
+
+    function clearBuilder() {
+      Object.values(builderInputs).forEach((getEl) => {
+        const el = getEl();
+        if (el) el.value = '';
+      });
+      const toggleEl = document.getElementById('toggle-official-template');
+      const tplInputEl = document.getElementById('input-official-template');
+      if (toggleEl) toggleEl.checked = false;
+      if (tplInputEl) tplInputEl.value = '';
+      syncOfficialTemplateToggleUI();
+      showToast('Constructor limpiado');
+    }
+
+    function copyBuilderPrompt() {
+      const { text } = getAssembledBuilderText();
+      if (!text) {
+        showToast('Completa al menos un campo antes de copiar.');
+        return;
+      }
+      copyTextToClipboard(text, '¡Tu prompt ensamblado ha sido copiado!');
+    }
+
+    // =========================================================================
+    // MENÚ MÓVIL E INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inicializar secciones
+      renderRctfr();
+      renderTechniques();
+      renderTemplates();
+      renderOfficialTemplates();
+      updateBuilderPreview();
+
+      // Escuchar escritura en tiempo real en el constructor
+      Object.values(builderInputs).forEach((getEl) => {
+        const el = getEl();
+        if (el) {
+          el.addEventListener('input', updateBuilderPreview);
+        }
+      });
+
+      // Escuchar interruptor y texto de plantilla oficial en el constructor
+      const toggleTplEl = document.getElementById('toggle-official-template');
+      const inputTplEl = document.getElementById('input-official-template');
+      if (toggleTplEl) {
+        toggleTplEl.addEventListener('change', syncOfficialTemplateToggleUI);
+      }
+      if (inputTplEl) {
+        inputTplEl.addEventListener('input', updateBuilderPreview);
+      }
+
+      // Control del menú móvil
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        // Cerrar menú al tocar un enlace en móvil
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

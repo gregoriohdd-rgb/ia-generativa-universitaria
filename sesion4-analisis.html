@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesión 4: Gestión y Análisis de Información con IA | Desarrollo Global · UNI</title>
+  <meta name="description" content="Guía práctica interactiva y laboratorio de clase para la Sesión 4: Gestión y Análisis de Información con Inteligencia Artificial (UNI / Desarrollo Global)." />
+
+  <!-- Tipografía Inter desde Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuración de paleta institucional académica en Tailwind
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0E2A47',
+              dark: '#091B2E',
+              light: '#244675',
+            },
+            steel: {
+              DEFAULT: '#2C5282',
+              light: '#3B6BA5',
+            },
+            slatebg: '#F3F6F4',
+            slatecard: '#EDF2F7',
+            gold: {
+              DEFAULT: '#B7791F',
+              light: '#D69E2E',
+              bg: '#FEFCBF',
+            },
+            emeraldok: {
+              DEFAULT: '#0F6B4F',
+              light: '#38A169',
+              bg: '#C6F6D5',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Librería SheetJS (xlsx) para lectura de Excel y exportación a CSV en el navegador -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+    /* Barra de navegación global del curso */
+    .coursenav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#0e1714;border-bottom:1px solid #2a3d34;font:700 12px/1.2 Inter,system-ui,sans-serif}
+    .coursenav a{color:#cfe0d7;text-decoration:none;border:1px solid #2a3d34;border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .15s,color .15s}
+    .coursenav a:hover{background:#193129;color:#fff}
+    .coursenav a[aria-current=page]{background:#0f6b4f;color:#fff;border-color:#4fd1a1}
+</style>
+</head>
+<body class="bg-slatebg text-slate-800 font-sans antialiased selection:bg-steel/20 selection:text-navy min-h-screen flex flex-col">
+  <nav class="coursenav" aria-label="Navegación del curso">
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia de la IA</a>
+    <a href="aprende.html">Aprende IA</a>
+    <a href="prompts.html">Arte del Prompt</a>
+    <a href="agentes.html">Agentes de Código</a>
+    <a href="markdown.html">Markdown &amp; Pandoc</a>
+    <a href="codigos-imagen.html">Códigos de Imagen IA</a>
+    <a href="diagramas.html">Diagramas con IA</a>
+    <a href="word-copilot.html">Word + Copilot</a>
+    <a href="gestion.html">Gestión universitaria</a>
+    <a href="directorio.html">Directorio</a>
+    <a href="prompt-uni.html">Prompt UNI</a>
+    <a href="documentos-uni.html">Taller Documentos</a>
+    <a href="sesion4-analisis.html" aria-current="page">Sesión 4: Datos IA</a>
+  </nav>
+
+
+  <!-- ===================================================================== -->
+  <!-- 1. ENCABEZADO INSTITUCIONAL                                           -->
+  <!-- ===================================================================== -->
+  <header class="bg-gradient-to-br from-navy via-navy to-steel text-white shadow-lg border-b-4 border-gold">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <!-- Etiqueta institucional superior -->
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium tracking-wide text-amber-200 mb-4">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+        </svg>
+        <span>Desarrollo Global · Escuela de Gestión Pública | UNI</span>
+      </div>
+
+      <!-- Título y subtítulo -->
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+        Sesión 4: Gestión y Análisis de Información con Inteligencia Artificial
+      </h1>
+      <p class="mt-3 text-slate-200 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Guía práctica interactiva con el archivo
+        <code class="bg-navy-dark/70 text-amber-200 border border-white/15 px-2 py-0.5 rounded-md font-mono text-xs sm:text-sm break-all">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</code>
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a href="plantillas/Sesion4_Analisis_Administrativo_UNI_IA.xlsx" download class="inline-flex items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-xl shadow-md transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Descargar Excel de trabajo (.xlsx)
+        </a>
+        <a href="plantillas/Plantilla_Oficio_Adaptada.docx" download class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Plantilla Oficio (.docx)
+        </a>
+      </div>
+
+      <!-- Barra de accesos rápidos a herramientas en la nube -->
+      <div class="mt-6 pt-5 border-t border-white/15">
+        <p class="text-xs uppercase tracking-wider text-slate-300 font-semibold mb-3">
+          Accesos rápidos a herramientas gratuitas en la nube (abren en nueva pestaña):
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+          <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 rounded-xl px-3.5 py-2.5 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-blue-500/25 border border-blue-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-blue-200" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+              </span>
+              <div class="truncate">
+                <span class="block text-sm font-semibold text-white truncate">Gemini</span>
+                <span class="block text-[11px] text-slate-300 truncate">IA Generativa</span>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+
+          <a href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 rounded-xl px-3.5 py-2.5 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-amber-500/25 border border-amber-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                </svg>
+              </span>
+              <div class="truncate">
+                <span class="block text-sm font-semibold text-white truncate">Google Colab</span>
+                <span class="block text-[11px] text-slate-300 truncate">Python en nube</span>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+
+          <a href="https://cloud.jamovi.org" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 rounded-xl px-3.5 py-2.5 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-purple-500/25 border border-purple-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-purple-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                </svg>
+              </span>
+              <div class="truncate">
+                <span class="block text-sm font-semibold text-white truncate">jamovi Cloud</span>
+                <span class="block text-[11px] text-slate-300 truncate">Estadística web</span>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+
+          <a href="https://sheets.google.com" target="_blank" rel="noopener noreferrer"
+             class="group flex items-center justify-between gap-2 bg-white/10 hover:bg-white/20 active:scale-[0.99] border border-white/20 rounded-xl px-3.5 py-2.5 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg bg-emerald-500/25 border border-emerald-300/30 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-emerald-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+              </span>
+              <div class="truncate">
+                <span class="block text-sm font-semibold text-white truncate">Google Sheets</span>
+                <span class="block text-[11px] text-slate-300 truncate">Hojas de cálculo</span>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-slate-300 group-hover:text-white group-hover:translate-x-0.5 transition-transform shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- ===================================================================== -->
+    <!-- 2. BARRA DE PROGRESO INTERACTIVA DE LA SESIÓN                         -->
+    <!-- ===================================================================== -->
+    <section aria-label="Progreso de la sesión" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-navy/10 text-navy flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">Avance de la Sesión 4</h2>
+            <p class="text-xs text-slate-500">Tu progreso se guarda automáticamente en este navegador.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 self-start sm:self-auto">
+          <span id="progress-text" class="text-sm font-bold text-navy bg-slatecard px-3 py-1 rounded-full">
+            0 de 5 bloques completados
+          </span>
+          <span id="progress-percent" class="text-sm font-extrabold text-emeraldok">0%</span>
+        </div>
+      </div>
+
+      <!-- Barra animada -->
+      <div class="w-full h-3.5 bg-slatecard rounded-full overflow-hidden p-0.5 border border-slate-200">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-steel to-emeraldok rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <!-- Indicadores rápidos por bloque -->
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div id="progress-status-msg" class="flex items-center gap-1.5">
+          <span>Marca cada bloque como completado a medida que avances en el laboratorio.</span>
+        </div>
+        <button type="button" id="btn-reset-progress"
+                class="text-slate-400 hover:text-navy underline underline-offset-2 transition-colors cursor-pointer">
+          Reiniciar avance
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. VISOR INTERACTIVO DEL EXCEL Y CONVERTIDOR A CSV                    -->
+    <!-- ===================================================================== -->
+    <section id="excel-viewer-section" aria-label="Visor de Excel y Convertidor a CSV" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="bg-slatecard/70 border-b border-slate-200 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emeraldok/15 text-emeraldok flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-navy">Visor Interactivo del Excel y Convertidor a CSV</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Previsualiza las 4 hojas en tu navegador y exporta la Hoja 2 a CSV (UTF-8) para jamovi Cloud y Colab.</p>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emeraldok bg-emeraldok/10 border border-emeraldok/20 px-3 py-1 rounded-full self-start sm:self-auto">
+          <span class="w-2 h-2 rounded-full bg-emeraldok"></span>
+          Procesamiento 100% local
+        </span>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5">
+        <!-- Zona de carga Drag & Drop -->
+        <div id="drop-zone"
+             class="relative border-2 border-dashed border-steel/40 hover:border-steel bg-slatebg hover:bg-blue-50/40 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer">
+          <input type="file" id="excel-file-input" accept=".xlsx,.xls" class="hidden" aria-label="Cargar archivo Excel" />
+          <div class="flex flex-col items-center justify-center gap-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-navy/10 text-navy flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm sm:text-base font-semibold text-navy">
+                Arrastra y suelta aquí <span class="font-mono text-steel">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</span>
+              </p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                o haz clic para seleccionar el archivo desde tu computadora (los datos no salen de tu navegador)
+              </p>
+            </div>
+            <button type="button" id="btn-select-file"
+                    class="mt-2 inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+              Seleccionar archivo Excel (.xlsx)
+            </button>
+          </div>
+        </div>
+
+        <!-- Estado inicial (cuando aún no se sube el archivo) -->
+        <div id="excel-empty-state" class="space-y-4">
+          <div class="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
+            <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+              <p class="font-semibold">Aún no has cargado el archivo de trabajo.</p>
+              <p class="text-xs sm:text-sm text-amber-800 mt-0.5">
+                Descarga <code class="font-mono bg-amber-100 px-1.5 py-0.5 rounded font-semibold">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</code> o cárgalo directamente aquí con un clic para inspeccionar sus 4 hojas y generar el archivo <code class="font-mono bg-amber-100 px-1 py-0.5 rounded">.csv</code>:
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2.5">
+                <a href="plantillas/Sesion4_Analisis_Administrativo_UNI_IA.xlsx" download class="inline-flex items-center gap-2 bg-emeraldok hover:bg-emeraldok-light text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg shadow-sm transition-colors">
+                  Descargar Sesion4_Analisis_Administrativo_UNI_IA.xlsx
+                </a>
+                <button type="button" id="btn-load-sample-xlsx" class="inline-flex items-center gap-2 bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg shadow-sm transition-colors">
+                  Cargar archivo de clase automáticamente
+                </button>
+              </div>
+              <p class="hidden">
+              </p>
+            </div>
+          </div>
+
+          <!-- Tabla resumen de las 4 hojas -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-navy text-white text-xs uppercase tracking-wider">
+                  <th class="py-3 px-4 font-semibold">Hoja del Libro</th>
+                  <th class="py-3 px-4 font-semibold">Contenido principal</th>
+                  <th class="py-3 px-4 font-semibold">Uso en la Sesión 4</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr class="hover:bg-slatebg">
+                  <td class="py-3 px-4 font-mono text-xs font-semibold text-steel whitespace-nowrap">1_Datos_Crudos_Ejercicio</td>
+                  <td class="py-3 px-4 text-slate-700">20 registros "sucios" (fechas mixtas, dependencias sin estandarizar, montos con texto).</td>
+                  <td class="py-3 px-4 text-slate-600"><span class="bg-slatecard text-navy font-medium text-xs px-2.5 py-1 rounded-full">Tema 1: Limpieza con Gemini</span></td>
+                </tr>
+                <tr class="hover:bg-slatebg">
+                  <td class="py-3 px-4 font-mono text-xs font-semibold text-steel whitespace-nowrap">2_Registro_Administrativo</td>
+                  <td class="py-3 px-4 text-slate-700">150 expedientes estructurados (ene–oct 2026), 14 columnas y fórmula dinámica <code class="font-mono text-xs">Cumple_SLA</code>.</td>
+                  <td class="py-3 px-4 text-slate-600"><span class="bg-slatecard text-navy font-medium text-xs px-2.5 py-1 rounded-full">Temas 2, 4 y 5 (Colab / jamovi)</span></td>
+                </tr>
+                <tr class="hover:bg-slatebg">
+                  <td class="py-3 px-4 font-mono text-xs font-semibold text-steel whitespace-nowrap">3_Indicadores_y_Tendencias</td>
+                  <td class="py-3 px-4 text-slate-700">Tablero KPI, resumen por dependencia, evolución mensual, comparativa por canal y gráficos.</td>
+                  <td class="py-3 px-4 text-slate-600"><span class="bg-slatecard text-navy font-medium text-xs px-2.5 py-1 rounded-full">Temas 3 y 4: Resúmenes ejecutivos</span></td>
+                </tr>
+                <tr class="hover:bg-slatebg">
+                  <td class="py-3 px-4 font-mono text-xs font-semibold text-steel whitespace-nowrap">4_Guia_Taller_IA</td>
+                  <td class="py-3 px-4 text-slate-700">Hoja de ruta con prompts sugeridos y pruebas estadísticas recomendadas.</td>
+                  <td class="py-3 px-4 text-slate-600"><span class="bg-slatecard text-navy font-medium text-xs px-2.5 py-1 rounded-full">Referencia de aula</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Estado cargado (visor de pestañas + tabla + botón de descarga CSV) -->
+        <div id="excel-loaded-state" class="hidden space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-emeraldok/10 border border-emeraldok/25 rounded-xl p-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-emeraldok text-white flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-sm font-bold text-navy truncate" id="loaded-filename">Archivo cargado</p>
+                <p class="text-xs text-slate-600" id="loaded-filemeta">4 hojas detectadas</p>
+              </div>
+            </div>
+
+            <!-- Botón destacado de descarga CSV -->
+            <button type="button" id="btn-download-csv"
+                    class="inline-flex items-center justify-center gap-2 bg-emeraldok hover:bg-emeraldok-light active:scale-[0.99] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer shrink-0">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span>Descargar Hoja 2 en formato .CSV (listo para jamovi Cloud y Colab)</span>
+            </button>
+          </div>
+
+          <!-- Pestañas de las hojas del Excel -->
+          <div id="sheet-tabs" class="flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist" aria-label="Hojas del archivo Excel"></div>
+
+          <!-- Metadatos de la hoja actual -->
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span id="sheet-info-label">Mostrando vista previa</span>
+            <span class="hidden sm:inline">Desplaza horizontal o verticalmente para explorar los registros</span>
+          </div>
+
+          <!-- Contenedor con scroll de la tabla -->
+          <div class="overflow-auto max-h-80 rounded-xl border border-slate-200 shadow-inner bg-white">
+            <table id="excel-preview-table" class="w-full text-left border-collapse text-xs sm:text-sm"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. NAVEGACIÓN POR PESTAÑAS DE LOS 5 TEMAS DEL TEMARIO                 -->
+    <!-- ===================================================================== -->
+    <section aria-label="Temario práctico interactivo" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy">Ruta Práctica de la Sesión 4</h2>
+          <p class="text-sm text-slate-600">Selecciona cada bloque temático, sigue los pasos guiados y copia los prompts o códigos.</p>
+        </div>
+      </div>
+
+      <!-- Barra de pestañas de los 5 temas -->
+      <div class="grid grid-cols-1 sm:grid-cols-5 gap-2" role="tablist" aria-label="Bloques temáticos de la Sesión 4">
+        <button type="button" role="tab" data-topic-tab="1" aria-selected="true"
+                class="topic-tab-btn group flex sm:flex-col items-center sm:items-start justify-between gap-2 p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer bg-navy text-white border-navy shadow-md">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-85">Tema 1</span>
+            <span data-tab-badge="1" class="hidden w-5 h-5 rounded-full bg-emeraldok text-white items-center justify-center text-[11px] font-bold">✓</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">Organización y clasificación</span>
+        </button>
+
+        <button type="button" role="tab" data-topic-tab="2" aria-selected="false"
+                class="topic-tab-btn group flex sm:flex-col items-center sm:items-start justify-between gap-2 p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-steel/50">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-75">Tema 2</span>
+            <span data-tab-badge="2" class="hidden w-5 h-5 rounded-full bg-emeraldok text-white items-center justify-center text-[11px] font-bold">✓</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">Análisis en hojas de cálculo</span>
+        </button>
+
+        <button type="button" role="tab" data-topic-tab="3" aria-selected="false"
+                class="topic-tab-btn group flex sm:flex-col items-center sm:items-start justify-between gap-2 p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-steel/50">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-75">Tema 3</span>
+            <span data-tab-badge="3" class="hidden w-5 h-5 rounded-full bg-emeraldok text-white items-center justify-center text-[11px] font-bold">✓</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">Indicadores y resúmenes</span>
+        </button>
+
+        <button type="button" role="tab" data-topic-tab="4" aria-selected="false"
+                class="topic-tab-btn group flex sm:flex-col items-center sm:items-start justify-between gap-2 p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-steel/50">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-75">Tema 4</span>
+            <span data-tab-badge="4" class="hidden w-5 h-5 rounded-full bg-emeraldok text-white items-center justify-center text-[11px] font-bold">✓</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">Tendencias y conclusiones</span>
+        </button>
+
+        <button type="button" role="tab" data-topic-tab="5" aria-selected="false"
+                class="topic-tab-btn group flex sm:flex-col items-center sm:items-start justify-between gap-2 p-3.5 rounded-xl border-2 text-left transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-steel/50">
+          <div class="flex items-center justify-between w-full gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider opacity-75">Tema 5</span>
+            <span data-tab-badge="5" class="hidden w-5 h-5 rounded-full bg-emeraldok text-white items-center justify-center text-[11px] font-bold">✓</span>
+          </div>
+          <span class="text-xs sm:text-sm font-semibold leading-snug">Taller: Reportes y mejora</span>
+        </button>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- PANEL TEMA 1                                                        -->
+      <!-- =================================================================== -->
+      <article id="topic-panel-1" class="topic-panel bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">BLOQUE 1</span>
+              <span class="bg-slatecard text-steel font-mono text-xs font-semibold px-2.5 py-1 rounded-md">Hoja: 1_Datos_Crudos_Ejercicio</span>
+              <span class="bg-amber-50 text-gold border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md">Herramientas: Gemini + Google Sheets</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">1. Organización y clasificación de información administrativa</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Trabajaremos con <strong>20 registros administrativos "sucios"</strong> que presentan problemas reales de oficina: fechas en formatos mixtos, nombres de dependencias sin estandarizar (<code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">fiis</code>, <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">F.I.C.</code>, <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">Of. Logistica</code>), montos con texto y descripciones libres.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 bg-slatebg hover:bg-emeraldok/10 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer shrink-0 select-none transition-colors">
+            <input type="checkbox" class="topic-complete-cb w-5 h-5 rounded text-emeraldok focus:ring-emeraldok accent-emeraldok cursor-pointer" data-topic-id="1" />
+            <span class="text-sm font-semibold text-navy">Marcar como completado</span>
+          </label>
+        </div>
+
+        <!-- Pasos guiados -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-steel">Pasos prácticos guiados</h4>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Abre <strong>Gemini</strong> (<a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="text-steel underline font-medium">gemini.google.com</a>) y adjunta el archivo <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</code> (o copia las 20 filas de la hoja <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">1_Datos_Crudos_Ejercicio</code>).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Copia y pega el prompt estructurado de abajo para que la IA normalice fechas, nombres de facultades/oficinas, valores numéricos y clasifique cada trámite en 6 categorías oficiales.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Haz clic en <strong>"Exportar a Hojas de cálculo"</strong> en Gemini (o copia la tabla generada y pégala en <strong>Google Sheets</strong>).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span><strong>Validación humana:</strong> Verifica aleatoriamente al menos 3 registros para confirmar que los montos en soles y las categorías asignadas coinciden con la descripción original.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Bloque de Prompt copiable -->
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slatebg">
+          <div class="bg-slatecard px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              Prompt para Gemini (Limpieza y Clasificación)
+            </span>
+            <button type="button" data-copy-target="prompt-tema-1"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar
+            </button>
+          </div>
+          <pre id="prompt-tema-1" class="p-4 text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">Actúa como analista administrativo de la UNI. Adjunto la hoja 1_Datos_Crudos_Ejercicio del archivo Excel. Estandariza las fechas al formato DD/MM/AAAA, unifica los nombres de las facultades y oficinas, extrae solo el valor numérico de los días y montos (en soles), y clasifica cada registro en una de estas 6 categorías: Constancia o Certificado, Requerimiento de Compra, Permiso o Licencia de Personal, Orden de Servicio / Contrato, Mantenimiento de Infraestructura o Solicitud de Viáticos. Devuélvelo en una tabla limpia lista para copiar a Google Sheets.</pre>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- PANEL TEMA 2                                                        -->
+      <!-- =================================================================== -->
+      <article id="topic-panel-2" class="topic-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">BLOQUE 2</span>
+              <span class="bg-slatecard text-steel font-mono text-xs font-semibold px-2.5 py-1 rounded-md">Hoja: 2_Registro_Administrativo</span>
+              <span class="bg-amber-50 text-gold border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md">Herramientas: Gemini + Google Colab</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">2. Análisis asistido de datos contenidos en hojas de cálculo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Exploraremos la base estructurada de <strong>150 expedientes (enero a octubre 2026)</strong> con 14 columnas y fórmula dinámica en <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">Cumple_SLA</code>. Combinaremos preguntas directas en Gemini con análisis automatizado en <strong>Google Colab</strong>.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 bg-slatebg hover:bg-emeraldok/10 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer shrink-0 select-none transition-colors">
+            <input type="checkbox" class="topic-complete-cb w-5 h-5 rounded text-emeraldok focus:ring-emeraldok accent-emeraldok cursor-pointer" data-topic-id="2" />
+            <span class="text-sm font-semibold text-navy">Marcar como completado</span>
+          </label>
+        </div>
+
+        <!-- Pasos guiados -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-steel">Pasos prácticos guiados</h4>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span><strong>Análisis con Gemini:</strong> Adjunta el archivo Excel en Gemini y ejecuta el primer prompt para identificar cuellos de botella, montos por trámite y generar una fórmula condicional lista para Excel/Sheets.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span><strong>Análisis reproducible en Google Colab:</strong> Abre <a href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer" class="text-steel underline font-medium">colab.research.google.com</a> y crea un <em>Nuevo cuaderno</em>.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>En el panel izquierdo de Colab, haz clic en el ícono de carpeta (<strong>Archivos</strong>) y sube <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</code>.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">4</span>
+              <span>Copia el bloque de código Python de abajo, pégalo en una celda de código y presiona <strong>Ejecutar (▶)</strong> para obtener tablas resumen y un gráfico comparativo de barras horizontales.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Prompt para Gemini -->
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slatebg">
+          <div class="bg-slatecard px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              Prompt para Gemini (Diagnóstico y Fórmulas)
+            </span>
+            <button type="button" data-copy-target="prompt-tema-2"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar
+            </button>
+          </div>
+          <pre id="prompt-tema-2" class="p-4 text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">Analiza la hoja 2_Registro_Administrativo. 1) Identifica qué 2 dependencias concentran el mayor incumplimiento de SLA y el mayor tiempo promedio de atención. 2) Calcula el monto total gestionado por tipo de trámite. 3) Dame la fórmula exacta de Excel/Google Sheets para calcular el tiempo promedio solo de los expedientes en estado "Observado".</pre>
+        </div>
+
+        <!-- Bloque de Código Python para Google Colab -->
+        <div class="rounded-2xl border border-slate-800 overflow-hidden bg-slate-900 text-slate-100">
+          <div class="bg-slate-800 px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-700">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-300 flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+              Código Python para Google Colab (pandas + matplotlib)
+            </span>
+            <button type="button" data-copy-target="code-tema-2"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar código
+            </button>
+          </div>
+          <pre id="code-tema-2" class="p-4 text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed text-slate-200">import pandas as pd
+import matplotlib.pyplot as plt
+
+# 1. Cargar la hoja 2_Registro_Administrativo desde el Excel subido a Colab
+archivo = "Sesion4_Analisis_Administrativo_UNI_IA.xlsx"
+df = pd.read_excel(archivo, sheet_name="2_Registro_Administrativo")
+
+# 2. Resumen general de cumplimiento de SLA
+total = len(df)
+cumple_sla = (df["Cumple_SLA"].astype(str).str.strip().str.lower().isin(["sí", "si"])).mean() * 100
+print(f"Total de expedientes analizados: {total}")
+print(f"Cumplimiento global de SLA: {cumple_sla:.1f}%\n")
+
+# 3. Tiempo promedio y cumplimiento de SLA por Dependencia
+resumen_dep = (
+    df.groupby("Facultad_Dependencia")
+    .agg(
+        Expedientes=("Tiempo_Atencion_Dias", "count"),
+        Tiempo_Promedio_Dias=("Tiempo_Atencion_Dias", "mean"),
+        Cumplimiento_SLA_Pct=("Cumple_SLA", lambda s: s.astype(str).str.strip().str.lower().isin(["sí", "si"]).mean() * 100)
+    )
+    .sort_values("Tiempo_Promedio_Dias", ascending=False)
+    .round(2)
+)
+print("=== RESUMEN POR DEPENDENCIA ===")
+print(resumen_dep, "\n")
+
+# 4. Tiempo promedio por Canal de Ingreso
+resumen_canal = (
+    df.groupby("Canal_Ingreso")["Tiempo_Atencion_Dias"]
+    .agg(["count", "mean"])
+    .rename(columns={"count": "Expedientes", "mean": "Tiempo_Promedio_Dias"})
+    .sort_values("Tiempo_Promedio_Dias", ascending=False)
+    .round(2)
+)
+print("=== RESUMEN POR CANAL DE INGRESO ===")
+print(resumen_canal)
+
+# 5. Gráfico de barras horizontales: Tiempo promedio por Dependencia
+fig, ax = plt.subplots(figsize=(9, 5))
+datos_plot = resumen_dep.sort_values("Tiempo_Promedio_Dias", ascending=True)
+colores = ["#B7791F" if v > 10 else "#2C5282" for v in datos_plot["Tiempo_Promedio_Dias"]]
+
+barras = ax.barh(datos_plot.index, datos_plot["Tiempo_Promedio_Dias"], color=colores)
+ax.set_title("Tiempo Promedio de Atención por Dependencia (UNI - 2026)", fontsize=13, fontweight="bold", color="#1B365D")
+ax.set_xlabel("Días promedio de atención")
+ax.grid(axis="x", linestyle="--", alpha=0.4)
+
+for barra in barras:
+    ancho = barra.get_width()
+    ax.text(ancho + 0.2, barra.get_y() + barra.get_height()/2, f"{ancho:.2f} d", va="center", fontsize=9, fontweight="bold")
+
+plt.tight_layout()
+plt.show()</pre>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- PANEL TEMA 3                                                        -->
+      <!-- =================================================================== -->
+      <article id="topic-panel-3" class="topic-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">BLOQUE 3</span>
+              <span class="bg-slatecard text-steel font-mono text-xs font-semibold px-2.5 py-1 rounded-md">Hoja: 3_Indicadores_y_Tendencias</span>
+              <span class="bg-amber-50 text-gold border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md">Herramienta: Gemini</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">3. Interpretación de indicadores y elaboración de resúmenes ejecutivos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Transformaremos los datos del tablero KPI (tarjetas de indicadores, resumen por dependencia, evolución mensual y comparativa por canal) en un <strong>resumen ejecutivo gerencial</strong> listo para la alta dirección universitaria.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 bg-slatebg hover:bg-emeraldok/10 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer shrink-0 select-none transition-colors">
+            <input type="checkbox" class="topic-complete-cb w-5 h-5 rounded text-emeraldok focus:ring-emeraldok accent-emeraldok cursor-pointer" data-topic-id="3" />
+            <span class="text-sm font-semibold text-navy">Marcar como completado</span>
+          </label>
+        </div>
+
+        <!-- Tarjetas KPI de referencia rápida -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-steel">Hallazgos clave esperados del tablero (Referencia para validar a la IA)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="bg-slatebg border border-slate-200 rounded-xl p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Volumen analizado</p>
+              <p class="text-2xl font-extrabold text-navy mt-1">150</p>
+              <p class="text-xs text-slate-600 mt-1">Expedientes (ene–oct 2026)</p>
+            </div>
+            <div class="bg-emeraldok/5 border border-emeraldok/25 rounded-xl p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-emeraldok">Cumplimiento global SLA</p>
+              <p class="text-2xl font-extrabold text-emeraldok mt-1">76.0%</p>
+              <p class="text-xs text-slate-600 mt-1">Meta institucional de referencia</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-gold">Brecha por dependencia</p>
+              <p class="text-lg font-extrabold text-navy mt-1">14.75 d <span class="text-xs font-normal text-slate-500">vs</span> 5.71 d</p>
+              <p class="text-xs text-slate-700 mt-1">Of. Logística vs. Sec. General</p>
+            </div>
+            <div class="bg-blue-50/70 border border-steel/25 rounded-xl p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-steel">Impacto digitalización</p>
+              <p class="text-lg font-extrabold text-navy mt-1">11.48 d <span class="text-xs font-normal text-slate-500">vs</span> 6.48 d</p>
+              <p class="text-xs text-slate-700 mt-1">Presencial vs. SGD (Virtual)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pasos guiados -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-steel">Pasos prácticos guiados</h4>
+          <ol class="space-y-3 text-sm text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span>Revisa los indicadores de la hoja <code class="font-mono text-xs bg-slatecard px-1.5 py-0.5 rounded">3_Indicadores_y_Tendencias</code> en el visor superior o en tu Excel.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span>Copia el prompt de abajo y envíalo a Gemini (manteniendo el archivo Excel adjunto o pegando la tabla de indicadores).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span>Contrasta cada cifra del resumen redactado por Gemini contra las 4 tarjetas KPI de referencia superior para asegurar <strong>cero alucinaciones numéricas</strong>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Prompt para Gemini -->
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slatebg">
+          <div class="bg-slatecard px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              Prompt para Gemini (Resumen Ejecutivo para la DGA)
+            </span>
+            <button type="button" data-copy-target="prompt-tema-3"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar
+            </button>
+          </div>
+          <pre id="prompt-tema-3" class="p-4 text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">Con base en los indicadores de la hoja 3_Indicadores_y_Tendencias, redacta un resumen ejecutivo formal (máximo 250 palabras) dirigido a la Dirección General de Administración (DGA) de la UNI. Estructura el texto en: 1) Situación general del cumplimiento de SLA, 2) Principales cuellos de botella operativos, 3) Impacto de la digitalización (SGD y Mesa Virtual vs. Presencial) y 4) Dos recomendaciones inmediatas de gestión.</pre>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- PANEL TEMA 4                                                        -->
+      <!-- =================================================================== -->
+      <article id="topic-panel-4" class="topic-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-navy text-white text-xs font-bold px-2.5 py-1 rounded-md">BLOQUE 4</span>
+              <span class="bg-slatecard text-steel font-mono text-xs font-semibold px-2.5 py-1 rounded-md">Hojas: 2_Registro_Administrativo (.CSV) y 3_Indicadores_y_Tendencias</span>
+              <span class="bg-amber-50 text-gold border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md">Herramientas: jamovi Cloud + Colab + Gemini</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">4. Identificación de tendencias y generación de conclusiones</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Validaremos estadísticamente las relaciones y diferencias encontradas usando <strong>jamovi Cloud</strong> (gratuito en el navegador, sin instalar nada) y luego traduciremos los resultados a conclusiones gerenciales claras con Gemini.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 bg-slatebg hover:bg-emeraldok/10 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer shrink-0 select-none transition-colors">
+            <input type="checkbox" class="topic-complete-cb w-5 h-5 rounded text-emeraldok focus:ring-emeraldok accent-emeraldok cursor-pointer" data-topic-id="4" />
+            <span class="text-sm font-semibold text-navy">Marcar como completado</span>
+          </label>
+        </div>
+
+        <!-- Atajo al convertidor CSV -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-blue-50/70 border border-steel/20 rounded-xl p-4">
+          <div class="text-sm text-navy">
+            <strong>Paso previo:</strong> Para abrir los datos en jamovi Cloud necesitas la Hoja 2 en formato <code class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border">.csv</code>.
+          </div>
+          <button type="button" id="btn-jump-csv"
+                  class="inline-flex items-center justify-center gap-1.5 bg-steel hover:bg-navy text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors cursor-pointer shrink-0">
+            Ir al Convertidor CSV ↑
+          </button>
+        </div>
+
+        <!-- Guía paso a paso en jamovi Cloud -->
+        <div class="space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-steel">Guía paso a paso en jamovi Cloud (cloud.jamovi.org)</h4>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Prueba 1 -->
+            <div class="bg-slatebg border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <h5 class="font-bold text-sm text-navy">Matriz de Correlaciones</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                En jamovi Cloud, abre el archivo <code class="font-mono bg-white px-1 rounded">.csv</code> desde el menú <strong>☰ &gt; Abrir</strong>. Luego ve a:
+              </p>
+              <div class="bg-white border border-slate-200 rounded-lg p-2.5 text-xs font-medium text-steel">
+                Regresión &gt; Matriz de Correlaciones
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Arrastra <code class="font-mono bg-slatecard px-1 rounded">Tiempo_Atencion_Dias</code> y <code class="font-mono bg-slatecard px-1 rounded">Satisfaccion_Usuario</code>.
+              </p>
+              <p class="text-xs font-semibold text-emeraldok bg-emeraldok/10 rounded-lg p-2">
+                Resultado esperado: Correlación negativa significativa (r ≈ -0.51, p &lt; .001). A mayor demora, menor satisfacción.
+              </p>
+            </div>
+
+            <!-- Prueba 2 -->
+            <div class="bg-slatebg border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <h5 class="font-bold text-sm text-navy">ANOVA de un factor</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Para comprobar si las diferencias de tiempos entre canales o dependencias son estadísticamente significativas, ve a:
+              </p>
+              <div class="bg-white border border-slate-200 rounded-lg p-2.5 text-xs font-medium text-steel">
+                ANOVA &gt; ANOVA de un factor
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Variable dependiente:</strong> <code class="font-mono bg-slatecard px-1 rounded">Tiempo_Atencion_Dias</code>.<br />
+                <strong>Variable de agrupación:</strong> <code class="font-mono bg-slatecard px-1 rounded">Canal_Ingreso</code> (y luego repite con <code class="font-mono bg-slatecard px-1 rounded">Facultad_Dependencia</code>). Activa <em>Tabla de descriptivos</em>.
+              </p>
+            </div>
+
+            <!-- Prueba 3 -->
+            <div class="bg-slatebg border border-slate-200 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <h5 class="font-bold text-sm text-navy">Revisión de Estacionalidad</h5>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Complementa las pruebas observando la evolución mensual en la hoja <code class="font-mono bg-white px-1 rounded">3_Indicadores_y_Tendencias</code>.
+              </p>
+              <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-900">
+                <strong>Picos de demanda detectados:</strong><br />
+                • <strong>Marzo:</strong> 24 expedientes<br />
+                • <strong>Agosto:</strong> 23 expedientes
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Coinciden con el inicio de los ciclos académicos universitarios, lo que permite planificar refuerzos operativos preventivos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt para Gemini -->
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slatebg">
+          <div class="bg-slatecard px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              Prompt para Gemini (Traducir Estadística a Lenguaje Gerencial)
+            </span>
+            <button type="button" data-copy-target="prompt-tema-4"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar
+            </button>
+          </div>
+          <pre id="prompt-tema-4" class="p-4 text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">Adjunto/pego los resultados de correlación y ANOVA obtenidos en jamovi Cloud sobre los expedientes de la UNI. Traduce estos hallazgos estadísticos (valor r, valor p y medias por grupo) a 3 conclusiones claras en lenguaje gerencial para autoridades universitarias no especialistas en estadística.</pre>
+        </div>
+      </article>
+
+      <!-- =================================================================== -->
+      <!-- PANEL TEMA 5 (TALLER + CUADERNO DE NOTAS INTEGRADO)                 -->
+      <!-- =================================================================== -->
+      <article id="topic-panel-5" class="topic-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-gold text-white text-xs font-bold px-2.5 py-1 rounded-md">BLOQUE 5 · TALLER</span>
+              <span class="bg-slatecard text-steel font-mono text-xs font-semibold px-2.5 py-1 rounded-md">Foco: Observacion_Breve (Oficina de Logística)</span>
+              <span class="bg-amber-50 text-gold border border-amber-200 text-xs font-semibold px-2.5 py-1 rounded-md">Herramientas: Gemini + Colab / Looker Studio</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-navy">5. Taller: Análisis de registros administrativos y elaboración de reportes</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Integra el análisis cuantitativo y cualitativo de las observaciones registradas en el cuello de botella crítico (<strong>Oficina de Logística</strong>) para proponer un mini-reporte de mejora accionable.
+            </p>
+          </div>
+          <label class="inline-flex items-center gap-2.5 bg-slatebg hover:bg-emeraldok/10 border border-slate-200 rounded-xl px-4 py-2.5 cursor-pointer shrink-0 select-none transition-colors">
+            <input type="checkbox" class="topic-complete-cb w-5 h-5 rounded text-emeraldok focus:ring-emeraldok accent-emeraldok cursor-pointer" data-topic-id="5" />
+            <span class="text-sm font-semibold text-navy">Marcar como completado</span>
+          </label>
+        </div>
+
+        <!-- Reto guiado y rúbrica/checklist de entregables -->
+        <div class="bg-slatebg border border-slate-200 rounded-2xl p-5 space-y-3">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            Rúbrica y Checklist del Entregable del Taller
+          </h4>
+          <p class="text-xs sm:text-sm text-slate-600">Asegúrate de que tu mini-reporte de mejora incluya estos 3 componentes clave:</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+            <label class="flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-3.5 cursor-pointer hover:border-steel/40 transition-colors">
+              <input type="checkbox" class="rubric-cb mt-0.5 w-4 h-4 rounded accent-emeraldok cursor-pointer" data-rubric-id="r1" />
+              <div class="text-xs sm:text-sm">
+                <span class="font-bold text-navy block">1. Diagnóstico cuantitativo</span>
+                <span class="text-slate-600">Tiempo promedio de Logística (14.75 d), % incumplimiento de SLA y comparación con el promedio institucional.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-3.5 cursor-pointer hover:border-steel/40 transition-colors">
+              <input type="checkbox" class="rubric-cb mt-0.5 w-4 h-4 rounded accent-emeraldok cursor-pointer" data-rubric-id="r2" />
+              <div class="text-xs sm:text-sm">
+                <span class="font-bold text-navy block">2. Causas raíz cualitativas</span>
+                <span class="text-slate-600">Agrupación de los textos de <code class="font-mono text-[11px]">Observacion_Breve</code> en 3 categorías principales con su frecuencia aproximada.</span>
+              </div>
+            </label>
+            <label class="flex items-start gap-2.5 bg-white border border-slate-200 rounded-xl p-3.5 cursor-pointer hover:border-steel/40 transition-colors">
+              <input type="checkbox" class="rubric-cb mt-0.5 w-4 h-4 rounded accent-emeraldok cursor-pointer" data-rubric-id="r3" />
+              <div class="text-xs sm:text-sm">
+                <span class="font-bold text-navy block">3. Plan de mejora (-25%)</span>
+                <span class="text-slate-600">3 acciones concretas, responsable sugerido y meta medible para reducir el tiempo promedio en un 25%.</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Prompt del Taller -->
+        <div class="rounded-2xl border border-slate-200 overflow-hidden bg-slatebg">
+          <div class="bg-slatecard px-4 py-2.5 flex items-center justify-between gap-2 border-b border-slate-200">
+            <span class="text-xs font-bold uppercase tracking-wider text-navy flex items-center gap-2">
+              <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              Prompt para Gemini (Causas Raíz y Plan de Mejora)
+            </span>
+            <button type="button" data-copy-target="prompt-tema-5"
+                    class="copy-btn inline-flex items-center gap-1.5 bg-navy hover:bg-navy-light text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar
+            </button>
+          </div>
+          <pre id="prompt-tema-5" class="p-4 text-sm text-slate-800 whitespace-pre-wrap font-sans leading-relaxed">Filtra los expedientes de la "Oficina de Logística" que no cumplieron el SLA (Cumple_SLA = No). Analiza la columna Observacion_Breve, agrupa los motivos de demora en 3 categorías de causa raíz con su frecuencia aproximada, y redacta un mini-reporte de mejora con 3 acciones concretas, responsable sugerido y meta para reducir el tiempo promedio de atención en un 25%.</pre>
+        </div>
+
+        <!-- Cuaderno de notas del participante integrado -->
+        <div class="rounded-2xl border-2 border-steel/25 bg-white overflow-hidden shadow-sm">
+          <div class="bg-navy text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm sm:text-base font-bold flex items-center gap-2">
+                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+                Cuaderno de Trabajo del Participante (Entregable del Taller)
+              </h4>
+              <p class="text-xs text-slate-300">Redacta o pega aquí tu borrador de reporte validado. Se guarda automáticamente en tu navegador.</p>
+            </div>
+            <span id="notebook-save-status" class="text-xs bg-white/15 px-2.5 py-1 rounded-full text-emerald-200 self-start sm:self-auto">
+              Guardado automático activo
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-3">
+            <textarea id="participant-notebook" rows="9"
+                      placeholder="Ejemplo de estructura para tu entregable:&#10;&#10;INFORME DE MEJORA OPERATIVA – OFICINA DE LOGÍSTICA (UNI)&#10;1. Diagnóstico cuantitativo: ...&#10;2. Causas raíz identificadas (Observacion_Breve): ...&#10;3. Plan de mejora (Meta: -25% en tiempo de atención): ..."
+                      class="w-full rounded-xl border border-slate-300 focus:border-steel focus:ring-2 focus:ring-steel/20 p-3.5 text-sm text-slate-800 leading-relaxed resize-y outline-none transition-all"></textarea>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <span id="notebook-word-count" class="text-xs text-slate-500">0 palabras · 0 caracteres</span>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-copy-notebook"
+                        class="inline-flex items-center gap-1.5 bg-steel hover:bg-navy text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Copiar mi borrador de reporte
+                </button>
+                <button type="button" id="btn-download-notebook"
+                        class="inline-flex items-center gap-1.5 bg-emeraldok hover:bg-emeraldok-light text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  Descargar reporte en .txt
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 5. PIE DE PÁGINA CON NOTA DE ÉTICA Y CONFIDENCIALIDAD                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-dark text-slate-300 mt-12 border-t-4 border-steel">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-4">
+      <div class="flex items-start gap-3 bg-white/5 border border-white/10 rounded-xl p-4">
+        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <p class="font-bold text-white">Compromiso de Uso Ético y Confidencialidad de Datos Administrativos</p>
+          <p class="mt-1 text-slate-300">
+            Los registros incluidos en <code class="font-mono text-amber-200">Sesion4_Analisis_Administrativo_UNI_IA.xlsx</code> son datos simulados con fines estrictamente académicos. En tu labor diaria en la administración pública, <strong>nunca subas datos personales sensibles reales</strong> (DNI, direcciones, historias médicas, información financiera confidencial o resoluciones reservadas) a herramientas públicas de Inteligencia Artificial. Anonimiza siempre tus bases de datos y aplica revisión humana antes de emitir reportes oficiales.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400 pt-2">
+        <p>Curso: Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa · Sesión 4</p>
+        <p><strong class="text-white">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · Desarrollo Global · Escuela de Gestión Pública | UNI</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TIPO TOAST                                               -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2 max-w-xs sm:max-w-sm"></div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT AUTOCONTENIDA                                       -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Claves de persistencia en localStorage
+      const STORAGE_KEYS = {
+        PROGRESS: 'uni_ia_s4_progress_v1',
+        RUBRIC: 'uni_ia_s4_rubric_v1',
+        NOTEBOOK: 'uni_ia_s4_notebook_v1',
+        ACTIVE_TAB: 'uni_ia_s4_active_tab_v1',
+      };
+
+      // Estado en memoria del libro Excel cargado
+      let currentWorkbook = null;
+      let currentFileName = '';
+
+      // -------------------------------------------------------------------
+      // 1. UTILIDAD DE NOTIFICACIONES TOAST (SIN USAR alert())
+      // -------------------------------------------------------------------
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        const bgClass =
+          type === 'error'
+            ? 'bg-red-700 text-white border-red-800'
+            : type === 'info'
+            ? 'bg-navy text-white border-steel'
+            : 'bg-emeraldok text-white border-emeraldok-light';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0 ${bgClass}`;
+        toast.innerHTML = `
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            ${
+              type === 'error'
+                ? '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+                : '<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>'
+            }
+          </svg>
+          <span>${escapeHtml(message)}</span>
+        `;
+
+        container.appendChild(toast);
+
+        // Animar entrada
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        // Auto-ocultar después de 3.2 segundos
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // Escapar HTML para evitar inyección al renderizar celdas de Excel o mensajes
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // -------------------------------------------------------------------
+      // 2. COPIADO AL PORTAPAPELES ROBUSTO (COMPATIBLE CON IFRAMES / MOODLE)
+      // -------------------------------------------------------------------
+      function copyTextToClipboard(text, successMsg = 'Copiado al portapapeles') {
+        if (!text || !text.trim()) {
+          showToast('No hay texto para copiar.', 'error');
+          return;
+        }
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = text;
+          tempTextarea.setAttribute('readonly', '');
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.top = '-9999px';
+          tempTextarea.style.left = '-9999px';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+
+          if (ok) {
+            showToast(successMsg, 'success');
+          } else {
+            showToast('No se pudo copiar automáticamente. Selecciona el texto manualmente.', 'error');
+          }
+        } catch (err) {
+          console.error('Error al copiar:', err);
+          showToast('Error al copiar al portapapeles.', 'error');
+        }
+      }
+
+      // Asignar eventos a todos los botones de copiar prompts/código
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            copyTextToClipboard(targetEl.innerText || targetEl.textContent, 'Contenido copiado. ¡Listo para pegar!');
+          }
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // 3. NAVEGACIÓN POR PESTAÑAS DE LOS 5 TEMAS
+      // -------------------------------------------------------------------
+      const topicTabBtns = document.querySelectorAll('.topic-tab-btn');
+      const topicPanels = document.querySelectorAll('.topic-panel');
+
+      function activateTopicTab(topicNumber) {
+        topicTabBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('data-topic-tab') === String(topicNumber);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          if (isActive) {
+            btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-steel/50');
+            btn.classList.add('bg-navy', 'text-white', 'border-navy', 'shadow-md');
+          } else {
+            btn.classList.remove('bg-navy', 'text-white', 'border-navy', 'shadow-md');
+            btn.classList.add('bg-white', 'text-slate-700', 'border-slate-200', 'hover:border-steel/50');
+          }
+        });
+
+        topicPanels.forEach((panel) => {
+          const panelId = panel.id.replace('topic-panel-', '');
+          panel.classList.toggle('hidden', panelId !== String(topicNumber));
+        });
+
+        try {
+          localStorage.setItem(STORAGE_KEYS.ACTIVE_TAB, String(topicNumber));
+        } catch (e) {
+          // Ignorar si localStorage está deshabilitado
+        }
+      }
+
+      topicTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activateTopicTab(btn.getAttribute('data-topic-tab'));
+        });
+      });
+
+      // Restaurar pestaña activa si existe
+      try {
+        const savedTab = localStorage.getItem(STORAGE_KEYS.ACTIVE_TAB);
+        if (savedTab && ['1', '2', '3', '4', '5'].includes(savedTab)) {
+          activateTopicTab(savedTab);
+        }
+      } catch (e) {}
+
+      // -------------------------------------------------------------------
+      // 4. BARRA DE PROGRESO CON PERSISTENCIA EN localStorage
+      // -------------------------------------------------------------------
+      const completeCheckboxes = document.querySelectorAll('.topic-complete-cb');
+      const progressBar = document.getElementById('progress-bar');
+      const progressText = document.getElementById('progress-text');
+      const progressPercent = document.getElementById('progress-percent');
+      const progressStatusMsg = document.getElementById('progress-status-msg');
+      const btnResetProgress = document.getElementById('btn-reset-progress');
+
+      function loadProgressState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.PROGRESS);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveProgressState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function updateProgressUI() {
+        const state = loadProgressState();
+        let completedCount = 0;
+        const total = completeCheckboxes.length;
+
+        completeCheckboxes.forEach((cb) => {
+          const id = cb.getAttribute('data-topic-id');
+          const checked = Boolean(state[id]);
+          cb.checked = checked;
+          if (checked) completedCount++;
+
+          // Mostrar check verde en la pestaña correspondiente
+          const badge = document.querySelector(`[data-tab-badge="${id}"]`);
+          if (badge) {
+            badge.classList.toggle('hidden', !checked);
+            badge.classList.toggle('inline-flex', checked);
+          }
+        });
+
+        const pct = Math.round((completedCount / total) * 100);
+        if (progressBar) progressBar.style.width = `${pct}%`;
+        if (progressText) progressText.textContent = `${completedCount} de ${total} bloques completados`;
+        if (progressPercent) progressPercent.textContent = `${pct}%`;
+
+        if (progressStatusMsg) {
+          if (completedCount === total) {
+            progressStatusMsg.innerHTML =
+              '<span class="font-semibold text-emeraldok">¡Excelente trabajo! Has completado todos los bloques prácticos de la Sesión 4.</span>';
+          } else if (completedCount > 0) {
+            progressStatusMsg.textContent = `Vas muy bien. Te faltan ${total - completedCount} bloque(s) para finalizar la sesión.`;
+          } else {
+            progressStatusMsg.textContent = 'Marca cada bloque como completado a medida que avances en el laboratorio.';
+          }
+        }
+      }
+
+      completeCheckboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const state = loadProgressState();
+          const id = cb.getAttribute('data-topic-id');
+          state[id] = cb.checked;
+          saveProgressState(state);
+          updateProgressUI();
+
+          if (cb.checked) {
+            showToast(`Bloque ${id} marcado como completado.`, 'success');
+          }
+        });
+      });
+
+      if (btnResetProgress) {
+        btnResetProgress.addEventListener('click', () => {
+          saveProgressState({});
+          updateProgressUI();
+          showToast('Progreso de la sesión reiniciado.', 'info');
+        });
+      }
+
+      updateProgressUI();
+
+      // -------------------------------------------------------------------
+      // 5. VISOR INTERACTIVO DE EXCEL (SheetJS) Y CONVERTIDOR A CSV
+      // -------------------------------------------------------------------
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('excel-file-input');
+      const btnSelectFile = document.getElementById('btn-select-file');
+      const emptyState = document.getElementById('excel-empty-state');
+      const loadedState = document.getElementById('excel-loaded-state');
+      const loadedFilename = document.getElementById('loaded-filename');
+      const loadedFilemeta = document.getElementById('loaded-filemeta');
+      const sheetTabsContainer = document.getElementById('sheet-tabs');
+      const sheetInfoLabel = document.getElementById('sheet-info-label');
+      const previewTable = document.getElementById('excel-preview-table');
+      const btnDownloadCsv = document.getElementById('btn-download-csv');
+      const btnJumpCsv = document.getElementById('btn-jump-csv');
+
+      function loadWorkbookFromArrayBuffer(buffer, filename) {
+        if (typeof XLSX === 'undefined') {
+          showToast('No se pudo cargar la librería SheetJS. Verifica tu conexión a internet.', 'error');
+          return;
+        }
+        try {
+          const data = new Uint8Array(buffer);
+          currentWorkbook = XLSX.read(data, { type: 'array' });
+          currentFileName = filename;
+          if (!currentWorkbook.SheetNames || currentWorkbook.SheetNames.length === 0) {
+            showToast('El archivo Excel no contiene hojas legibles.', 'error');
+            return;
+          }
+          renderLoadedWorkbook();
+          showToast(`Archivo "${filename}" cargado correctamente.`, 'success');
+        } catch (err) {
+          console.error('Error leyendo Excel:', err);
+          showToast('No se pudo leer el archivo. Asegúrate de subir un .xlsx válido.', 'error');
+        }
+      }
+
+      const btnLoadSample = document.getElementById('btn-load-sample-xlsx');
+      if (btnLoadSample) {
+        btnLoadSample.addEventListener('click', async () => {
+          try {
+            const resp = await fetch('plantillas/Sesion4_Analisis_Administrativo_UNI_IA.xlsx');
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const buf = await resp.arrayBuffer();
+            loadWorkbookFromArrayBuffer(buf, 'Sesion4_Analisis_Administrativo_UNI_IA.xlsx');
+          } catch (err) {
+            console.error(err);
+            showToast('Descarga el archivo .xlsx y selecciónalo arriba con el botón azul.', 'info');
+          }
+        });
+      }
+
+      function handleExcelFile(file) {
+        if (!file) return;
+        if (typeof XLSX === 'undefined') {
+          showToast('No se pudo cargar la librería SheetJS. Verifica tu conexión a internet.', 'error');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const data = new Uint8Array(e.target.result);
+            currentWorkbook = XLSX.read(data, { type: 'array' });
+            currentFileName = file.name;
+
+            if (!currentWorkbook.SheetNames || currentWorkbook.SheetNames.length === 0) {
+              showToast('El archivo Excel no contiene hojas legibles.', 'error');
+              return;
+            }
+
+            renderLoadedWorkbook();
+            showToast(`Archivo "${file.name}" cargado correctamente.`, 'success');
+          } catch (err) {
+            console.error('Error leyendo Excel:', err);
+            showToast('No se pudo leer el archivo. Asegúrate de subir un .xlsx válido.', 'error');
+          }
+        };
+        reader.onerror = function () {
+          showToast('Error al leer el archivo local.', 'error');
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function renderLoadedWorkbook() {
+        emptyState.classList.add('hidden');
+        loadedState.classList.remove('hidden');
+
+        loadedFilename.textContent = currentFileName;
+        loadedFilemeta.textContent = `${currentWorkbook.SheetNames.length} hoja(s) disponible(s) para previsualización`;
+
+        sheetTabsContainer.innerHTML = '';
+
+        currentWorkbook.SheetNames.forEach((sheetName, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'tab');
+          btn.dataset.sheetName = sheetName;
+          btn.textContent = sheetName;
+          btn.className =
+            idx === 0
+              ? 'sheet-tab-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-navy text-white shadow-sm cursor-pointer transition-colors'
+              : 'sheet-tab-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slatecard text-slate-700 hover:bg-slate-200 cursor-pointer transition-colors';
+
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.sheet-tab-btn').forEach((b) => {
+              b.className =
+                'sheet-tab-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-slatecard text-slate-700 hover:bg-slate-200 cursor-pointer transition-colors';
+            });
+            btn.className =
+              'sheet-tab-btn px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-navy text-white shadow-sm cursor-pointer transition-colors';
+            renderSheetTable(sheetName);
+          });
+
+          sheetTabsContainer.appendChild(btn);
+        });
+
+        // Renderizar la primera hoja por defecto
+        renderSheetTable(currentWorkbook.SheetNames[0]);
+      }
+
+      function renderSheetTable(sheetName) {
+        try {
+          const sheet = currentWorkbook.Sheets[sheetName];
+          const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: '' });
+
+          // Filtrar filas completamente vacías al final
+          const nonEmptyRows = rows.filter((r) => r.some((cell) => String(cell).trim() !== ''));
+
+          if (nonEmptyRows.length === 0) {
+            previewTable.innerHTML = '<tbody><tr><td class="p-6 text-center text-slate-500">Esta hoja está vacía.</td></tr></tbody>';
+            sheetInfoLabel.textContent = `Hoja "${sheetName}": sin datos`;
+            return;
+          }
+
+          const maxCols = Math.max(...nonEmptyRows.map((r) => r.length));
+          const maxPreviewRows = 200; // Límite cómodo para rendimiento fluido
+          const displayRows = nonEmptyRows.slice(0, maxPreviewRows);
+
+          let html = '<thead><tr class="bg-navy text-white sticky top-0 z-10">';
+          html += '<th class="py-2.5 px-3 font-mono text-[11px] text-slate-300 border-r border-white/10 text-center">#</th>';
+          const headerRow = displayRows[0];
+          for (let c = 0; c < maxCols; c++) {
+            const val = headerRow[c] !== undefined ? headerRow[c] : '';
+            html += `<th class="py-2.5 px-3 font-semibold whitespace-nowrap border-r border-white/10">${escapeHtml(val || `Col ${c + 1}`)}</th>`;
+          }
+          html += '</tr></thead><tbody class="divide-y divide-slate-200">';
+
+          for (let r = 1; r < displayRows.length; r++) {
+            const row = displayRows[r];
+            html += `<tr class="${r % 2 === 0 ? 'bg-slatebg/70' : 'bg-white'} hover:bg-blue-50/50">`;
+            html += `<td class="py-2 px-3 font-mono text-[11px] text-slate-400 border-r border-slate-200 text-center">${r}</td>`;
+            for (let c = 0; c < maxCols; c++) {
+              const cellVal = row[c] !== undefined ? String(row[c]) : '';
+              html += `<td class="py-2 px-3 text-slate-700 whitespace-nowrap max-w-xs truncate border-r border-slate-100" title="${escapeHtml(cellVal)}">${escapeHtml(cellVal)}</td>`;
+            }
+            html += '</tr>';
+          }
+          html += '</tbody>';
+
+          previewTable.innerHTML = html;
+          const showingNote =
+            nonEmptyRows.length > maxPreviewRows
+              ? `Mostrando las primeras ${maxPreviewRows} filas de ${nonEmptyRows.length}`
+              : `${Math.max(0, nonEmptyRows.length - 1)} fila(s) de datos · ${maxCols} columna(s)`;
+          sheetInfoLabel.textContent = `Hoja "${sheetName}" — ${showingNote}`;
+        } catch (err) {
+          console.error('Error renderizando tabla:', err);
+          showToast('Ocurrió un error al mostrar esta hoja.', 'error');
+        }
+      }
+
+      // Exportar Hoja 2 (2_Registro_Administrativo) a CSV con BOM UTF-8
+      function downloadSheet2AsCsv() {
+        if (!currentWorkbook) {
+          showToast('Primero carga el archivo Excel en la zona superior.', 'info');
+          return;
+        }
+        try {
+          // Buscar exactamente 2_Registro_Administrativo o usar la segunda hoja como respaldo
+          const targetName =
+            currentWorkbook.SheetNames.find((n) => n.trim() === '2_Registro_Administrativo') ||
+            currentWorkbook.SheetNames[1] ||
+            currentWorkbook.SheetNames[0];
+
+          const sheet = currentWorkbook.Sheets[targetName];
+          const csvContent = XLSX.utils.sheet_to_csv(sheet, { FS: ',', RS: '\r\n' });
+
+          // Agregar BOM (\uFEFF) para preservar tildes y ñ en jamovi Cloud, Colab y Excel
+          const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.setAttribute('download', `${targetName}.csv`);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          URL.revokeObjectURL(url);
+
+          showToast(`Descargado "${targetName}.csv" listo para jamovi Cloud y Colab.`, 'success');
+        } catch (err) {
+          console.error('Error exportando CSV:', err);
+          showToast('No se pudo generar el archivo CSV.', 'error');
+        }
+      }
+
+      // Eventos de carga (clic y arrastrar/soltar)
+      btnSelectFile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropZone.addEventListener('click', () => {
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleExcelFile(e.target.files[0]);
+          fileInput.value = ''; // Permitir recargar el mismo archivo si se desea
+        }
+      });
+
+      ['dragenter', 'dragover'].forEach((evtName) => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add('border-navy', 'bg-blue-50/70');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach((evtName) => {
+        dropZone.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove('border-navy', 'bg-blue-50/70');
+        });
+      });
+
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleExcelFile(files[0]);
+        }
+      });
+
+      btnDownloadCsv.addEventListener('click', downloadSheet2AsCsv);
+
+      if (btnJumpCsv) {
+        btnJumpCsv.addEventListener('click', () => {
+          const viewer = document.getElementById('excel-viewer-section');
+          if (viewer) {
+            viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (currentWorkbook) {
+            showToast('Haz clic en el botón verde para descargar la Hoja 2 en .CSV.', 'info');
+          } else {
+            showToast('Sube el archivo Excel aquí para convertir la Hoja 2 a .CSV.', 'info');
+          }
+        });
+      }
+
+      // -------------------------------------------------------------------
+      // 6. RÚBRICA Y CUADERNO DE NOTAS DEL PARTICIPANTE (TEMA 5)
+      // -------------------------------------------------------------------
+      const rubricCheckboxes = document.querySelectorAll('.rubric-cb');
+      const notebookTextarea = document.getElementById('participant-notebook');
+      const notebookWordCount = document.getElementById('notebook-word-count');
+      const notebookSaveStatus = document.getElementById('notebook-save-status');
+      const btnCopyNotebook = document.getElementById('btn-copy-notebook');
+      const btnDownloadNotebook = document.getElementById('btn-download-notebook');
+
+      // Cargar estado de rúbrica
+      try {
+        const savedRubric = JSON.parse(localStorage.getItem(STORAGE_KEYS.RUBRIC) || '{}');
+        rubricCheckboxes.forEach((cb) => {
+          const rid = cb.getAttribute('data-rubric-id');
+          cb.checked = Boolean(savedRubric[rid]);
+          cb.addEventListener('change', () => {
+            savedRubric[rid] = cb.checked;
+            localStorage.setItem(STORAGE_KEYS.RUBRIC, JSON.stringify(savedRubric));
+          });
+        });
+      } catch (e) {}
+
+      // Actualizar contador de palabras y guardar cuaderno
+      function updateNotebookCounter(text) {
+        const trimmed = text.trim();
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        const chars = text.length;
+        if (notebookWordCount) {
+          notebookWordCount.textContent = `${words} palabra${words === 1 ? '' : 's'} · ${chars} caracteres`;
+        }
+      }
+
+      try {
+        const savedNotes = localStorage.getItem(STORAGE_KEYS.NOTEBOOK) || '';
+        if (notebookTextarea) {
+          notebookTextarea.value = savedNotes;
+          updateNotebookCounter(savedNotes);
+        }
+      } catch (e) {}
+
+      let saveTimer = null;
+      if (notebookTextarea) {
+        notebookTextarea.addEventListener('input', () => {
+          const val = notebookTextarea.value;
+          updateNotebookCounter(val);
+          if (notebookSaveStatus) notebookSaveStatus.textContent = 'Guardando...';
+
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            try {
+              localStorage.setItem(STORAGE_KEYS.NOTEBOOK, val);
+              if (notebookSaveStatus) notebookSaveStatus.textContent = 'Guardado en este navegador';
+            } catch (e) {
+              if (notebookSaveStatus) notebookSaveStatus.textContent = 'Sin almacenamiento local';
+            }
+          }, 350);
+        });
+      }
+
+      if (btnCopyNotebook) {
+        btnCopyNotebook.addEventListener('click', () => {
+          const content = notebookTextarea ? notebookTextarea.value : '';
+          copyTextToClipboard(content, 'Borrador de reporte copiado al portapapeles.');
+        });
+      }
+
+      if (btnDownloadNotebook) {
+        btnDownloadNotebook.addEventListener('click', () => {
+          const content = notebookTextarea ? notebookTextarea.value.trim() : '';
+          if (!content) {
+            showToast('Escribe o pega tu borrador de reporte antes de descargarlo.', 'error');
+            return;
+          }
+          try {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'Reporte_Taller_Sesion4_UNI_IA.txt');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Reporte descargado como "Reporte_Taller_Sesion4_UNI_IA.txt".', 'success');
+          } catch (err) {
+            console.error('Error descargando txt:', err);
+            showToast('No se pudo descargar el archivo .txt.', 'error');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

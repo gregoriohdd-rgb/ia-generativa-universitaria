@@ -32,6 +32,17 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 "Trebuchet MS",system-ui,sans-serif;margin:
 .panel ol{margin:0 0 14px;padding-left:20px;font:15px/1.5 system-ui,sans-serif}
 .panel li{margin:0 0 6px}
 .go{font:600 15px system-ui,sans-serif;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.go-sec{font:600 14px system-ui,sans-serif;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px;padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.panel-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.downloads{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:18px 20px}
+.downloads h2{font:700 20px/1.2 "Trebuchet MS",system-ui,sans-serif;margin:0 0 6px}
+.downloads .subdl{margin:0 0 14px;color:var(--mute);font:14px/1.45 system-ui,sans-serif}
+.dl-grid{display:grid;gap:12px}
+@media(min-width:720px){.dl-grid{grid-template-columns:1fr 1fr}}
+.dl-item{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:14px 15px;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.dl-item b{font:700 15px/1.3 "Trebuchet MS",system-ui,sans-serif;display:block}
+.dl-item p{margin:0;color:var(--mute);font:13.5px/1.45 system-ui,sans-serif}
+.dl-tag{font:700 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 .author{margin:0 0 16px;font:700 15px/1.35 system-ui,sans-serif;letter-spacing:.02em}
 .author span{display:block;margin-top:2px;font-weight:500;color:var(--mute)}
 [hidden]{display:none!important}
@@ -50,18 +61,46 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 "Trebuchet MS",system-ui,sans-serif;margin:
 <a href="word-copilot.html">Word + Copilot</a>
 <a href="gestion.html">Gestión universitaria</a>
 <a href="directorio.html">Directorio</a>
+<a href="prompt-uni.html">Prompt UNI</a>
+<a href="documentos-uni.html">Taller Documentos</a>
+<a href="sesion4-analisis.html">Sesión 4: Datos IA</a>
 </nav>
 <main>
 <h1>IA generativa en la universidad</h1>
-<p class="author">ING. GREGORIO BAUTISTA OBLITAS<span>Maestro en Inteligencia Artificial</span></p>
-<p class="lead">Cuatro prácticas para conocer de dónde viene la IA, entenderla, ver cuándo se equivoca y elegir una herramienta para la gestión universitaria.</p>
-<p class="route"><b>Recorrido sugerido.</b> Empieza por la <i>Historia de la IA</i> y sigue con <i>Aprende IA</i>. Luego pasa a <i>Gestión universitaria</i> para ver cómo elige palabras y alucina. Termina en el <i>Directorio</i> y abre el sitio oficial.</p>
+<p class="author">ING. GREGORIO BAUTISTA OBLITAS<span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+<p class="lead">Prácticas interactivas del curso <i>Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa</i>: fundamentos, ingeniería de prompts, redacción y análisis documental, agentes, diagramas y análisis de datos con plantillas descargables.</p>
+<p class="route"><b>Recorrido sugerido.</b> Empieza por <i>Historia de la IA</i> y <i>Aprende IA</i>, continúa con <i>Gestión universitaria</i>, <i>Directorio</i> y <i>Arte del Prompt</i>, y practica los casos administrativos completos en las Prácticas 11, 12 y 13 con sus plantillas descargables.</p>
 <div class="grid" id="mods" role="group" aria-label="Elegir práctica"></div>
 <div class="panel" id="panel" hidden>
 <h3 id="pt"></h3>
 <ol id="pl"></ol>
+<div class="panel-actions">
 <a class="go" id="pg" href="gestion.html">Entrar a la práctica</a>
+<a class="go-sec" id="pdl" href="#" download hidden>Descargar plantilla</a>
 </div>
+</div>
+<section class="downloads" aria-labelledby="dlh">
+<h2 id="dlh">Plantillas descargables para las prácticas</h2>
+<p class="subdl">Descarga los archivos oficiales de trabajo para utilizarlos en las Prácticas 11, 12 y 13 (datos simulados con fines académicos).</p>
+<div class="dl-grid">
+<div class="dl-item">
+<div>
+<span class="dl-tag">Word (.docx) · Prácticas 11 y 12</span>
+<b>Plantilla_Oficio_Adaptada.docx</b>
+<p>Formato oficial de Oficio listo para adjuntar a tu prompt R-C-T-F-R y practicar en el taller de redacción administrativa.</p>
+</div>
+<div><a class="go" href="plantillas/Plantilla_Oficio_Adaptada.docx" download>Descargar plantilla (.docx)</a></div>
+</div>
+<div class="dl-item">
+<div>
+<span class="dl-tag">Excel (.xlsx) · Práctica 13 (Sesión 4)</span>
+<b>Sesion4_Analisis_Administrativo_UNI_IA.xlsx</b>
+<p>Libro con 4 hojas (datos crudos, 150 expedientes simulados, tablero KPI y guía de taller) para Gemini, Colab y jamovi Cloud.</p>
+</div>
+<div><a class="go" href="plantillas/Sesion4_Analisis_Administrativo_UNI_IA.xlsx" download>Descargar Excel (.xlsx)</a></div>
+</div>
+</div>
+</section>
 </main>
 <script>
 (function(){
@@ -85,7 +124,13 @@ steps:["Aprende la diferencia entre los códigos y los comandos reales de ChatGP
 {id:"diagramas",k:"Práctica 9",t:"Diagramas con IA",d:"Mermaid, PlantUML, Draw.io y mapas mentales: genera diagramas profesionales desde texto con ayuda de IA. Flowcharts, Gantt, UML, mind maps.",href:"diagramas.html",
 steps:["Aprende la sintaxis de Mermaid para flowcharts, diagramas de secuencia, Gantt y mind maps.","Domina PlantUML para diagramas UML técnicos: clases, estados, casos de uso y componentes.","Usa Draw.io visualmente o pide a la IA que genere el XML y pégalo directamente.","Genera cualquier diagrama con un prompt de ChatGPT o Claude y renderiza al instante."]},
 {id:"word-copilot",k:"Práctica 10",t:"Word con Copilot",d:"Genera oficios, memorándums, cartas, informes, actas y resoluciones con Copilot en Word. Marco R·D·O·C·T·F para documentos institucionales perfectos.",href:"word-copilot.html",
-steps:["Aprende el marco R·D·O·C·T·F: Rol, Documento, Objetivo, Contenido, Tono y Formato Word.","Domina los 8 tipos de documentos: oficio, memorándum, carta, informe, acta, resolución, propuesta y convenio.","Aprende a pedir los estilos nativos de Word (Título 1, 2, 3) para tabla de contenido automática.","Usa el Prompt Premium Universal y la Fórmula de Oro para cualquier documento institucional."]}
+steps:["Aprende el marco R·D·O·C·T·F: Rol, Documento, Objetivo, Contenido, Tono y Formato Word.","Domina los 8 tipos de documentos: oficio, memorándum, carta, informe, acta, resolución, propuesta y convenio.","Aprende a pedir los estilos nativos de Word (Título 1, 2, 3) para tabla de contenido automática.","Usa el Prompt Premium Universal y la Fórmula de Oro para cualquier documento institucional."]},
+{id:"prompt-uni",k:"Práctica 11",t:"Prompt Engineering · Gestión UNI",d:"Guía interactiva con marco R-C-T-F-R, 4 técnicas clave, plantillas maestras, prompts con formatos oficiales (.docx) y constructor en vivo.",href:"prompt-uni.html",dl:"plantillas/Plantilla_Oficio_Adaptada.docx",dlLabel:"Descargar Plantilla Oficio (.docx)",
+steps:["Explora el marco R-C-T-F-R y las 4 técnicas esenciales aplicadas a documentos administrativos.","Copia plantillas maestras para oficios, memorandos, cartas e informes técnicos.","Descarga Plantilla_Oficio_Adaptada.docx y aprende a indicar a la IA que respete el formato oficial.","Arma tus propios prompts paso a paso con el Constructor Interactivo y verifica la regla 80/20."]},
+{id:"documentos-uni",k:"Práctica 12",t:"Análisis, Revisión y Taller de Documentos",d:"Módulo 2 aplicado: resumen ejecutivo con Chain-of-Thought, comparador interactivo de corrección de estilo Antes vs. Después, respuestas y taller con temporizador.",href:"documentos-uni.html",dl:"plantillas/Plantilla_Oficio_Adaptada.docx",dlLabel:"Descargar Plantilla Oficio (.docx)",
+steps:["Aplica Chain-of-Thought para resumir y extraer decisiones y plazos de resoluciones y expedientes.","Usa el comparador Antes vs. Después activando resaltados de ortografía, redundancia, tono y cifras.","Estandariza respuestas internas y de Mesa de Partes con ejemplos Few-Shot.","Realiza el Taller Aplicado de 20 minutos con temporizador, casos en aula y checklist 80/20."]},
+{id:"sesion4-analisis",k:"Práctica 13",t:"Sesión 4: Gestión y Análisis de Datos con IA",d:"Laboratorio interactivo con Excel en el navegador (SheetJS), limpieza con Gemini, análisis en Google Colab y jamovi Cloud.",href:"sesion4-analisis.html",dl:"plantillas/Sesion4_Analisis_Administrativo_UNI_IA.xlsx",dlLabel:"Descargar Excel de trabajo (.xlsx)",
+steps:["Descarga Sesion4_Analisis_Administrativo_UNI_IA.xlsx o cárgalo con un clic en el visor local del navegador.","Inspecciona las 4 hojas del libro y exporta la Hoja 2 a formato .CSV listo para Colab y jamovi Cloud.","Practica prompts de limpieza de datos crudos en Gemini y scripts de análisis en Google Colab.","Redacta y descarga tu reporte ejecutivo en .txt aplicando criterios éticos y de anonimización."]}
 ];
 var box=document.getElementById("mods"),panel=document.getElementById("panel"),cur=null;
 mods.forEach(function(m){
@@ -103,6 +148,8 @@ document.getElementById("pl").innerHTML=m.steps.map(function(s){return "<li>"+s+
 var go=document.getElementById("pg");
 go.href=m.href;
 go.textContent="Entrar a "+m.t;
+var pdl=document.getElementById("pdl");
+if(m.dl){pdl.href=m.dl;pdl.textContent=m.dlLabel||"Descargar plantilla";pdl.hidden=false;}else{pdl.hidden=true;}
 panel.hidden=false;
 go.focus();
 }

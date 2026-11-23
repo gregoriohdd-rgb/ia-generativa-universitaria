@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Módulo 2: Análisis, Revisión y Taller de Documentos — Gestión Administrativa UNI</title>
+
+  <!-- Fuente Inter de Google Fonts (con respaldo del sistema para uso offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración de paleta institucional UNI -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            uni: {
+              burgundy: '#0F6B4F',
+              burgundyDark: '#0A4D38',
+              burgundyLight: '#ECF7F3',
+              slate: '#0E2A47',
+              bg: '#F3F6F4',
+              gold: '#C5A059',
+              goldLight: '#FCF8EE',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Animación suave para cambios de pestaña */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-slide {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    /* Estilos de resaltado para el comparador Antes vs. Después (activables por botón) */
+    .diff-active .hl-ortografia {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border-bottom: 2px solid #EF4444;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .diff-active .hl-redundancia {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border-bottom: 2px solid #F59E0B;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .diff-active .hl-tono {
+      background-color: #DBEAFE;
+      color: #1E40AF;
+      border-bottom: 2px solid #3B82F6;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .diff-active .hl-cifras {
+      background-color: #D1FAE5;
+      color: #065F46;
+      border-bottom: 2px solid #10B981;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+  
+    /* Barra de navegación global del curso */
+    .coursenav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#0e1714;border-bottom:1px solid #2a3d34;font:700 12px/1.2 Inter,system-ui,sans-serif}
+    .coursenav a{color:#cfe0d7;text-decoration:none;border:1px solid #2a3d34;border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .15s,color .15s}
+    .coursenav a:hover{background:#193129;color:#fff}
+    .coursenav a[aria-current=page]{background:#0f6b4f;color:#fff;border-color:#4fd1a1}
+  </style>
+</head>
+<body class="bg-uni-bg text-uni-slate font-sans antialiased selection:bg-uni-burgundy selection:text-white overflow-x-hidden">
+  <nav class="coursenav" aria-label="Navegación del curso">
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia de la IA</a>
+    <a href="aprende.html">Aprende IA</a>
+    <a href="prompts.html">Arte del Prompt</a>
+    <a href="agentes.html">Agentes de Código</a>
+    <a href="markdown.html">Markdown &amp; Pandoc</a>
+    <a href="codigos-imagen.html">Códigos de Imagen IA</a>
+    <a href="diagramas.html">Diagramas con IA</a>
+    <a href="word-copilot.html">Word + Copilot</a>
+    <a href="gestion.html">Gestión universitaria</a>
+    <a href="directorio.html">Directorio</a>
+    <a href="prompt-uni.html">Prompt UNI</a>
+    <a href="documentos-uni.html" aria-current="page">Taller Documentos</a>
+    <a href="sesion4-analisis.html">Sesión 4: Datos IA</a>
+  </nav>
+
+
+  <!-- ==================== BARRA DE NAVEGACIÓN FIJA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Identidad Institucional -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-uni-burgundy flex items-center justify-center text-white font-extrabold text-sm tracking-tight shadow-sm group-hover:bg-uni-burgundyDark transition-colors border-b-2 border-uni-gold">
+            UNI
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-bold text-uni-slate">Prompt Engineering · Módulo 2</span>
+            <span class="block text-xs text-slate-500 font-medium">Análisis, Revisión y Taller Aplicado</span>
+          </div>
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+          <a href="#resumen-analisis" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            1. Resumen y Análisis
+          </a>
+          <a href="#correccion-estilo" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            2. Corrección de Estilo
+          </a>
+          <a href="#respuestas-internas" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-uni-burgundy hover:bg-uni-burgundyLight transition-colors">
+            3. Respuestas
+          </a>
+          <a href="#taller-uni" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-uni-burgundy text-white hover:bg-uni-burgundyDark shadow-sm transition-colors">
+            4. Taller en Aula
+          </a>
+        </nav>
+
+        <!-- Botón Menú Móvil -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-uni-burgundy focus:outline-none focus:ring-2 focus:ring-uni-burgundy"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 pt-2 pb-4 space-y-1 shadow-md">
+      <a href="#resumen-analisis" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">1. Resumen y Análisis (Chain-of-Thought)</a>
+      <a href="#correccion-estilo" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">2. Corrección de Estilo (Zero-Shot)</a>
+      <a href="#respuestas-internas" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-uni-burgundyLight hover:text-uni-burgundy">3. Respuestas a Solicitudes (Few-Shot)</a>
+      <a href="#taller-uni" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-semibold bg-uni-burgundy text-white text-center mt-2">4. Taller Aplicado UNI</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO INSTITUCIONAL ==================== -->
+  <section id="inicio" class="relative bg-gradient-to-br from-uni-burgundy via-uni-burgundyDark to-uni-slate text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#C5A059 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-uni-gold/40 text-amber-200 text-xs font-semibold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-uni-gold"></span>
+          DESARROLLO GLOBAL · Escuela de Gestión Pública | UNI · Módulo 2
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+          Análisis, Revisión y Respuesta de Documentos Administrativos
+        </h1>
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+          Domina la IA para <strong class="text-white">analizar resoluciones y expedientes</strong>, <strong class="text-white">auditar el estilo institucional</strong>, <strong class="text-white">estandarizar respuestas de Mesa de Partes</strong> y resolver casos reales en el <span class="text-amber-300 font-semibold">Taller Práctico UNI</span>.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#resumen-analisis" class="px-5 py-3 rounded-xl bg-uni-gold text-uni-slate font-bold text-sm hover:bg-amber-400 transition-colors shadow-md inline-flex items-center gap-2">
+            Comenzar Módulo 2
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#correccion-estilo" class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-uni-gold/50 text-amber-200 font-semibold text-sm transition-colors">
+            Comparador Antes vs. Después
+          </a>
+          <a href="#taller-uni" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition-colors">
+            Ir al Taller (20 min)
+          </a>
+          <a href="plantillas/Plantilla_Oficio_Adaptada.docx" download class="px-5 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-sm transition-colors shadow-md inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Descargar Plantilla Oficio (.docx)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24">
+
+    <!-- ====================================================================== -->
+    <!-- SECCIÓN 1: RESUMEN Y ANÁLISIS DE DOCUMENTOS ADMINISTRATIVOS            -->
+    <!-- ====================================================================== -->
+    <section id="resumen-analisis" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 1 · Chain-of-Thought + R-C-T-F-R
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Resumen y Análisis de Documentos Administrativos
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Al obligar a la IA a analizar <strong>paso a paso</strong> (<em>Chain-of-Thought</em>), evitamos que omita plazos en días hábiles, oficinas responsables o requisitos normativos. Selecciona un caso real de la UNI:
+        </p>
+      </div>
+
+      <!-- Selector de 3 Pestañas -->
+      <div id="analysis-tabs" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6" role="tablist" aria-label="Casos de análisis documental">
+        <!-- Inyectado por JS -->
+      </div>
+
+      <!-- Panel de 2 Columnas: Documento de Prueba (Izq) + Prompt Maestro (Der) -->
+      <div id="analysis-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Inyectado por JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- SECCIÓN 2: CORRECCIÓN DE ESTILO, CLARIDAD Y COHERENCIA                 -->
+    <!-- ====================================================================== -->
+    <section id="correccion-estilo" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 2 · Zero-Shot + R-C-T-F-R
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Corrección de Estilo, Claridad y Coherencia Institucional
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Compara cómo un borrador cotidiano se transforma en un texto oficial de gestión pública <strong>sin alterar cifras ni nombres de oficinas</strong>. Activa el resaltador para auditar cada mejora.
+        </p>
+      </div>
+
+      <!-- Selector de 3 Ejemplos + Botón Toggle de Resaltado -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+        <div id="style-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 flex-1" role="tablist" aria-label="Ejemplos de corrección de estilo">
+          <!-- Inyectado por JS -->
+        </div>
+        <button
+          id="toggle-diff-btn"
+          type="button"
+          onclick="toggleStyleHighlights()"
+          class="shrink-0 px-4 py-3 rounded-xl border-2 border-uni-gold bg-uni-goldLight hover:bg-uni-gold text-uni-slate font-bold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-2 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="toggle-diff-label">Resaltar qué cambió</span>
+        </button>
+      </div>
+
+      <!-- Leyenda de Colores (visible cuando el resaltador está activo) -->
+      <div id="diff-legend" class="hidden mb-5 bg-white rounded-xl border border-slate-200 px-4 py-3 flex flex-wrap items-center gap-3 text-xs shadow-sm animate-fade-slide">
+        <span class="font-bold text-slate-600 uppercase tracking-wider">Leyenda de cambios:</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-red-100 text-red-800 font-semibold border border-red-200">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span> Corrección ortográfica
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-semibold border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> Eliminación de redundancias
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-100 text-blue-800 font-semibold border border-blue-200">
+          <span class="w-2 h-2 rounded-full bg-blue-500"></span> Mejora de tono institucional
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cifras y siglas preservadas
+        </span>
+      </div>
+
+      <!-- Comparador Antes vs. Después -->
+      <div id="style-comparator" class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Inyectado por JS -->
+      </div>
+
+      <!-- Prompt Maestro de Auditoría de Estilo R-C-T-F-R -->
+      <div class="bg-uni-slate text-white rounded-2xl p-6 sm:p-8 shadow-md border-t-4 border-uni-gold">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-uni-gold/20 text-amber-300 text-xs font-bold uppercase tracking-wider mb-1.5">
+              Prompt Maestro Reutilizable · Zero-Shot
+            </span>
+            <h3 class="text-lg sm:text-xl font-extrabold">Auditoría de Estilo, Claridad y Coherencia UNI</h3>
+          </div>
+          <button
+            type="button"
+            onclick="copyAuditPrompt()"
+            class="shrink-0 px-5 py-2.5 rounded-xl bg-uni-gold hover:bg-amber-400 text-uni-slate font-extrabold text-sm shadow-md transition-colors inline-flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            Copiar Prompt de Auditoría
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs sm:text-sm">
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-rose-300 font-bold mb-1">[R - Rol]</span>
+            <p class="text-slate-200 leading-relaxed">Actúa como corrector de estilo experto en redacción administrativa de universidades públicas del Perú (UNI).</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-blue-300 font-bold mb-1">[C - Contexto]</span>
+            <p class="text-slate-200 leading-relaxed">Necesito pulir el siguiente borrador institucional antes de enviarlo a firma o distribuirlo: <span class="text-amber-300 font-semibold">[PEGAR BORRADOR]</span>.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-emerald-300 font-bold mb-1">[T - Tarea]</span>
+            <p class="text-slate-200 leading-relaxed">Corrige ortografía, elimina redundancias y mejora la claridad, coherencia y tono formal.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-amber-300 font-bold mb-1">[F - Formato]</span>
+            <p class="text-slate-200 leading-relaxed">Entrega primero el texto corregido listo para usar y, al final, lista en 3 viñetas qué corregiste exactamente.</p>
+          </div>
+          <div class="bg-white/10 rounded-xl p-3.5 border border-white/10">
+            <span class="block text-purple-300 font-bold mb-1">[R - Restricciones]</span>
+            <p class="text-slate-200 leading-relaxed">No alteres ni redondees cifras, fechas, códigos ni nombres de oficinas de la UNI. No agregues hechos nuevos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- SECCIÓN 3: ELABORACIÓN DE RESPUESTAS A SOLICITUDES Y COMUNICACIONES    -->
+    <!-- ====================================================================== -->
+    <section id="respuestas-internas" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 3 · Few-Shot + R-C-T-F-R
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Respuestas a Solicitudes y Comunicaciones Internas
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Estandariza la atención de <strong>Mesa de Partes y Secretaría</strong> usando <em>Few-Shot</em>: dale a la IA un ejemplo modelo de tu oficina y personaliza los datos en tiempo real antes de copiar.
+        </p>
+      </div>
+
+      <!-- Personalizador Rápido en Tiempo Real -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 mb-6 border-l-4 border-l-uni-gold">
+        <div class="flex flex-col lg:flex-row lg:items-end gap-4">
+          <div class="flex-1">
+            <label for="custom-office" class="block text-xs font-bold uppercase tracking-wider text-uni-burgundy mb-1.5">
+              Personaliza tu Oficina / Facultad UNI
+            </label>
+            <input
+              id="custom-office"
+              type="text"
+              value="Facultad de Ingeniería Industrial y de Sistemas (FIIS-UNI)"
+              placeholder="Ej. FIIS, FIM, FIC, Oficina de Logística..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-uni-slate focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+            />
+          </div>
+          <div class="w-full lg:w-52">
+            <label for="custom-days" class="block text-xs font-bold uppercase tracking-wider text-uni-burgundy mb-1.5">
+              Plazo (días hábiles)
+            </label>
+            <div class="flex items-center gap-2">
+              <input
+                id="custom-days"
+                type="number"
+                min="1"
+                max="30"
+                value="3"
+                class="w-24 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold text-uni-slate text-center focus:outline-none focus:ring-2 focus:ring-uni-burgundy focus:border-uni-burgundy transition"
+              />
+              <span class="text-sm font-medium text-slate-600">días hábiles</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setQuickOffice('FIIS-UNI')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white transition-colors">FIIS</button>
+            <button type="button" onclick="setQuickOffice('FIM-UNI')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white transition-colors">FIM</button>
+            <button type="button" onclick="setQuickOffice('FIC-UNI')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white transition-colors">FIC</button>
+            <button type="button" onclick="setQuickOffice('Oficina de Logística - UNI')" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-uni-burgundy hover:text-white transition-colors">Logística</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector de 3 Escenarios Frecuentes -->
+      <div id="response-tabs" class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6" role="tablist" aria-label="Escenarios de respuesta">
+        <!-- Inyectado por JS -->
+      </div>
+
+      <!-- Panel del Prompt Few-Shot Dinámico -->
+      <div id="response-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Inyectado por JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================== -->
+    <!-- SECCIÓN 4: TALLER APLICADO — CREACIÓN Y REVISIÓN EN AULA               -->
+    <!-- ====================================================================== -->
+    <section id="taller-uni" class="scroll-mt-24">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-uni-burgundyLight text-uni-burgundy text-xs font-bold uppercase tracking-wider mb-3">
+          Sección 4 · Práctica en Aula (Proyección en Vivo)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-uni-slate mb-3">
+          Taller Aplicado: Creación y Revisión de Documentos UNI
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Inicia el temporizador de 20 minutos, asigna un caso desordenado a los equipos y valida el entregable final con la checklist de control de calidad 80/20.
+        </p>
+      </div>
+
+      <!-- Descarga de Plantilla Oficial para el Taller -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-l-4 border-l-uni-burgundy">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-uni-burgundy">Recurso descargable para el taller</span>
+          <h3 class="text-sm sm:text-base font-extrabold text-uni-slate mt-0.5">Plantilla_Oficio_Adaptada.docx</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Descarga la plantilla oficial de Oficio para utilizarla en el paso 2 del taller práctico.</p>
+        </div>
+        <a href="plantillas/Plantilla_Oficio_Adaptada.docx" download class="shrink-0 px-4 py-2.5 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-bold text-sm shadow-sm transition-colors inline-flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Descargar plantilla (.docx)
+        </a>
+      </div>
+
+      <!-- Fila Superior: Temporizador Interactivo (20:00) -->
+      <div class="bg-gradient-to-r from-uni-slate via-slate-800 to-uni-burgundyDark text-white rounded-2xl p-6 sm:p-7 shadow-lg mb-8 border-b-4 border-uni-gold">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="text-center md:text-left">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+              <span id="timer-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              Temporizador de Práctica en Equipo
+            </span>
+            <div class="flex items-baseline justify-center md:justify-start gap-3">
+              <span id="timer-display" class="text-5xl sm:text-6xl font-black tracking-tight tabular-nums text-white">20:00</span>
+              <span id="timer-status" class="text-xs sm:text-sm font-medium text-slate-300">Listo para iniciar</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              id="btn-timer-start"
+              type="button"
+              onclick="startTimer()"
+              class="px-5 py-3 rounded-xl bg-uni-gold hover:bg-amber-400 text-uni-slate font-extrabold text-sm shadow-md transition-colors inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              Iniciar
+            </button>
+            <button
+              id="btn-timer-pause"
+              type="button"
+              onclick="pauseTimer()"
+              class="px-5 py-3 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition-colors inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              Pausar
+            </button>
+            <button
+              id="btn-timer-reset"
+              type="button"
+              onclick="resetTimer()"
+              class="px-5 py-3 rounded-xl bg-rose-900/60 hover:bg-rose-800/80 border border-rose-400/30 text-rose-100 font-bold text-sm transition-colors inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Reiniciar (20:00)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cuerpo del Taller: Casos Desordenados (Izq 7 cols) + Checklist 80/20 (Der 5 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna Izquierda: Selector y Detalle de Casos A / B -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="workshop-tabs" class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="tablist" aria-label="Casos del taller práctico">
+            <!-- Inyectado por JS -->
+          </div>
+          <div id="workshop-case-panel" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <!-- Inyectado por JS -->
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Checklist Interactiva de Control de Calidad (80/20) -->
+        <div class="lg:col-span-5 lg:sticky lg:top-24 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5 border-t-4 border-t-uni-burgundy">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-uni-burgundyLight text-uni-burgundy text-[11px] font-bold uppercase tracking-wider mb-1">
+                Control de Calidad · Regla 80/20
+              </span>
+              <h3 class="text-lg font-extrabold text-uni-slate">Checklist antes de firmar o enviar</h3>
+            </div>
+            <span id="checklist-badge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-uni-slate">
+              0/5
+            </span>
+          </div>
+
+          <!-- Barra de Progreso Dinámica -->
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1.5">
+              <span id="checklist-status">Marca cada verificación al revisar el borrador</span>
+              <span id="checklist-percent" class="text-uni-burgundy font-bold">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div id="checklist-progress-bar" class="h-full bg-uni-burgundy transition-all duration-300 rounded-full" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- 5 Ítems Marcables -->
+          <div id="checklist-items" class="space-y-2.5">
+            <!-- Inyectado por JS -->
+          </div>
+
+          <!-- Mensaje de Completitud + Reinicio -->
+          <div id="checklist-complete-banner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold flex items-center gap-2.5 animate-fade-slide">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            ¡Excelente! El documento superó el 100% del control de calidad institucional UNI.
+          </div>
+
+          <button
+            type="button"
+            onclick="resetChecklist()"
+            class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition-colors"
+          >
+            Reiniciar Checklist
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+
+      <!-- Recuadro Regla de Oro 80/20 -->
+      <div class="bg-uni-burgundyLight border-l-4 border-uni-burgundy rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row gap-4 items-start">
+        <div class="w-12 h-12 rounded-xl bg-uni-burgundy text-white flex items-center justify-center shrink-0 font-extrabold text-sm shadow-sm">
+          80/20
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-uni-burgundy mb-1">
+            Regla de Oro 80/20 en la Gestión Pública Universitaria
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            La IA acelera el <strong>80% del análisis, revisión y borrador inicial</strong>, pero el <strong>20% decisivo</strong> —verificar plazos legales, cifras exactas, normativa vigente de la UNI y autorizar la firma— es siempre responsabilidad del servidor público.
+          </p>
+        </div>
+      </div>
+
+      <!-- Recordatorio de Seguridad -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 flex items-start gap-3.5">
+        <svg class="w-6 h-6 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <p class="text-sm text-amber-900 leading-relaxed">
+          <strong>Seguridad de Datos en Herramientas Públicas:</strong> Antes de pegar documentos para resumir o corregir, <strong>anonimiza siempre</strong> números de DNI, teléfonos privados, correos personales, montos confidenciales, contraseñas o expedientes reservados usando marcadores como <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">[NOMBRE_1]</code> o <code class="px-1.5 py-0.5 rounded bg-amber-100 font-semibold">[MONTO_CONFIDENCIAL]</code>.
+        </p>
+      </div>
+
+      <!-- Créditos institucionales -->
+      <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="font-medium">Módulo 2: Análisis, Revisión y Taller de Documentos — Gestión Administrativa UNI</p>
+        <p><strong class="text-slate-700">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-uni-slate text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5 max-w-xs sm:max-w-sm"
+  >
+    <span class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+      </svg>
+    </span>
+    <span id="toast-message" class="text-sm font-medium">¡Copiado al portapapeles!</span>
+  </div>
+
+  <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // UTILIDADES GLOBALES (ESCAPE, RESALTADO DE VARIABLES, COPIA Y TOAST)
+    // =========================================================================
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function highlightVariables(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(/\[([^\]]+)\]/g, '<span class="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-amber-100 text-amber-900 font-semibold text-xs border border-amber-300">[$1]</span>');
+    }
+
+    function copyTextToClipboard(text, message) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        temp.style.top = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, temp.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast(ok ? (message || '¡Copiado al portapapeles!') : 'No se pudo copiar automáticamente.');
+      } catch (err) {
+        console.error('Error al copiar:', err);
+        showToast('Error al copiar al portapapeles.');
+      }
+    }
+
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      if (!toastEl || !msgEl) return;
+
+      msgEl.textContent = message;
+      toastEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    const tagStyleMap = {
+      rose: 'bg-rose-100 text-uni-burgundy border-rose-200',
+      blue: 'bg-blue-100 text-blue-800 border-blue-200',
+      emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      amber: 'bg-amber-100 text-amber-800 border-amber-200',
+      purple: 'bg-purple-100 text-purple-800 border-purple-200'
+    };
+
+    // =========================================================================
+    // SECCIÓN 1: DATOS DE RESUMEN Y ANÁLISIS (CHAIN-OF-THOUGHT)
+    // =========================================================================
+    const analysisCases = [
+      {
+        id: 'resolucion',
+        tabTitle: 'Resolución Rectoral / Decanal',
+        badge: 'Caso 01 · Normativa',
+        docTitle: 'Resolución Decanal Ficticia N.° 0214-2026-FIIS/UNI',
+        sampleDoc: `RESOLUCIÓN DECANAL N.° 0214-2026-FIIS/UNI
+Lima, 18 de noviembre de 2026
+
+VISTO: El Oficio N.° 108-2026-OEA-FIIS/UNI sobre actualización del inventario patrimonial 2026 y cierre de actividades académicas.
+
+SE RESUELVE:
+Artículo 1°.- Disponer que todas las jefaturas de laboratorios y oficinas administrativas de la FIIS remitan su inventario actualizado de bienes en desuso a la Unidad de Patrimonio en un plazo máximo de cinco (05) días hábiles contados a partir de la notificación de la presente resolución.
+Artículo 2°.- Encargar a la Oficina de Servicios Generales y a la Oficina de Tecnologías de la Información la verificación técnica de los equipos reportados dentro de los ocho (08) días hábiles siguientes al cierre de recepción.
+Artículo 3°.- Establecer que la Secretaría de Facultad consolide el informe final para el Consejo de Facultad antes del 15 de diciembre de 2026.
+Regístrese, comuníquese y archívese.`,
+        rol: 'Actúa como un especialista senior en gestión pública y análisis normativo universitario de la UNI.',
+        contexto: 'Acabo de recibir una Resolución Decanal y debo comunicar rápidamente a mi equipo administrativo las obligaciones, fechas clave y oficinas involucradas sin pasar por alto ningún plazo.',
+        tarea: 'Analiza el documento adjunto paso a paso (Chain-of-Thought):\n1. Extrae todas las fechas límite y plazos expresados en días hábiles.\n2. Identifica exactamente qué oficinas o unidades de la UNI tienen responsabilidades directas y qué debe hacer cada una.\n3. Detecta dependencias (qué acción depende de que otra termine primero).\n4. Recién después del análisis, redacta un resumen ejecutivo en 4 viñetas en lenguaje sencillo para enviarlo por correo a mi equipo.',
+        formato: 'Presenta: (a) Tabla de Plazos y Responsables, y (b) Bloque final titulado "Resumen para correo interno" con exactamente 4 viñetas claras.',
+        restricciones: 'No inventes fechas calendario si la resolución solo indica días hábiles; señala el plazo exacto tal como figura en el texto. No omitas ninguna oficina mencionada.'
+      },
+      {
+        id: 'viaticos',
+        tabTitle: 'Expediente de Viáticos / Reembolso',
+        badge: 'Caso 02 · Control Previo',
+        docTitle: 'Resumen de Expediente de Rendición de Viáticos N.° 089-2026',
+        sampleDoc: `EXPEDIENTE DE RENDICIÓN DE VIÁTICOS N.° 089-2026-UNI
+Comisionado: Docente [NOMBRE_ANONIMIZADO] — Facultad de Ingeniería Mecánica (FIM)
+Motivo: Participación en Congreso Nacional de Energía en Arequipa.
+Fecha de término de la comisión de servicios: 10 de noviembre de 2026.
+Fecha de presentación del expediente en Mesa de Partes: 25 de noviembre de 2026.
+
+DOCUMENTOS ADJUNTOS EN EL EXPEDIENTE:
+1. Boletos aéreos originales ida y vuelta (Lima - Arequipa - Lima) a nombre del comisionado.
+2. Informe de actividades realizadas, firmado por el docente.
+3. Dos (02) boletas de venta por alimentación emitidas a nombre personal del docente (sin RUC de la UNI).
+4. Factura de hospedaje emitida a nombre de la Universidad Nacional de Ingeniería (RUC correcto).
+
+REGLAMENTO INTERNO APLICABLE:
+- Plazo máximo de rendición: 10 días hábiles desde el término del viaje.
+- Requisitos obligatorios: pasajes originales, informe de actividades firmado y comprobantes de pago emitidos a nombre de la UNI con RUC institucional.`,
+        rol: 'Actúa como analista senior de control previo y rendición de cuentas de la Oficina de Economía de la UNI.',
+        contexto: 'Debo evaluar un expediente de rendición y reembolso de viáticos de un docente antes de emitir el informe de aprobación u observación.',
+        tarea: 'Evalúa el expediente paso a paso (Chain-of-Thought):\n1. Contrasta los documentos adjuntos contra los requisitos obligatorios del reglamento e identifica qué está conforme y qué tiene observación.\n2. Evalúa el cumplimiento del plazo máximo de 10 días hábiles entre el 10 de noviembre y el 25 de noviembre (sin contar sábados ni domingos).\n3. Concluye de forma fundamentada si corresponde APROBAR el reembolso u OBSERVAR el expediente.\n4. Propón los 2 puntos exactos que el docente debe subsanar o aclarar.',
+        formato: 'Muestra el análisis numerado del paso 1 al 3, seguido de un recuadro de "Decisión Recomendada" y una lista breve de observaciones.',
+        restricciones: 'No inventes montos en soles ni artículos de leyes que no estén en el texto. Si existe un feriado no indicado, advierte que debe verificarse en el calendario oficial.'
+      },
+      {
+        id: 'acta',
+        tabTitle: 'Acta de Comité / Reunión',
+        badge: 'Caso 03 · Seguimiento',
+        docTitle: 'Acta de Reunión Administrativa — Comité de Infraestructura FIIS',
+        sampleDoc: `ACTA DE REUNIÓN ORDINARIA N.° 07-2026 — COMITÉ DE INFRAESTRUCTURA
+Fecha: 19 de noviembre de 2026 | Asistentes: Jefe de Administración, Coordinador de Laboratorios, Representante de Logística y Secretaria Técnica.
+
+DESARROLLO:
+- El Coordinador de Laboratorios informó que 4 equipos de aire acondicionado del Pabellón B presentan fallas críticas antes de los exámenes finales. Logística indicó que la contratación directa requiere cotizaciones actualizadas antes del 26 de noviembre; de lo contrario, el presupuesto se revertirá a fin de año.
+- Se acordó que el Coordinador de Laboratorios enviará las especificaciones técnicas a más tardar el lunes 23 de noviembre a las 12:00 m.
+- El Jefe de Administración gestionará la certificación presupuestal con la Oficina Central de Planificación hasta el 27 de noviembre.
+- La Secretaria Técnica convocará a una reunión extraordinaria de verificación el 02 de diciembre.
+- Riesgo señalado: Si las especificaciones llegan con errores, Logística no podrá emitir la orden de servicio antes del cierre del ejercicio fiscal.`,
+        rol: 'Actúa como secretario técnico experto en gestión administrativa y seguimiento de acuerdos en la UNI.',
+        contexto: 'Necesito convertir el acta de una reunión administrativa en una matriz de seguimiento accionable para evitar retrasos y riesgos de cierre presupuestal.',
+        tarea: 'Analiza el acta paso a paso (Chain-of-Thought):\n1. Identifica cada acuerdo concreto adoptado en la reunión.\n2. Asocia a cada acuerdo su responsable exacto y su fecha límite.\n3. Detecta los riesgos operativos o presupuestales mencionados en el texto.\n4. Redacta una matriz de seguimiento lista para compartir con los participantes.',
+        formato: 'Incluye: (1) Tabla con columnas Acuerdo | Responsable | Fecha Límite | Estado Inicial, y (2) Sección breve de "Alertas y Riesgos Críticos" en viñetas.',
+        restricciones: 'No asignes responsables que no aparezcan en el acta. No inventes fechas ni montos. Mantén el lenguaje claro y ejecutivo.'
+      }
+    ];
+
+    let activeAnalysisIndex = 0;
+
+    function buildAnalysisPromptOnly(c) {
+      return `[R - Rol] ${c.rol}\n\n[C - Contexto] ${c.contexto}\n\n[T - Tarea / Chain-of-Thought] ${c.tarea}\n\n[F - Formato] ${c.formato}\n\n[R - Restricciones] ${c.restricciones}`;
+    }
+
+    function buildAnalysisPromptWithDoc(c) {
+      return `${buildAnalysisPromptOnly(c)}\n\nDOCUMENTO A ANALIZAR:\n"""\n${c.sampleDoc}\n"""`;
+    }
+
+    function renderAnalysisSection() {
+      const tabsEl = document.getElementById('analysis-tabs');
+      const panelEl = document.getElementById('analysis-panel');
+      if (!tabsEl || !panelEl) return;
+
+      tabsEl.innerHTML = analysisCases.map((item, idx) => {
+        const active = idx === activeAnalysisIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectAnalysisCase(${idx})"
+            class="rounded-xl p-4 text-left border-2 transition-all focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              active
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40 hover:bg-slate-50'
+            }"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider mb-1 ${active ? 'text-amber-300' : 'text-uni-burgundy'}">${item.badge}</span>
+            <span class="block text-sm sm:text-base font-extrabold">${item.tabTitle}</span>
+          </button>
+        `;
+      }).join('');
+
+      const c = analysisCases[activeAnalysisIndex];
+      panelEl.innerHTML = `
+        <div class="animate-fade-slide">
+          <!-- Cabecera y botones de copiado -->
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-uni-burgundy">${c.badge}</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-uni-slate">${c.tabTitle}</h3>
+            </div>
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onclick="copyAnalysisPromptOnly()"
+                class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-uni-slate border border-slate-300 font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4 text-uni-burgundy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                Copiar solo Prompt
+              </button>
+              <button
+                type="button"
+                onclick="copyAnalysisPromptAndDoc()"
+                class="px-4 py-2.5 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2 shadow-sm"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                Copiar Prompt + Documento de prueba
+              </button>
+            </div>
+          </div>
+
+          <!-- Dos columnas: Documento ficticio (Izq) + Prompt R-C-T-F-R (Der) -->
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Columna Izquierda: Documento de prueba -->
+            <div class="lg:col-span-5 flex flex-col">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-uni-slate">Documento de prueba ficticio</span>
+                <button
+                  type="button"
+                  onclick="copyAnalysisDocOnly()"
+                  class="text-xs font-bold text-uni-burgundy hover:underline"
+                >
+                  Copiar texto
+                </button>
+              </div>
+              <div class="flex-1 bg-slate-50 rounded-xl border-2 border-dashed border-slate-300 p-4 sm:p-5 overflow-x-auto">
+                <p class="text-xs font-bold text-uni-burgundy mb-2 pb-2 border-b border-slate-200">${escapeHtml(c.docTitle)}</p>
+                <pre class="text-xs sm:text-[13px] font-mono text-uni-slate whitespace-pre-wrap leading-relaxed">${highlightVariables(c.sampleDoc)}</pre>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Prompt Maestro R-C-T-F-R -->
+            <div class="lg:col-span-7 space-y-3">
+              <span class="block text-xs font-extrabold uppercase tracking-wider text-uni-burgundy mb-1">
+                Prompt Maestro (Chain-of-Thought + R-C-T-F-R)
+              </span>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.rose}">[R - Rol]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(c.rol)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.blue}">[C - Contexto]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(c.contexto)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.emerald}">[T - Tarea / Chain-of-Thought]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed whitespace-pre-line">${highlightVariables(c.tarea)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.amber}">[F - Formato]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(c.formato)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.purple}">[R - Restricciones]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(c.restricciones)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnalysisCase(idx) {
+      activeAnalysisIndex = idx;
+      renderAnalysisSection();
+    }
+
+    function copyAnalysisPromptOnly() {
+      const c = analysisCases[activeAnalysisIndex];
+      copyTextToClipboard(buildAnalysisPromptOnly(c), `Prompt de "${c.tabTitle}" copiado`);
+    }
+
+    function copyAnalysisPromptAndDoc() {
+      const c = analysisCases[activeAnalysisIndex];
+      copyTextToClipboard(buildAnalysisPromptWithDoc(c), `Prompt + Documento de "${c.tabTitle}" copiados`);
+    }
+
+    function copyAnalysisDocOnly() {
+      const c = analysisCases[activeAnalysisIndex];
+      copyTextToClipboard(c.sampleDoc, 'Documento de prueba copiado');
+    }
+
+    // =========================================================================
+    // SECCIÓN 2: DATOS DEL COMPARADOR ANTES VS. DESPUÉS (ZERO-SHOT)
+    // =========================================================================
+    const styleExamples = [
+      {
+        id: 'informe-tecnico',
+        tabTitle: 'Borrador de Informe Técnico',
+        subtitle: 'De tono coloquial y redundante a redacción técnica, objetiva e institucional.',
+        beforeHtml: `<p>Bueno, hago este informe para avisar que en el mes de octubre llegaron <span class="hl-cifras">45 expedientes</span> a la <span class="hl-cifras">FIIS</span> y <span class="hl-redundancia">la verdad es que ya se atendieron casi todos, o sea</span> <span class="hl-cifras">38</span>, pero quedaron <span class="hl-cifras">7</span> pendientes <span class="hl-ortografia">por que</span> los alumnos <span class="hl-tono">se olvidaron de firmar sus papeles</span> y <span class="hl-redundancia">eso nos hace perder bastante tiempo a cada rato</span>.</p>`,
+        afterHtml: `<p>Durante el mes de octubre ingresaron <span class="hl-cifras">45 expedientes</span> en la <span class="hl-cifras">FIIS</span>, de los cuales <span class="hl-cifras">38</span> fueron atendidos dentro del plazo establecido. Los <span class="hl-cifras">7</span> expedientes restantes se encuentran observados <span class="hl-ortografia">porque</span> presentan <span class="hl-tono">omisión de firma en los formatos requeridos</span>, situación que <span class="hl-redundancia">genera reprocesos en la atención administrativa</span>.</p>`,
+        changes: [
+          'Se corrigió la escritura de "por que" por "porque".',
+          'Se eliminaron muletillas y redundancias ("bueno", "la verdad es que", "a cada rato").',
+          'Se adoptó un tono técnico e impersonal preservando intactas las cifras (45, 38, 7) y las siglas FIIS.'
+        ]
+      },
+      {
+        id: 'correo-sistema',
+        tabTitle: 'Correo Interno de Corte de Sistema',
+        subtitle: 'De párrafo confuso y desordenado a comunicado claro con viñetas accionables.',
+        beforeHtml: `<p>Hola a todos, les <span class="hl-ortografia">comunico de que</span> este viernes <span class="hl-cifras">27</span> <span class="hl-redundancia">vamos a estar sin sistema de tramite documentario</span> desde las <span class="hl-cifras">2:00 p. m.</span> hasta las <span class="hl-cifras">4:00 p. m.</span> <span class="hl-tono">asi que por favor no se confien</span> y guarden sus archivos antes y si tienen algo urgente mandenlo temprano a la <span class="hl-cifras">OTII-UNI</span> para <span class="hl-redundancia">evitar problemas y complicaciones innecesarias</span>.</p>`,
+        afterHtml: `<p class="mb-2.5"><span class="hl-tono">Estimado personal administrativo:</span></p>
+        <p class="mb-2.5">Se <span class="hl-ortografia">comunica que</span> este viernes <span class="hl-cifras">27</span>, de <span class="hl-cifras">2:00 p. m.</span> a <span class="hl-cifras">4:00 p. m.</span>, se suspenderá temporalmente el acceso al Sistema de Trámite Documentario por mantenimiento programado por la <span class="hl-cifras">OTII-UNI</span>.</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li>Guarde sus documentos y registros antes de las <span class="hl-cifras">2:00 p. m.</span></li>
+          <li>Gestione los trámites urgentes durante el turno de la mañana.</li>
+          <li><span class="hl-redundancia">Tome las previsiones necesarias</span> para asegurar la continuidad operativa.</li>
+        </ul>`,
+        changes: [
+          'Se corrigió el dequeísmo ("comunico de que") y las tildes faltantes ("trámite", "así", "confíen").',
+          'Se estructuraron las indicaciones en viñetas para lectura rápida en pantalla.',
+          'Se mantuvieron exactos la fecha (viernes 27), horario (2:00 p. m. a 4:00 p. m.) y sigla OTII-UNI.'
+        ]
+      },
+      {
+        id: 'oficio-ambiguo',
+        tabTitle: 'Párrafo de Oficio con Ambigüedades',
+        subtitle: 'De solicitud imprecisa a redacción protocolar de gestión pública peruana.',
+        beforeHtml: `<p><span class="hl-tono">Le escribo para ver si nos pueden prestar</span> el <span class="hl-cifras">Auditorio Central</span> <span class="hl-redundancia">para hacer un evento grande de la facultad</span> el <span class="hl-cifras">18 de diciembre</span> y <span class="hl-ortografia">ojala nos avisen rapido</span> <span class="hl-tono">porque ya estamos sobre la hora</span> con las invitaciones de la <span class="hl-cifras">FIIS-UNI</span>.</p>`,
+        afterHtml: `<p><span class="hl-tono">Es grato dirigirme a usted para solicitar la autorización del uso</span> del <span class="hl-cifras">Auditorio Central</span> el día <span class="hl-cifras">18 de diciembre</span>, a fin de realizar <span class="hl-redundancia">la jornada académica institucional</span> organizada por la <span class="hl-cifras">FIIS-UNI</span>. <span class="hl-ortografia">Agradeceremos su pronta confirmación</span> <span class="hl-tono">a efectos de continuar oportunamente con la programación oficial</span>.</p>`,
+        changes: [
+          'Se reemplazaron expresiones informales ("ver si nos pueden prestar", "sobre la hora") por fórmulas protocolares.',
+          'Se corrigieron tildes y puntuación ("ojalá", "rápido").',
+          'Se preservaron con exactitud el recinto (Auditorio Central), la fecha (18 de diciembre) y la unidad (FIIS-UNI).'
+        ]
+      }
+    ];
+
+    let activeStyleIndex = 0;
+    let showStyleDiff = false;
+
+    function renderStyleSection() {
+      const tabsEl = document.getElementById('style-tabs');
+      const compEl = document.getElementById('style-comparator');
+      const legendEl = document.getElementById('diff-legend');
+      const toggleLabelEl = document.getElementById('toggle-diff-label');
+      if (!tabsEl || !compEl) return;
+
+      tabsEl.innerHTML = styleExamples.map((ex, idx) => {
+        const active = idx === activeStyleIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectStyleExample(${idx})"
+            class="px-4 py-3 rounded-xl text-left border-2 transition-all text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              active
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-sm'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40'
+            }"
+          >
+            ${ex.tabTitle}
+          </button>
+        `;
+      }).join('');
+
+      const ex = styleExamples[activeStyleIndex];
+      const diffClass = showStyleDiff ? 'diff-active' : '';
+
+      if (legendEl) legendEl.classList.toggle('hidden', !showStyleDiff);
+      if (toggleLabelEl) toggleLabelEl.textContent = showStyleDiff ? 'Ocultar resaltado' : 'Resaltar qué cambió';
+
+      compEl.innerHTML = `
+        <!-- Tarjeta ANTES -->
+        <div class="animate-fade-slide bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden flex flex-col ${diffClass}">
+          <div class="bg-rose-50 px-5 py-3.5 border-b border-rose-200 flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-rose-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              Antes · Borrador Original
+            </span>
+            <span class="text-[11px] font-semibold text-rose-700">Con errores o ambigüedades</span>
+          </div>
+          <div class="p-6 flex-1 text-sm sm:text-base text-slate-700 leading-relaxed">
+            ${ex.beforeHtml}
+          </div>
+        </div>
+
+        <!-- Tarjeta DESPUÉS -->
+        <div class="animate-fade-slide bg-white rounded-2xl border border-emerald-200 shadow-sm overflow-hidden flex flex-col ${diffClass}">
+          <div class="bg-emerald-50 px-5 py-3.5 border-b border-emerald-200 flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              Después · Versión Institucional UNI
+            </span>
+            <span class="text-[11px] font-semibold text-emerald-700">Clara, formal y precisa</span>
+          </div>
+          <div class="p-6 flex-1 text-sm sm:text-base text-uni-slate leading-relaxed">
+            ${ex.afterHtml}
+          </div>
+          <div class="bg-slate-50 border-t border-slate-200 px-6 py-4">
+            <span class="block text-xs font-bold uppercase tracking-wider text-uni-burgundy mb-2">Auditoría de cambios (3 viñetas):</span>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-slate-600">
+              ${ex.changes.map(ch => `<li>${escapeHtml(ch)}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStyleExample(idx) {
+      activeStyleIndex = idx;
+      renderStyleSection();
+    }
+
+    function toggleStyleHighlights() {
+      showStyleDiff = !showStyleDiff;
+      renderStyleSection();
+    }
+
+    function copyAuditPrompt() {
+      const prompt = `[R - Rol] Actúa como corrector de estilo experto en redacción administrativa de universidades públicas del Perú (UNI).
+
+[C - Contexto] Necesito pulir el siguiente borrador institucional antes de enviarlo a firma o distribuirlo: [PEGAR BORRADOR].
+
+[T - Tarea — Técnica Zero-Shot] Revisa el borrador adjunto. Corrige errores de ortografía y gramática, elimina redundancias y mejora la claridad, coherencia y tono formal institucional.
+
+[F - Formato] Entrega primero el texto corregido listo para usar y, al final, lista en exactamente 3 viñetas qué corregiste.
+
+[R - Restricciones] No alteres ni redondees cifras, fechas, códigos de expediente ni nombres de oficinas de la UNI. No agregues hechos ni compromisos que no figuren en el borrador original.`;
+      copyTextToClipboard(prompt, 'Prompt de Auditoría de Estilo copiado');
+    }
+
+    // =========================================================================
+    // SECCIÓN 3: RESPUESTAS A SOLICITUDES Y COMUNICACIONES (FEW-SHOT)
+    // =========================================================================
+    const responseScenarios = [
+      {
+        id: 'estudiante',
+        tabTitle: 'Estudiante / Egresado',
+        badge: 'Mesa de Partes',
+        desc: 'Expediente incompleto (certificado sin firma o comprobante ilegible).',
+        rol: (office) => `Actúa como coordinador de atención al usuario y Mesa de Partes de ${office}.`,
+        contexto: (office) => `Debo responder a un egresado que ingresó una solicitud en ${office} pidiendo duplicado de certificado de estudios, pero adjuntó un formulario desactualizado sin firma y un comprobante de pago borroso.`,
+        exampleModel: (office, days) => `"Estimado(a) Sr(a). [Nombre]: En atención a su solicitud de fecha [Fecha], le informamos que para dar trámite a su pedido de constancia de estudios es indispensable adjuntar el comprobante de pago legible. Agradeceremos subsanar esta observación en un plazo máximo de ${days} días hábiles a través de Mesa de Partes virtual. Atentamente, ${office}."`,
+        newCase: 'Un egresado solicita duplicado de certificado de estudios, pero envió el formulario del año pasado sin firma y el recibo de pago no permite leer el número de operación.',
+        formato: 'Respuesta cordial en 1 solo párrafo breve, con saludo, observación clara, plazo exacto de subsanación y despedida institucional igual al ejemplo modelo.',
+        restricciones: 'No cambies el tono respetuoso ni agregues párrafos largos. No inventes números de expediente ni montos de tasas.'
+      },
+      {
+        id: 'proveedor',
+        tabTitle: 'Proveedor Externo',
+        badge: 'Logística / Servicios',
+        desc: 'Observaciones técnicas detectadas en la entrega de bienes o servicios.',
+        rol: (office) => `Actúa como especialista administrativo de control de bienes y servicios de ${office}.`,
+        contexto: (office) => `Un proveedor realizó la entrega parcial de equipos para ${office} según Orden de Compra N.° [____]-2026, pero faltan accesorios y guías de remisión selladas.`,
+        exampleModel: (office, days) => `"Estimados señores de [Empresa]: En relación con la Orden de Servicio N.° [____]-2026, comunicamos que tras la verificación realizada por ${office} se observó que el informe de mantenimiento no cuenta con firma del responsable técnico. Agradeceremos subsanar dicha observación en un plazo máximo de ${days} días hábiles para continuar con el trámite de conformidad. Atentamente, ${office}."`,
+        newCase: 'La empresa proveedora entregó 10 proyectores de la Orden de Compra N.° [____]-2026, pero 2 equipos llegaron sin cable HDMI y falta la guía de remisión con sello de almacén.',
+        formato: 'Comunicación formal en 1 párrafo conciso y firme, siguiendo la misma estructura y cierre del ejemplo modelo.',
+        restricciones: 'Mantén un tono objetivo y no amenazante. No calcules penalidades ni cites cláusulas contractuales no proporcionadas.'
+      },
+      {
+        id: 'interna',
+        tabTitle: 'Comunicación entre Oficinas',
+        badge: 'Coordinación Interna',
+        desc: 'Respuesta a requerimiento administrativo entre facultades u oficinas.',
+        rol: (office) => `Actúa como jefe de área administrativa de ${office}.`,
+        contexto: (office) => `Otra oficina de la UNI solicitó a ${office} información de inventario y programación de ambientes para el cierre del ciclo académico.`,
+        exampleModel: (office, days) => `"Estimado(a) Jefe(a) de [Oficina Solicitante]: En atención a su Memorando N.° [____]-2026, informamos que ${office} se encuentra consolidando el reporte solicitado y remitirá la información validada en un plazo máximo de ${days} días hábiles. Agradecemos su comprensión y quedamos atentos a cualquier coordinación adicional. Atentamente, ${office}."`,
+        newCase: 'La Oficina Central de Planificación solicita mediante Oficio N.° [____]-2026 la relación de ambientes disponibles y equipos operativos de nuestra dependencia para el periodo de exámenes de admisión.',
+        formato: 'Respuesta institucional interna breve (1 párrafo), respetando la jerarquía, la referencia del documento y el plazo indicado.',
+        restricciones: 'No inventes números de memorando ni nombres de jefes; conserva los marcadores [____] para completar antes de enviar.'
+      }
+    ];
+
+    let activeResponseIndex = 0;
+
+    function getCustomOfficeAndDays() {
+      const officeInput = document.getElementById('custom-office');
+      const daysInput = document.getElementById('custom-days');
+      const office = (officeInput && officeInput.value.trim()) ? officeInput.value.trim() : '[TU OFICINA / FACULTAD UNI]';
+      const daysVal = daysInput ? parseInt(daysInput.value, 10) : 3;
+      const days = (!isNaN(daysVal) && daysVal > 0) ? daysVal : 3;
+      return { office, days };
+    }
+
+    function buildResponsePromptText(sc, office, days) {
+      return `[R - Rol] ${sc.rol(office)}
+
+[C - Contexto] ${sc.contexto(office)}
+
+[T - Tarea — Técnica Few-Shot] Redacta una respuesta institucional imitando exactamente el tono, la brevedad y la estructura de este ejemplo modelo previo:
+- Ejemplo modelo previo: ${sc.exampleModel(office, days)}
+- Nuevo caso a responder: ${sc.newCase} (otorgando un plazo máximo de ${days} días hábiles).
+
+[F - Formato] ${sc.formato}
+
+[R - Restricciones] ${sc.restricciones}`;
+    }
+
+    function renderResponseSection() {
+      const tabsEl = document.getElementById('response-tabs');
+      const panelEl = document.getElementById('response-panel');
+      if (!tabsEl || !panelEl) return;
+
+      tabsEl.innerHTML = responseScenarios.map((sc, idx) => {
+        const active = idx === activeResponseIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectResponseScenario(${idx})"
+            class="rounded-xl p-4 text-left border-2 transition-all focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              active
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40 hover:bg-slate-50'
+            }"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider mb-1 ${active ? 'text-amber-300' : 'text-uni-burgundy'}">${sc.badge}</span>
+            <span class="block text-sm sm:text-base font-extrabold">${sc.tabTitle}</span>
+            <span class="block text-xs mt-1 ${active ? 'text-rose-100' : 'text-slate-500'}">${sc.desc}</span>
+          </button>
+        `;
+      }).join('');
+
+      const sc = responseScenarios[activeResponseIndex];
+      const { office, days } = getCustomOfficeAndDays();
+
+      panelEl.innerHTML = `
+        <div class="animate-fade-slide">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-uni-burgundy">Few-Shot Personalizado en Vivo</span>
+              <h3 class="text-lg font-extrabold text-uni-slate">Escenario: ${sc.tabTitle}</h3>
+            </div>
+            <button
+              type="button"
+              onclick="copyResponsePrompt()"
+              class="shrink-0 px-5 py-2.5 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-sm shadow-sm transition-colors inline-flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar Prompt Few-Shot
+            </button>
+          </div>
+
+          <div class="p-6 space-y-3.5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.rose}">[R - Rol]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(sc.rol(office))}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.blue}">[C - Contexto]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(sc.contexto(office))}</p>
+              </div>
+            </div>
+
+            <!-- Bloque Few-Shot destacado -->
+            <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border ${tagStyleMap.emerald}">[T - Tarea — Técnica Few-Shot]</span>
+              <div class="bg-white rounded-lg border border-emerald-200 p-3.5">
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 mb-1">1. Ejemplo modelo previo (estilo a imitar):</span>
+                <p class="text-xs sm:text-sm text-uni-slate italic leading-relaxed">${highlightVariables(sc.exampleModel(office, days))}</p>
+              </div>
+              <div class="bg-white rounded-lg border border-amber-200 p-3.5">
+                <span class="block text-[11px] font-extrabold uppercase tracking-wider text-amber-800 mb-1">2. Nuevo caso a responder (plazo: ${days} días hábiles):</span>
+                <p class="text-xs sm:text-sm text-uni-slate font-medium leading-relaxed">${highlightVariables(sc.newCase)}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.amber}">[F - Formato]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(sc.formato)}</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold border mb-1.5 ${tagStyleMap.purple}">[R - Restricciones]</span>
+                <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${highlightVariables(sc.restricciones)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectResponseScenario(idx) {
+      activeResponseIndex = idx;
+      renderResponseSection();
+    }
+
+    function setQuickOffice(name) {
+      const input = document.getElementById('custom-office');
+      if (input) {
+        input.value = name;
+        renderResponseSection();
+        showToast(`Oficina actualizada a ${name}`);
+      }
+    }
+
+    function copyResponsePrompt() {
+      const sc = responseScenarios[activeResponseIndex];
+      const { office, days } = getCustomOfficeAndDays();
+      copyTextToClipboard(buildResponsePromptText(sc, office, days), `Prompt Few-Shot para "${sc.tabTitle}" copiado`);
+    }
+
+    // =========================================================================
+    // SECCIÓN 4: TALLER APLICADO (TEMPORIZADOR, CASOS A/B Y CHECKLIST 80/20)
+    // =========================================================================
+    const workshopCases = [
+      {
+        id: 'caso-a',
+        tabTitle: 'Caso A · Mantenimiento de Proyectores',
+        tag: 'Oficio + Auditoría',
+        rawTitle: 'Correo desordenado de un docente de laboratorio',
+        rawText: `De: Prof. R. Mendoza (Lab. Sistemas - Pabellón B)
+Asunto: URGENTE proyectores malogrados!!
+
+Hola disculpa q escriba por aca pero ya empiezan las exposiciones el lunes q viene y tenemos 3 proyectores Epson q se apagan solos a los 10 minutos (dos estan en el aula B-204 y uno en B-208). No tengo los codigos patrimoniales a la mano pero el tecnico vino el año pasado y dijo q era el ventilador. Porfa pide a Servicios Generales que vengan urgente esta semana porque sino no podemos dictar clases. Gracias!!`,
+        steps: [
+          { num: '1', tech: 'Chain-of-Thought', text: 'Analiza el correo paso a paso e identifica qué datos obligatorios faltan para tramitar un oficio formal (ej. códigos patrimoniales, fecha exacta, nombre del jefe destino).' },
+          { num: '2', tech: 'Role Prompting + Plantilla', text: 'Redacta el Oficio formal dirigido a la Oficina de Servicios Generales solicitando el mantenimiento preventivo/correctivo, dejando [corchetes] en los datos faltantes.' },
+          { num: '3', tech: 'Zero-Shot (Auditoría)', text: 'Pide a la IA que revise su propio borrador de oficio para eliminar ambigüedades, asegurar tono protocolar y confirmar que no inventó códigos.' }
+        ]
+      },
+      {
+        id: 'caso-b',
+        tabTitle: 'Caso B · Expediente Incompleto de Egresado',
+        tag: 'Evaluación + Carta',
+        rawTitle: 'Registro de expediente ingresado por Mesa de Partes virtual',
+        rawText: `INGRESO MESA DE PARTES VIRTUAL — TICKET #4821
+Remitente: Egresado [NOMBRE_ANONIMIZADO] (Promoción 2023 - FIEE)
+Pedido: "Solicito urgente mi constancia de egresado para postular a un trabajo este viernes."
+
+Archivos adjuntos revisados:
+- Formulario F-01 versión 2022 (ya no vigente) y SIN FIRMA del solicitante.
+- Foto borrosa de voucher de banco (no se distingue la fecha ni el número de operación).
+- Copia simple de DNI (no requerida para este trámite).
+
+Requisitos vigentes de la facultad: Formulario F-01 versión 2026 firmado y comprobante de pago legible. Plazo estándar de subsanación: 3 días hábiles.`,
+        steps: [
+          { num: '1', tech: 'Chain-of-Thought', text: 'Evalúa los archivos adjuntos paso a paso frente a los requisitos vigentes y determina las observaciones exactas a comunicar.' },
+          { num: '2', tech: 'Few-Shot', text: 'Redacta una Carta breve de observación dirigida al egresado usando un ejemplo modelo institucional, otorgando 3 días hábiles para subsanar.' },
+          { num: '3', tech: 'Revisión de Tono y Restricciones', text: 'Verifica que el tono sea cordial y claro, que no incluya el DNI del egresado y que no prometa plazos de entrega irreales.' }
+        ]
+      }
+    ];
+
+    const checklistItemsData = [
+      { id: 'chk-1', title: 'Sin datos inventados', desc: 'Confirmé que la IA no inventó resoluciones, códigos patrimoniales ni nombres.' },
+      { id: 'chk-2', title: 'Corchetes completados', desc: 'Todos los marcadores [COMPLETAR] fueron reemplazados o señalados para llenado.' },
+      { id: 'chk-3', title: 'Plazos y cifras verificados', desc: 'Revisé manualmente días hábiles, cantidades, fechas y siglas de oficinas UNI.' },
+      { id: 'chk-4', title: 'Tono acorde a la autoridad', desc: 'El nivel protocolar corresponde al destinatario (Decano, jefatura, proveedor o usuario).' },
+      { id: 'chk-5', title: 'Sin datos sensibles en IA pública', desc: 'No se compartieron DNIs, teléfonos privados, contraseñas ni expedientes reservados.' }
+    ];
+
+    let activeWorkshopIndex = 0;
+    let checklistState = [false, false, false, false, false];
+
+    // Estado del Temporizador (20 minutos = 1200 segundos)
+    const INITIAL_SECONDS = 20 * 60;
+    let remainingSeconds = INITIAL_SECONDS;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const displayEl = document.getElementById('timer-display');
+      const statusEl = document.getElementById('timer-status');
+      const dotEl = document.getElementById('timer-dot');
+      if (!displayEl) return;
+
+      const mins = String(Math.floor(remainingSeconds / 60)).padStart(2, '0');
+      const secs = String(remainingSeconds % 60).padStart(2, '0');
+      displayEl.textContent = `${mins}:${secs}`;
+
+      if (remainingSeconds === 0) {
+        displayEl.classList.add('text-amber-300');
+        if (statusEl) statusEl.textContent = '¡Tiempo cumplido! Momento de revisión';
+        if (dotEl) {
+          dotEl.classList.remove('bg-emerald-400', 'bg-slate-400', 'animate-pulse');
+          dotEl.classList.add('bg-amber-400');
+        }
+      } else if (timerInterval) {
+        displayEl.classList.remove('text-amber-300');
+        if (statusEl) statusEl.textContent = 'Taller en curso...';
+        if (dotEl) {
+          dotEl.classList.remove('bg-slate-400', 'bg-amber-400');
+          dotEl.classList.add('bg-emerald-400', 'animate-pulse');
+        }
+      } else {
+        displayEl.classList.remove('text-amber-300');
+        if (statusEl) statusEl.textContent = remainingSeconds === INITIAL_SECONDS ? 'Listo para iniciar' : 'En pausa';
+        if (dotEl) {
+          dotEl.classList.remove('bg-emerald-400', 'bg-amber-400', 'animate-pulse');
+          dotEl.classList.add('bg-slate-400');
+        }
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      if (remainingSeconds <= 0) remainingSeconds = INITIAL_SECONDS;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          showToast('¡Tiempo del taller finalizado! Revisen la checklist 80/20.');
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = INITIAL_SECONDS;
+      updateTimerUI();
+      showToast('Temporizador reiniciado a 20:00');
+    }
+
+    function renderWorkshopCases() {
+      const tabsEl = document.getElementById('workshop-tabs');
+      const panelEl = document.getElementById('workshop-case-panel');
+      if (!tabsEl || !panelEl) return;
+
+      tabsEl.innerHTML = workshopCases.map((wc, idx) => {
+        const active = idx === activeWorkshopIndex;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            onclick="selectWorkshopCase(${idx})"
+            class="rounded-xl p-4 text-left border-2 transition-all focus:outline-none focus:ring-2 focus:ring-uni-burgundy ${
+              active
+                ? 'bg-uni-burgundy text-white border-uni-burgundy shadow-md'
+                : 'bg-white text-uni-slate border-slate-200 hover:border-uni-burgundy/40'
+            }"
+          >
+            <span class="block text-xs font-bold uppercase tracking-wider mb-0.5 ${active ? 'text-amber-300' : 'text-uni-burgundy'}">${wc.tag}</span>
+            <span class="block text-sm sm:text-base font-extrabold">${wc.tabTitle}</span>
+          </button>
+        `;
+      }).join('');
+
+      const wc = workshopCases[activeWorkshopIndex];
+      panelEl.innerHTML = `
+        <div class="animate-fade-slide">
+          <div class="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-uni-burgundy">Insumo desordenado para el equipo</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-uni-slate">${wc.rawTitle}</h3>
+            </div>
+            <button
+              type="button"
+              onclick="copyWorkshopCase()"
+              class="shrink-0 px-4 py-2 rounded-xl bg-uni-burgundy hover:bg-uni-burgundyDark text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copiar enunciado del caso
+            </button>
+          </div>
+
+          <div class="p-6 space-y-6">
+            <!-- Texto del caso desordenado -->
+            <div class="bg-amber-50/60 rounded-xl border-2 border-dashed border-amber-300 p-4 sm:p-5">
+              <pre class="text-xs sm:text-sm font-mono text-uni-slate whitespace-pre-wrap leading-relaxed">${highlightVariables(wc.rawText)}</pre>
+            </div>
+
+            <!-- Reto en 3 pasos -->
+            <div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-uni-burgundy mb-3">
+                Reto en 3 pasos para resolver en equipo:
+              </h4>
+              <div class="space-y-3">
+                ${wc.steps.map(st => `
+                  <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                    <span class="w-7 h-7 rounded-full bg-uni-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${st.num}</span>
+                    <div>
+                      <span class="inline-block px-2 py-0.5 rounded bg-uni-goldLight text-amber-900 border border-amber-200 text-[11px] font-bold mb-1">${st.tech}</span>
+                      <p class="text-xs sm:text-sm text-uni-slate leading-relaxed">${st.text}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWorkshopCase(idx) {
+      activeWorkshopIndex = idx;
+      renderWorkshopCases();
+    }
+
+    function copyWorkshopCase() {
+      const wc = workshopCases[activeWorkshopIndex];
+      const text = `${wc.tabTitle}\n\n${wc.rawText}\n\nRETO EN 3 PASOS:\n${wc.steps.map(s => `${s.num}. [${s.tech}] ${s.text}`).join('\n')}`;
+      copyTextToClipboard(text, `Enunciado de "${wc.tabTitle}" copiado`);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const badgeEl = document.getElementById('checklist-badge');
+      const percentEl = document.getElementById('checklist-percent');
+      const barEl = document.getElementById('checklist-progress-bar');
+      const bannerEl = document.getElementById('checklist-complete-banner');
+      if (!container) return;
+
+      const checkedCount = checklistState.filter(Boolean).length;
+      const pct = Math.round((checkedCount / checklistItemsData.length) * 100);
+
+      if (badgeEl) badgeEl.textContent = `${checkedCount}/${checklistItemsData.length}`;
+      if (percentEl) percentEl.textContent = `${pct}%`;
+      if (barEl) {
+        barEl.style.width = `${pct}%`;
+        barEl.classList.toggle('bg-emerald-500', pct === 100);
+        barEl.classList.toggle('bg-uni-burgundy', pct !== 100);
+      }
+      if (bannerEl) bannerEl.classList.toggle('hidden', pct !== 100);
+
+      container.innerHTML = checklistItemsData.map((item, idx) => {
+        const isChecked = checklistState[idx];
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all select-none ${
+            isChecked
+              ? 'bg-emerald-50/70 border-emerald-300'
+              : 'bg-slate-50/70 border-slate-200 hover:border-uni-burgundy/40'
+          }">
+            <input
+              type="checkbox"
+              ${isChecked ? 'checked' : ''}
+              onchange="toggleChecklistItem(${idx})"
+              class="mt-1 w-4 h-4 rounded border-slate-300 text-uni-burgundy focus:ring-uni-burgundy cursor-pointer shrink-0"
+            />
+            <div>
+              <span class="block text-sm font-bold ${isChecked ? 'text-emerald-900 line-through' : 'text-uni-slate'}">${item.title}</span>
+              <span class="block text-xs ${isChecked ? 'text-emerald-700' : 'text-slate-500'} mt-0.5 leading-snug">${item.desc}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleChecklistItem(idx) {
+      checklistState[idx] = !checklistState[idx];
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checklistState = [false, false, false, false, false];
+      renderChecklist();
+      showToast('Checklist reiniciada');
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAnalysisSection();
+      renderStyleSection();
+      renderResponseSection();
+      renderWorkshopCases();
+      renderChecklist();
+      updateTimerUI();
+
+      // Eventos del personalizador rápido en Sección 3
+      const officeInput = document.getElementById('custom-office');
+      const daysInput = document.getElementById('custom-days');
+      if (officeInput) officeInput.addEventListener('input', renderResponseSection);
+      if (daysInput) daysInput.addEventListener('input', renderResponseSection);
+
+      // Control del menú móvil
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(!isHidden));
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
