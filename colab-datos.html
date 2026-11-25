@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller: Análisis de Datos y Proyecciones con IA Generativa en Google Colab</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMING (LIGHT / DARK MODE)
+       Paleta inspirada en Google Colab y analítica de datos (Índigo, Ámbar, Pizarra)
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f6f4;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-code: #f8fafc;
+      --bg-prompt: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --accent-indigo: #0f6b4f;
+      --accent-indigo-hover: #0a4d38;
+      --accent-indigo-soft: #ecf7f3;
+      --accent-indigo-text: #0f6b4f;
+
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: #fffbeb;
+      --accent-amber-border: #fde68a;
+      --accent-amber-text: #92400e;
+
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: #ecfdf5;
+      --accent-emerald-text: #065f46;
+
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #fff1f2;
+      --accent-rose-text: #9f1239;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.09);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-code: #0f172a;
+      --bg-prompt: #0f172a;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+
+      --accent-indigo: #4fd1a1;
+      --accent-indigo-hover: #34d399;
+      --accent-indigo-soft: rgba(79, 209, 161, 0.16);
+      --accent-indigo-text: #7ce8c8;
+
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-amber-border: rgba(251, 191, 36, 0.35);
+      --accent-amber-text: #fde68a;
+
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.15);
+      --accent-emerald-text: #6ee7b7;
+
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(225, 29, 72, 0.16);
+      --accent-rose-text: #fda4af;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background-color: var(--bg-subtle);
+      color: var(--accent-indigo-text);
+      padding: 0.15em 0.42em;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       STICKY PROGRESS BAR & TOP CONTROLS
+       ========================================================================== */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+
+    .sticky-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-amber), var(--accent-indigo));
+      display: inline-block;
+    }
+
+    .progress-track-wrap {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-amber));
+      border-radius: var(--radius-pill);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.98);
+    }
+
+    .icon-svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 44px 0 36px;
+      background:
+        radial-gradient(circle at 12% 10%, var(--accent-indigo-soft), transparent 45%),
+        radial-gradient(circle at 88% 15%, var(--accent-amber-soft), transparent 45%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent-indigo), var(--accent-amber));
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-indigo-text);
+      background-color: var(--accent-indigo-soft);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .badge.amber {
+      background-color: var(--accent-amber-soft);
+      color: var(--accent-amber-text);
+      border-color: var(--accent-amber-border);
+    }
+
+    .badge.indigo {
+      background-color: var(--accent-indigo-soft);
+      color: var(--accent-indigo-text);
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       SECTIONS GENERAL
+       ========================================================================== */
+    main {
+      padding: 40px 0 64px;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-indigo);
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* ==========================================================================
+       SECTION 1: EXCEL TABS & DATA PREVIEW
+       ========================================================================== */
+    .excel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 14px 18px 0;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      position: relative;
+      bottom: -1px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(148, 163, 184, 0.12);
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--accent-indigo);
+      border-color: var(--border-color);
+      border-bottom: 1px solid var(--bg-surface);
+    }
+
+    .tab-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-pill {
+      background-color: var(--accent-indigo-soft);
+      color: var(--accent-indigo-text);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 24px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sheet-stats {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .columns-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .col-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    thead th {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       SECTION 2: FORMULA OF A GOOD PROMPT (4 CARDS)
+       ========================================================================== */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .formula-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .formula-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-indigo);
+    }
+
+    .formula-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background-color: var(--accent-indigo-soft);
+      color: var(--accent-indigo-text);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .formula-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .formula-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       SECTION 3: PROMPTS LIBRARY & FILTERS
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-indigo);
+      color: #ffffff;
+      border-color: var(--accent-indigo);
+    }
+
+    .phase-group {
+      margin-bottom: 32px;
+    }
+
+    .phase-group.hidden {
+      display: none;
+    }
+
+    .phase-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .phase-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-amber-soft);
+      color: var(--accent-amber-text);
+      border: 1px solid var(--accent-amber-border);
+    }
+
+    .prompts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .prompt-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .prompt-card.completed {
+      border-color: var(--accent-emerald);
+      background: linear-gradient(to right, var(--accent-emerald-soft) 0%, var(--bg-surface) 14%);
+    }
+
+    .prompt-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .prompt-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .prompt-number {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-indigo-soft);
+      color: var(--accent-indigo-text);
+    }
+
+    .prompt-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .level-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .prompt-box {
+      background-color: var(--bg-prompt);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      user-select: text;
+    }
+
+    .prompt-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: var(--accent-indigo);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--accent-indigo-hover);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.98);
+    }
+
+    .btn-copy.copied {
+      background-color: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .check-label:hover {
+      background-color: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .check-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-emerald);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       SECTION 4: TECHNICAL CALLOUT
+       ========================================================================== */
+    .callout {
+      background-color: var(--accent-amber-soft);
+      border: 1px solid var(--accent-amber-border);
+      border-left: 5px solid var(--accent-amber);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .callout-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--accent-amber-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .callout h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-amber-text);
+      margin-bottom: 6px;
+    }
+
+    .callout p {
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       FOOTER & INLINE RESET CONFIRMATION
+       ========================================================================== */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      padding: 28px 0 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .reset-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-danger-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-rose);
+      background-color: transparent;
+      color: var(--accent-rose);
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--accent-rose-soft);
+    }
+
+    .btn-danger-solid {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background-color: var(--accent-rose);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .confirm-box {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--accent-rose-soft);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent-rose);
+      font-size: 0.84rem;
+      color: var(--accent-rose-text);
+      font-weight: 600;
+    }
+
+    .confirm-box.visible {
+      display: inline-flex;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADJUSTMENTS
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 22px 18px;
+      }
+      .tab-panel {
+        padding: 16px;
+      }
+      .prompt-card {
+        padding: 16px;
+      }
+      .callout {
+        flex-direction: column;
+      }
+      .top-actions .btn-text {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT STYLES (@media print)
+       ========================================================================== */
+    @media print {
+      * {
+        box-shadow: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .sticky-bar,
+      .filter-bar,
+      .btn-copy,
+      .reset-wrap,
+      .toast,
+      .tabs-nav {
+        display: none !important;
+      }
+      .hero {
+        background: none !important;
+        padding: 0 0 16px 0 !important;
+      }
+      .hero-card,
+      .excel-card,
+      .formula-card,
+      .prompt-card,
+      .callout {
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .tab-panel {
+        display: block !important;
+        border-top: 1px solid #cbd5e1;
+      }
+      .phase-group.hidden {
+        display: block !important;
+      }
+      .prompt-box {
+        background: #f8fafc !important;
+        border-left: 3px solid #334155 !important;
+      }
+    }
+  
+    /* Barra de navegación global del curso */
+    .coursenav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#0e1714;border-bottom:1px solid #2a3d34;font:700 12px/1.2 Inter,system-ui,sans-serif}
+    .coursenav a{color:#cfe0d7;text-decoration:none;border:1px solid #2a3d34;border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .15s,color .15s}
+    .coursenav a:hover{background:#193129;color:#fff}
+    .coursenav a[aria-current=page]{background:#0f6b4f;color:#fff;border-color:#4fd1a1}
+    .dl-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .dl-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#0f6b4f;color:#fff !important;font:700 13.5px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(15,107,79,.22);transition:background .15s,transform .12s}
+    .dl-cta:hover{background:#0a4d38;transform:translateY(-1px)}
+    .dl-cta.sec{background:#0e2a47;box-shadow:0 3px 10px rgba(14,42,71,.2)}
+    .dl-cta.sec:hover{background:#163d66}
+    .dl-cta.light{background:#fff;color:#0e2a47 !important;border:1px solid rgba(255,255,255,.4)}
+    .dl-cta.light:hover{background:#ecf7f3}
+  </style>
+</head>
+<body>
+  <nav class="coursenav" aria-label="Navegación del curso">
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia de la IA</a>
+    <a href="aprende.html">Aprende IA</a>
+    <a href="prompts.html">Arte del Prompt</a>
+    <a href="agentes.html">Agentes de Código</a>
+    <a href="markdown.html">Markdown &amp; Pandoc</a>
+    <a href="codigos-imagen.html">Códigos de Imagen IA</a>
+    <a href="diagramas.html">Diagramas con IA</a>
+    <a href="word-copilot.html">Word + Copilot</a>
+    <a href="gestion.html">Gestión universitaria</a>
+    <a href="directorio.html">Directorio</a>
+    <a href="prompt-uni.html">Prompt UNI</a>
+    <a href="documentos-uni.html">Taller Documentos</a>
+    <a href="sesion4-analisis.html">Sesión 4: Datos IA</a>
+    <a href="colab-datos.html" aria-current="page">Colab Datos IA</a>
+    <a href="posit-cloud.html">Posit Cloud (R)</a>
+  </nav>
+
+
+  <!-- ======================================================================
+       BARRA SUPERIOR FIJA (PROGRESO + TEMA + IMPRIMIR)
+       ====================================================================== -->
+  <header class="sticky-bar" aria-label="Barra de progreso y controles">
+    <div class="container sticky-inner">
+      <div class="progress-cluster">
+        <div class="brand-mini">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Taller Colab + IA</span>
+        </div>
+        <div class="progress-track-wrap">
+          <div class="progress-meta">
+            <span>Progreso del taller</span>
+            <span id="progressText">0 / 12 prompts (0%)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-ghost" id="themeToggle" aria-label="Cambiar modo oscuro o claro">
+          <svg class="icon-svg" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span class="btn-text" id="themeLabel">Modo Oscuro</span>
+        </button>
+
+        <button type="button" class="btn-ghost" id="printBtn" aria-label="Imprimir o guardar como PDF">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span class="btn-text">Imprimir / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       ENCABEZADO (HERO)
+       ====================================================================== -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-kicker">DESARROLLO GLOBAL · Escuela de Gestión Pública · Práctica 14</div>
+        <h1>Taller: Análisis de Datos y Proyecciones con IA Generativa en Google Colab</h1>
+        <p class="hero-subtitle">
+          Aprende paso a paso cómo redactar instrucciones precisas para Gemini y otras herramientas de IA generativa dentro de Google Colab, transformando el archivo <code>practica_ventas.xlsx</code> en métricas de negocio, visualizaciones profesionales, cruces entre hojas y proyecciones a futuro.
+        </p>
+        <div class="badge-row">
+          <span class="badge amber">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Archivo: practica_ventas.xlsx
+          </span>
+          <span class="badge indigo">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            3 Hojas de cálculo
+          </span>
+          <span class="badge">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            12 Prompts listos
+          </span>
+          <span class="badge">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            5 Fases progresivas
+          </span>
+        </div>
+        <div class="dl-cta-row">
+          <a class="dl-cta" href="plantillas/practica_ventas.xlsx" download>⬇ Descargar practica_ventas.xlsx</a>
+          <a class="dl-cta sec" href="https://colab.research.google.com" target="_blank" rel="noopener noreferrer">Abrir Google Colab ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CONTENIDO PRINCIPAL
+       ====================================================================== -->
+  <main class="container">
+
+    <!-- ====================================================================
+         SECCIÓN 1: ESTRUCTURA DEL ARCHIVO practica_ventas.xlsx
+         ==================================================================== -->
+    <section id="estructura-archivo">
+      <div class="section-header">
+        <span class="section-tag">Sección 1 · Conoce tus datos</span>
+        <h2>Estructura del Archivo <code>practica_ventas.xlsx</code></h2>
+        <p>Explora las 3 hojas que componen el libro de Excel. Conocer los nombres exactos de cada columna te permitirá escribir prompts sin errores de ejecución.</p>
+      </div>
+
+      <div class="dl-cta-row" style="margin:0 0 14px"><a class="dl-cta" href="plantillas/practica_ventas.xlsx" download>⬇ Descargar practica_ventas.xlsx (3 hojas: Ventas, Metas, Gastos)</a></div>
+      <div class="excel-card">
+        <div class="tabs-nav" role="tablist" aria-label="Hojas de practica_ventas.xlsx">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-ventas">
+            Hoja Ventas <span class="tab-pill">600 filas</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-metas">
+            Hoja Metas <span class="tab-pill">6 filas</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-gastos">
+            Hoja Gastos <span class="tab-pill">12 filas</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: VENTAS -->
+        <div id="tab-ventas" class="tab-panel active" role="tabpanel">
+          <div class="sheet-meta">
+            <h3>Hoja <code>Ventas</code></h3>
+            <span class="sheet-stats"><strong>600 filas</strong> · <strong>10 columnas</strong> · Registro transaccional del año 2025</span>
+          </div>
+          <div class="columns-list" aria-label="Columnas de la hoja Ventas">
+            <span class="col-chip">id_venta</span>
+            <span class="col-chip">fecha</span>
+            <span class="col-chip">producto</span>
+            <span class="col-chip">categoria</span>
+            <span class="col-chip">region</span>
+            <span class="col-chip">vendedor</span>
+            <span class="col-chip">cantidad</span>
+            <span class="col-chip">precio_unit</span>
+            <span class="col-chip">costo_unit</span>
+            <span class="col-chip">descuento</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>id_venta</th>
+                  <th>fecha</th>
+                  <th>producto</th>
+                  <th>categoria</th>
+                  <th>region</th>
+                  <th>vendedor</th>
+                  <th class="num-cell">cantidad</th>
+                  <th class="num-cell">precio_unit</th>
+                  <th class="num-cell">costo_unit</th>
+                  <th class="num-cell">descuento</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-cell">1</td>
+                  <td>2025-01-02</td>
+                  <td>Mouse</td>
+                  <td>Accesorios</td>
+                  <td>Oriente</td>
+                  <td>Luis</td>
+                  <td class="num-cell">6</td>
+                  <td class="num-cell">61.71</td>
+                  <td class="num-cell">28.85</td>
+                  <td class="num-cell">0.0</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">2</td>
+                  <td>2025-01-03</td>
+                  <td>Celular</td>
+                  <td>Tecnología</td>
+                  <td>Oriente</td>
+                  <td>Ana</td>
+                  <td class="num-cell">4</td>
+                  <td class="num-cell">1448.31</td>
+                  <td class="num-cell">1136.21</td>
+                  <td class="num-cell">0.1</td>
+                </tr>
+                <tr>
+                  <td class="num-cell">3</td>
+                  <td>2025-01-03</td>
+                  <td>Laptop</td>
+                  <td>Tecnología</td>
+                  <td>Centro</td>
+                  <td>Ana</td>
+                  <td class="num-cell">7</td>
+                  <td class="num-cell">2762.21</td>
+                  <td class="num-cell">2201.26</td>
+                  <td class="num-cell">0.0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: METAS -->
+        <div id="tab-metas" class="tab-panel" role="tabpanel">
+          <div class="sheet-meta">
+            <h3>Hoja <code>Metas</code></h3>
+            <span class="sheet-stats"><strong>6 filas</strong> · <strong>2 columnas</strong> · Objetivo mensual de ventas por vendedor</span>
+          </div>
+          <div class="columns-list" aria-label="Columnas de la hoja Metas">
+            <span class="col-chip">vendedor</span>
+            <span class="col-chip">meta_mensual</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>vendedor</th>
+                  <th class="num-cell">meta_mensual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ana</td>
+                  <td class="num-cell">28000</td>
+                </tr>
+                <tr>
+                  <td>Luis</td>
+                  <td class="num-cell">24000</td>
+                </tr>
+                <tr>
+                  <td>María</td>
+                  <td class="num-cell">30000</td>
+                </tr>
+                <tr>
+                  <td>Carlos</td>
+                  <td class="num-cell">26000</td>
+                </tr>
+                <tr>
+                  <td>Sofía</td>
+                  <td class="num-cell">27000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: GASTOS -->
+        <div id="tab-gastos" class="tab-panel" role="tabpanel">
+          <div class="sheet-meta">
+            <h3>Hoja <code>Gastos</code></h3>
+            <span class="sheet-stats"><strong>12 filas</strong> · <strong>4 columnas</strong> · Gastos operativos mensuales de la empresa</span>
+          </div>
+          <div class="columns-list" aria-label="Columnas de la hoja Gastos">
+            <span class="col-chip">mes</span>
+            <span class="col-chip">marketing</span>
+            <span class="col-chip">logistica</span>
+            <span class="col-chip">administracion</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>mes</th>
+                  <th class="num-cell">marketing</th>
+                  <th class="num-cell">logistica</th>
+                  <th class="num-cell">administracion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>2025-01</td>
+                  <td class="num-cell">5043</td>
+                  <td class="num-cell">3751</td>
+                  <td class="num-cell">5552</td>
+                </tr>
+                <tr>
+                  <td>2025-02</td>
+                  <td class="num-cell">3860</td>
+                  <td class="num-cell">2857</td>
+                  <td class="num-cell">5845</td>
+                </tr>
+                <tr>
+                  <td>2025-03</td>
+                  <td class="num-cell">3793</td>
+                  <td class="num-cell">3117</td>
+                  <td class="num-cell">4046</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 2: LA FÓRMULA DEL BUEN PROMPT PARA GOOGLE COLAB
+         ==================================================================== -->
+    <section id="formula-prompt">
+      <div class="section-header">
+        <span class="section-tag">Sección 2 · Metodología</span>
+        <h2>La Fórmula del Buen Prompt para Google Colab</h2>
+        <p>Antes de ejecutar los ejercicios, recuerda estas 4 piezas clave que garantizan código limpio y ejecutable a la primera.</p>
+      </div>
+
+      <div class="formula-grid">
+        <article class="formula-card">
+          <div class="formula-num">1</div>
+          <h3>Archivo y contexto</h3>
+          <p>Indica siempre el nombre exacto del archivo <code>practica_ventas.xlsx</code> y menciona que trabajas en <strong>Google Colab</strong> para que el código cargue los datos correctamente.</p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-num">2</div>
+          <h3>Nombres exactos de columnas</h3>
+          <p>Escribe los nombres literales de tus columnas (ej. <code>precio_unit</code>, <code>venta_neta</code>). Esto evita que la IA invente nombres y lance errores <code>KeyError</code>.</p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-num">3</div>
+          <h3>Librería deseada</h3>
+          <p>Especifica la herramienta: <code>pandas</code> para tablas, <code>matplotlib</code> / <code>seaborn</code> para gráficos estáticos, <code>plotly</code> para interactivos o <code>scikit-learn</code> / <code>statsmodels</code> para predicción.</p>
+        </article>
+
+        <article class="formula-card">
+          <div class="formula-num">4</div>
+          <h3>Detalles visuales</h3>
+          <p>Pide títulos, etiquetas de datos, formatos de moneda, leyendas y colores desde el inicio. Ahorrarás múltiples rondas de correcciones.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 3: BIBLIOTECA INTERACTIVA DE PROMPTS (5 FASES, 12 PROMPTS)
+         ==================================================================== -->
+    <section id="biblioteca-prompts">
+      <div class="section-header">
+        <span class="section-tag">Sección 3 · Práctica Guiada</span>
+        <h2>Biblioteca Interactiva de Prompts</h2>
+        <p>Filtra por fase, copia cada instrucción con un clic para pegarla en Google Colab y marca tu avance conforme completes cada ejercicio.</p>
+      </div>
+
+      <!-- Barra de filtros por fase -->
+      <div class="filter-bar" role="toolbar" aria-label="Filtrar prompts por fase">
+        <button type="button" class="filter-btn active" data-filter="all">Todas las fases (12)</button>
+        <button type="button" class="filter-btn" data-filter="fase-1">Fase 1: Exploración</button>
+        <button type="button" class="filter-btn" data-filter="fase-2">Fase 2: Métricas</button>
+        <button type="button" class="filter-btn" data-filter="fase-3">Fase 3: Gráficos</button>
+        <button type="button" class="filter-btn" data-filter="fase-4">Fase 4: Cruce de hojas</button>
+        <button type="button" class="filter-btn" data-filter="fase-5">Fase 5: Proyecciones</button>
+      </div>
+
+      <!-- Contenedor generado dinámicamente por JavaScript para mantener el código limpio y sincronizado -->
+      <div id="promptsContainer"></div>
+    </section>
+
+    <!-- ====================================================================
+         SECCIÓN 4: NOTA TÉCNICA PARA EL TALLER
+         ==================================================================== -->
+    <section id="nota-tecnica">
+      <div class="callout" role="note" aria-label="Nota técnica sobre modelos predictivos">
+        <div class="callout-icon" aria-hidden="true">
+          <svg class="icon-svg" style="width:22px;height:22px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <div>
+          <h3>Nota Técnica para el Taller: Rigor en las Proyecciones</h3>
+          <p>
+            Dado que la hoja <code>Ventas</code> contiene exactamente <strong>12 meses de datos (todo el año 2025)</strong>, es fundamental aclarar a los participantes que los modelos estadísticos y de Machine Learning aplicados aquí proyectan <strong>tendencias referenciales</strong> y no pueden capturar estacionalidad multianual repetida (por ejemplo, comparar dos campañas navideñas consecutivas). Compartir esta limitación aporta criterio analítico y rigor técnico real a cualquier presentación de negocio.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       PIE DE PÁGINA (FOOTER)
+       ====================================================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <p class="footer-note">
+        <strong>ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública · Archivo base: <code>practica_ventas.xlsx</code>
+      </p>
+
+      <div class="reset-wrap">
+        <button type="button" class="btn-danger-outline" id="resetTriggerBtn">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          Reiniciar progreso
+        </button>
+
+        <div class="confirm-box" id="resetConfirmBox" role="alert">
+          <span>¿Borrar todo el avance?</span>
+          <button type="button" class="btn-danger-solid" id="confirmResetBtn">Sí, reiniciar</button>
+          <button type="button" class="btn-ghost" id="cancelResetBtn" style="padding:6px 10px;">Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notificación flotante (Toast) -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ======================================================================
+       JAVASCRIPT PURO (SIN DEPENDENCIAS EXTERNAS)
+       ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+         1. DATOS EXACTOS DE LAS 5 FASES Y 12 PROMPTS
+         -------------------------------------------------------------------- */
+      const PHASES = [
+        {
+          id: 'fase-1',
+          title: 'Fase 1: Carga y exploración inicial',
+          level: 'Nivel Básico',
+          prompts: [
+            {
+              num: 1,
+              title: 'Cargar las 3 hojas',
+              level: 'Nivel Básico',
+              text: 'Tengo un archivo llamado `practica_ventas.xlsx` subido en Google Colab con tres hojas: `Ventas`, `Metas` y `Gastos`. Genera código en Python usando `pandas` para cargar cada hoja en un DataFrame distinto (`df_ventas`, `df_metas`, `df_gastos`), mostrar las primeras 5 filas de cada uno y verificar si hay valores nulos o tipos de datos incorrectos.'
+            },
+            {
+              num: 2,
+              title: 'Resumen estadístico',
+              level: 'Nivel Básico',
+              text: 'Con el DataFrame `df_ventas`, genera código para mostrar un resumen estadístico de las columnas numéricas (`cantidad`, `precio_unit`, `costo_unit`, `descuento`) y listar cuáles son los productos, categorías, regiones y vendedores únicos que existen en el archivo.'
+            }
+          ]
+        },
+        {
+          id: 'fase-2',
+          title: 'Fase 2: Creación de métricas de negocio',
+          level: 'Nivel Básico-Intermedio',
+          prompts: [
+            {
+              num: 3,
+              title: 'Calcular ingresos y utilidad',
+              level: 'Nivel Básico-Intermedio',
+              text: 'En `df_ventas`, crea las siguientes columnas nuevas usando Python: 1. `venta_neta`: `cantidad * precio_unit * (1 - descuento)`. 2. `costo_total`: `cantidad * costo_unit`. 3. `utilidad`: `venta_neta - costo_total`. 4. `mes`: extrayendo año y mes de la columna `fecha` en formato `YYYY-MM`. Al final, imprime el total de ventas netas, el total de utilidad y el margen de ganancia porcentual global con formato de moneda.'
+            }
+          ]
+        },
+        {
+          id: 'fase-3',
+          title: 'Fase 3: Visualización de datos',
+          level: 'Nivel Intermedio',
+          prompts: [
+            {
+              num: 4,
+              title: 'Evolución mensual - Gráfico de líneas',
+              level: 'Nivel Intermedio',
+              text: 'Genera código en Python con `matplotlib` y `seaborn` para crear un gráfico de líneas que muestre la evolución mensual de `venta_neta` y `utilidad` a partir de `df_ventas`. Agrega título, etiquetas en los ejes, leyenda, cuadrícula suave y muestra los valores encima de cada punto.'
+            },
+            {
+              num: 5,
+              title: 'Desempeño por categoría y región - Barras y Mapa de calor',
+              level: 'Nivel Intermedio',
+              text: 'Crea una figura con dos gráficos lado a lado (subplots) usando `df_ventas`: 1. A la izquierda, un gráfico de barras horizontales ordenado de mayor a menor con las ventas netas por `producto`. 2. A la derecha, un mapa de calor (heatmap) que cruce `region` vs `categoria` mostrando la suma de `venta_neta` con los valores anotados dentro de cada celda.'
+            },
+            {
+              num: 6,
+              title: 'Gráfico interactivo con Plotly',
+              level: 'Nivel Intermedio',
+              text: 'Usa la librería `plotly.express` en Google Colab para crear un gráfico de dispersión interactivo donde el eje X sea `descuento`, el eje Y sea `utilidad`, el color represente la `categoria` y al pasar el mouse muestre el `producto` y el `vendedor`.'
+            }
+          ]
+        },
+        {
+          id: 'fase-4',
+          title: 'Fase 4: Cruce de hojas',
+          level: 'Nivel Intermedio-Avanzado',
+          prompts: [
+            {
+              num: 7,
+              title: 'Ventas vs. Metas por vendedor',
+              level: 'Nivel Intermedio-Avanzado',
+              text: 'Calcula el promedio mensual de `venta_neta` por cada `vendedor` en `df_ventas` y crúzalo (merge) con la hoja `df_metas`. Agrega una columna que indique el porcentaje de cumplimiento de la meta (`cumplimiento_%`). Luego, genera un gráfico de barras comparando la venta promedio real contra la `meta_mensual` de cada vendedor.'
+            },
+            {
+              num: 8,
+              title: 'Rentabilidad real: Utilidad vs. Gastos',
+              level: 'Nivel Intermedio-Avanzado',
+              text: 'Agrupa la `utilidad` de `df_ventas` por `mes` (en formato `YYYY-MM`) y únela con `df_gastos` usando la columna `mes`. Calcula el `gasto_total` sumando `marketing`, `logistica` y `administracion`, y obtén la `ganancia_operativa` (`utilidad - gasto_total`). Genera un gráfico de barras apiladas para los gastos mensuales y superpón una línea con la ganancia operativa.'
+            }
+          ]
+        },
+        {
+          id: 'fase-5',
+          title: 'Fase 5: Estimaciones, Proyecciones e Inferencia a Futuro',
+          level: 'Nivel Predictivo',
+          prompts: [
+            {
+              num: 9,
+              title: 'Proyección de tendencia simple - Regresión Lineal',
+              level: 'Nivel Predictivo',
+              text: 'Usando `df_ventas` agrupado por `mes` (suma de `venta_neta`), genera código en Python con `scikit-learn` (Regresión Lineal) para proyectar las ventas de los próximos 3 meses (enero, febrero y marzo de 2026). Muéstrame los valores estimados en una tabla y crea un gráfico de líneas donde los datos reales aparezcan en línea continua y la proyección en línea punteada de otro color.'
+            },
+            {
+              num: 10,
+              title: 'Pronóstico con intervalo de confianza - Holt-Winters',
+              level: 'Nivel Predictivo',
+              text: 'A partir de la serie mensual de `venta_neta` en `df_ventas`, usa `statsmodels` (suavizamiento exponencial / Holt-Winters) para hacer un pronóstico de los próximos 3 meses. Grafica los datos históricos, la línea de proyección y sombrea el intervalo de confianza para visualizar el margen de error. Imprime también una breve interpretación de si la tendencia es creciente, estable o decreciente.'
+            },
+            {
+              num: 11,
+              title: 'Inferencia de escenarios "¿Qué pasaría si...?"',
+              level: 'Nivel Predictivo',
+              text: 'Usando `df_ventas`, haz una simulación de escenarios para el próximo trimestre basándote en el promedio mensual actual: 1. Escenario Base: manteniendo los precios y descuentos actuales. 2. Escenario Optimista: si aumentamos el volumen (`cantidad`) en un 15% y reducimos el `descuento` promedio a la mitad. 3. Escenario Conservador: si los costos (`costo_unit`) suben un 10%. Muestra una tabla comparativa con la `venta_neta` y la `utilidad` proyectada para cada escenario y un gráfico de barras comparativo.'
+            },
+            {
+              num: 12,
+              title: 'Proyección de rentabilidad: Ventas vs Gastos',
+              level: 'Nivel Predictivo',
+              text: 'Usando la tabla mensual combinada de `utilidad` (de `df_ventas`) y `gasto_total` (de `df_gastos`), proyecta ambos valores para los próximos 3 meses usando regresión lineal. Calcula la `ganancia_operativa` proyectada y agrega una alerta en texto impreso que indique si en algún mes futuro los gastos proyectados superarían a la utilidad.'
+            }
+          ]
+        }
+      ];
+
+      const STORAGE_KEY_PROGRESS = 'taller_colab_progreso_v1';
+      const STORAGE_KEY_THEME = 'taller_colab_tema_v1';
+      const TOTAL_PROMPTS = 12;
+
+      /* --------------------------------------------------------------------
+         2. UTILIDADES DE ALMACENAMIENTO SEGURO Y FORMATEO
+         -------------------------------------------------------------------- */
+      function safeGetStorage(key, fallback) {
+        try {
+          const val = window.localStorage.getItem(key);
+          return val !== null ? val : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function safeSetStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (err) {
+          // Modo privado o restricción de iframe: continuar sin romper la app
+        }
+      }
+
+      function loadCompletedSet() {
+        try {
+          const raw = safeGetStorage(STORAGE_KEY_PROGRESS, '[]');
+          const parsed = JSON.parse(raw);
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function saveCompletedSet(setObj) {
+        safeSetStorage(STORAGE_KEY_PROGRESS, JSON.stringify(Array.from(setObj)));
+      }
+
+      // Escapa HTML y resalta texto entre backticks (`...`) como <code>
+      function formatPromptHTML(rawText) {
+        const escaped = rawText
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        return escaped.replace(/`([^`]+)`/g, '<code>$1</code>');
+      }
+
+      // Notificación Toast no intrusiva
+      let toastTimer = null;
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2400);
+      }
+
+      // Copia al portapapeles compatible con entornos iframe y sin internet
+      function copyTextToClipboard(text, onSuccess) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.top = '-9999px';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+
+        if (copied) {
+          onSuccess();
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(function () {
+            showToast('Selecciona el texto y presiona Ctrl+C para copiar.');
+          });
+        } else {
+          showToast('Selecciona el texto y presiona Ctrl+C para copiar.');
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         3. RENDERIZADO DE PROMPTS Y ACTUALIZACIÓN DE PROGRESO
+         -------------------------------------------------------------------- */
+      let completedPrompts = loadCompletedSet();
+
+      function updateProgressUI() {
+        const count = completedPrompts.size;
+        const pct = Math.round((count / TOTAL_PROMPTS) * 100);
+        const progressText = document.getElementById('progressText');
+        const progressFill = document.getElementById('progressFill');
+        const progressBar = document.getElementById('progressBar');
+
+        if (progressText) {
+          progressText.textContent = count + ' / ' + TOTAL_PROMPTS + ' prompts (' + pct + '%)';
+        }
+        if (progressFill) {
+          progressFill.style.width = pct + '%';
+        }
+        if (progressBar) {
+          progressBar.setAttribute('aria-valuenow', String(count));
+        }
+      }
+
+      function renderPrompts() {
+        const container = document.getElementById('promptsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        PHASES.forEach(function (phase) {
+          const groupEl = document.createElement('div');
+          groupEl.className = 'phase-group';
+          groupEl.setAttribute('data-phase', phase.id);
+
+          const bannerEl = document.createElement('div');
+          bannerEl.className = 'phase-banner';
+          bannerEl.innerHTML =
+            '<h3 class="phase-title">' + phase.title + '</h3>' +
+            '<span class="phase-badge">' + phase.level + '</span>';
+          groupEl.appendChild(bannerEl);
+
+          const stackEl = document.createElement('div');
+          stackEl.className = 'prompts-stack';
+
+          phase.prompts.forEach(function (prompt) {
+            const isDone = completedPrompts.has(prompt.num);
+            const card = document.createElement('article');
+            card.className = 'prompt-card' + (isDone ? ' completed' : '');
+            card.setAttribute('data-prompt-num', String(prompt.num));
+
+            card.innerHTML =
+              '<div class="prompt-top">' +
+                '<div class="prompt-heading">' +
+                  '<span class="prompt-number">Prompt #' + prompt.num + '</span>' +
+                  '<h4 class="prompt-title">' + prompt.title + '</h4>' +
+                '</div>' +
+                '<span class="level-tag">' + prompt.level + '</span>' +
+              '</div>' +
+              '<div class="prompt-box">' + formatPromptHTML(prompt.text) + '</div>' +
+              '<div class="prompt-footer">' +
+                '<button type="button" class="btn-copy" data-copy-num="' + prompt.num + '">' +
+                  '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                    '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+                    '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+                  '</svg>' +
+                  '<span class="copy-label">Copiar prompt</span>' +
+                '</button>' +
+                '<label class="check-label">' +
+                  '<input type="checkbox" data-check-num="' + prompt.num + '"' + (isDone ? ' checked' : '') + ' />' +
+                  '<span>Marcar como completado</span>' +
+                '</label>' +
+              '</div>';
+
+            // Evento: Copiar prompt
+            const copyBtn = card.querySelector('.btn-copy');
+            copyBtn.addEventListener('click', function () {
+              copyTextToClipboard(prompt.text, function () {
+                const labelSpan = copyBtn.querySelector('.copy-label');
+                copyBtn.classList.add('copied');
+                if (labelSpan) labelSpan.textContent = '¡Copiado!';
+                showToast('Prompt #' + prompt.num + ' copiado al portapapeles');
+
+                setTimeout(function () {
+                  copyBtn.classList.remove('copied');
+                  if (labelSpan) labelSpan.textContent = 'Copiar prompt';
+                }, 1800);
+              });
+            });
+
+            // Evento: Marcar como completado
+            const checkbox = card.querySelector('input[type="checkbox"]');
+            checkbox.addEventListener('change', function () {
+              if (checkbox.checked) {
+                completedPrompts.add(prompt.num);
+                card.classList.add('completed');
+                if (completedPrompts.size === TOTAL_PROMPTS) {
+                  showToast('¡Felicidades! Completaste los 12 prompts del taller.');
+                }
+              } else {
+                completedPrompts.delete(prompt.num);
+                card.classList.remove('completed');
+              }
+              saveCompletedSet(completedPrompts);
+              updateProgressUI();
+            });
+
+            stackEl.appendChild(card);
+          });
+
+          groupEl.appendChild(stackEl);
+          container.appendChild(groupEl);
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         4. PESTAÑAS DE LAS HOJAS DE EXCEL
+         -------------------------------------------------------------------- */
+      function initTabs() {
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetId = btn.getAttribute('data-tab');
+            tabButtons.forEach(function (b) {
+              b.classList.remove('active');
+              b.setAttribute('aria-selected', 'false');
+            });
+            tabPanels.forEach(function (p) {
+              p.classList.remove('active');
+            });
+
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+            const targetPanel = document.getElementById(targetId);
+            if (targetPanel) targetPanel.classList.add('active');
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         5. FILTROS POR FASE
+         -------------------------------------------------------------------- */
+      function initFilters() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const filter = btn.getAttribute('data-filter');
+            filterBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            const groups = document.querySelectorAll('.phase-group');
+            groups.forEach(function (group) {
+              if (filter === 'all' || group.getAttribute('data-phase') === filter) {
+                group.classList.remove('hidden');
+              } else {
+                group.classList.add('hidden');
+              }
+            });
+          });
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         6. MODO OSCURO / CLARO
+         -------------------------------------------------------------------- */
+      function applyTheme(theme) {
+        const root = document.documentElement;
+        const label = document.getElementById('themeLabel');
+        const icon = document.getElementById('themeIcon');
+
+        if (theme === 'dark') {
+          root.setAttribute('data-theme', 'dark');
+          if (label) label.textContent = 'Modo Claro';
+          if (icon) {
+            icon.innerHTML =
+              '<circle cx="12" cy="12" r="5"></circle>' +
+              '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+              '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+              '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+              '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+              '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+              '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+              '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+              '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+          }
+        } else {
+          root.removeAttribute('data-theme');
+          if (label) label.textContent = 'Modo Oscuro';
+          if (icon) {
+            icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+          }
+        }
+      }
+
+      function initTheme() {
+        const saved = safeGetStorage(STORAGE_KEY_THEME, '');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        let currentTheme = saved || (prefersDark ? 'dark' : 'light');
+        applyTheme(currentTheme);
+
+        const toggleBtn = document.getElementById('themeToggle');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            applyTheme(currentTheme);
+            safeSetStorage(STORAGE_KEY_THEME, currentTheme);
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         7. IMPRIMIR / GUARDAR PDF Y REINICIO DE PROGRESO (SIN confirm())
+         -------------------------------------------------------------------- */
+      function initActions() {
+        const printBtn = document.getElementById('printBtn');
+        if (printBtn) {
+          printBtn.addEventListener('click', function () {
+            window.print();
+          });
+        }
+
+        const resetTrigger = document.getElementById('resetTriggerBtn');
+        const confirmBox = document.getElementById('resetConfirmBox');
+        const confirmBtn = document.getElementById('confirmResetBtn');
+        const cancelBtn = document.getElementById('cancelResetBtn');
+
+        if (resetTrigger && confirmBox) {
+          resetTrigger.addEventListener('click', function () {
+            resetTrigger.style.display = 'none';
+            confirmBox.classList.add('visible');
+          });
+        }
+
+        if (cancelBtn && confirmBox && resetTrigger) {
+          cancelBtn.addEventListener('click', function () {
+            confirmBox.classList.remove('visible');
+            resetTrigger.style.display = 'inline-flex';
+          });
+        }
+
+        if (confirmBtn && confirmBox && resetTrigger) {
+          confirmBtn.addEventListener('click', function () {
+            completedPrompts.clear();
+            saveCompletedSet(completedPrompts);
+            renderPrompts();
+            updateProgressUI();
+            confirmBox.classList.remove('visible');
+            resetTrigger.style.display = 'inline-flex';
+            showToast('Progreso del taller reiniciado.');
+          });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         8. INICIALIZACIÓN GLOBAL
+         -------------------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        initTheme();
+        initTabs();
+        renderPrompts();
+        initFilters();
+        initActions();
+        updateProgressUI();
+      });
+    })();
+  </script>
+</body>
+</html>

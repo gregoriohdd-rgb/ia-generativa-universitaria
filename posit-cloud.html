@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller: Análisis de Datos y Predicciones con IA + RStudio (Posit Cloud)</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --primary: #0f6b4f;
+      --primary-dark: #0e2a47;
+      --accent: #0f6b4f;
+      --accent-soft: #ecf7f3;
+      --prompt-bg: #ecf7f3;
+      --prompt-border: #0f6b4f;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 285px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #0e1714;
+      color: #f8fafc;
+      padding: 28px 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      border-right: 1px solid #1e293b;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6, #14b8a6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .progress-box {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 22px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #334155;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #2dd4bf);
+      transition: width 0.3s ease;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin: 16px 0 8px 8px;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      margin-bottom: 4px;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .nav-badge {
+      font-size: 0.72rem;
+      background: #334155;
+      color: #e2e8f0;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-weight: 600;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 36px 48px 80px;
+      max-width: 1060px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 36px 38px;
+      margin-bottom: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #e0f2fe;
+      max-width: 740px;
+      font-size: 1.02rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .meta-pill {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    /* KPI Preview Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 6px 0 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Sections / Cards */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .step-card h3 {
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .step-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .check-label.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    /* Visual Mini-Steps Grid */
+    .substep-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .substep-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .substep-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .substep-box h4 {
+      font-size: 0.96rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .substep-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Callouts & Lists */
+    .info-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.94rem;
+    }
+
+    .warn-box {
+      background: #fffbeb;
+      border-left: 4px solid var(--warning);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 16px 0;
+      font-size: 0.94rem;
+      color: #78350f;
+    }
+
+    .steps-list {
+      margin: 12px 0 18px 20px;
+    }
+
+    .steps-list li {
+      margin-bottom: 10px;
+    }
+
+    .kbd {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.82rem;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Panel Map (RStudio 4 panes) */
+    .panes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+      background: #e2e8f0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .pane-item {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .pane-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .pane-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Prompt Box */
+    .prompt-container {
+      background: var(--prompt-bg);
+      border: 1px solid #c7d2fe;
+      border-left: 5px solid var(--prompt-border);
+      border-radius: 10px;
+      margin: 18px 0;
+      overflow: hidden;
+    }
+
+    .box-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: rgba(99, 102, 241, 0.1);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.18);
+    }
+
+    .box-toolbar span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4338ca;
+    }
+
+    .prompt-text {
+      padding: 16px 18px;
+      font-size: 0.95rem;
+      color: #1e1b4b;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    /* Code Box */
+    .code-container {
+      background: var(--code-bg);
+      border-radius: 10px;
+      margin: 18px 0;
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+
+    .code-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+
+    .code-toolbar span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.04em;
+    }
+
+    pre {
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--code-text);
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .code-toolbar .copy-btn {
+      background: #334155;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .code-toolbar .copy-btn:hover {
+      background: #475569;
+    }
+
+    .code-toolbar .copy-btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    /* Formula Grid */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .formula-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .formula-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+
+    .formula-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+      .main {
+        padding: 24px 18px 60px;
+      }
+      .hero {
+        padding: 26px 22px;
+      }
+      .hero h2 {
+        font-size: 1.55rem;
+      }
+      .step-header {
+        flex-direction: column;
+      }
+      .panes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    /* Barra de navegación global del curso */
+    .coursenav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:9px 18px;background:#0e1714;border-bottom:1px solid #2a3d34;font:700 12px/1.2 Inter,system-ui,sans-serif}
+    .coursenav a{color:#cfe0d7;text-decoration:none;border:1px solid #2a3d34;border-radius:99px;padding:5px 11px;white-space:nowrap;transition:background .15s,color .15s}
+    .coursenav a:hover{background:#193129;color:#fff}
+    .coursenav a[aria-current=page]{background:#0f6b4f;color:#fff;border-color:#4fd1a1}
+    .dl-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .dl-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#0f6b4f;color:#fff !important;font:700 13.5px/1.2 system-ui,sans-serif;text-decoration:none;box-shadow:0 3px 10px rgba(15,107,79,.22);transition:background .15s,transform .12s}
+    .dl-cta:hover{background:#0a4d38;transform:translateY(-1px)}
+    .dl-cta.sec{background:#0e2a47;box-shadow:0 3px 10px rgba(14,42,71,.2)}
+    .dl-cta.sec:hover{background:#163d66}
+    .dl-cta.light{background:#fff;color:#0e2a47 !important;border:1px solid rgba(255,255,255,.4)}
+    .dl-cta.light:hover{background:#ecf7f3}
+
+    .site-footer{margin-top:34px;padding:18px 22px;background:#fff;border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;font-size:.86rem;color:var(--muted)}
+    .site-footer strong{color:var(--primary-dark)}
+    .sidebar-dl{display:block;margin-top:18px;padding:10px 12px;border-radius:10px;background:#0f6b4f;color:#fff !important;text-decoration:none;text-align:center;font-weight:700;font-size:.83rem;border:1px solid #4fd1a1}
+    .sidebar-dl:hover{background:#0a4d38}
+  </style>
+</head>
+<body>
+  <nav class="coursenav" aria-label="Navegación del curso">
+    <a href="index.html">Inicio</a>
+    <a href="historia.html">Historia de la IA</a>
+    <a href="aprende.html">Aprende IA</a>
+    <a href="prompts.html">Arte del Prompt</a>
+    <a href="agentes.html">Agentes de Código</a>
+    <a href="markdown.html">Markdown &amp; Pandoc</a>
+    <a href="codigos-imagen.html">Códigos de Imagen IA</a>
+    <a href="diagramas.html">Diagramas con IA</a>
+    <a href="word-copilot.html">Word + Copilot</a>
+    <a href="gestion.html">Gestión universitaria</a>
+    <a href="directorio.html">Directorio</a>
+    <a href="prompt-uni.html">Prompt UNI</a>
+    <a href="documentos-uni.html">Taller Documentos</a>
+    <a href="sesion4-analisis.html">Sesión 4: Datos IA</a>
+    <a href="colab-datos.html">Colab Datos IA</a>
+    <a href="posit-cloud.html" aria-current="page">Posit Cloud (R)</a>
+  </nav>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">R+IA</div>
+        <div>
+          <h1>Taller de Datos</h1>
+          <span>Posit Cloud &bull; RStudio</span>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span>Avance del taller</span>
+          <strong id="progress-text">0 / 8</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="nav-label">Configuración Inicial</div>
+      <ul class="nav-list">
+        <li><a href="#paso-0"><span class="nav-badge">0</span> Ingresar a Posit Cloud</a></li>
+        <li><a href="#paso-1"><span class="nav-badge">1</span> Subir Excel y preparar R</a></li>
+      </ul>
+
+      <div class="nav-label">Análisis con IA</div>
+      <ul class="nav-list">
+        <li><a href="#paso-2"><span class="nav-badge">2</span> Cargar las 3 hojas</a></li>
+        <li><a href="#paso-3"><span class="nav-badge">3</span> KPIs y rentabilidad</a></li>
+        <li><a href="#paso-4"><span class="nav-badge">4</span> Resúmenes y metas</a></li>
+        <li><a href="#paso-5"><span class="nav-badge">5</span> Tendencias y gráficos</a></li>
+        <li><a href="#paso-6"><span class="nav-badge">6</span> Predicciones (Forecast)</a></li>
+        <li><a href="#paso-7"><span class="nav-badge">7</span> Conclusiones con IA</a></li>
+      </ul>
+
+      <div class="nav-label">Recursos Extra</div>
+      <ul class="nav-list">
+        <li><a href="#rescate"><span class="nav-badge">SOS</span> Prompt de rescate</a></li>
+        <li><a href="#formula"><span class="nav-badge">Tip</span> Fórmula de un buen prompt</a></li>
+      </ul>
+      <a class="sidebar-dl" href="plantillas/practica_ventas.xlsx" download>⬇ Descargar practica_ventas.xlsx</a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- HERO -->
+      <section class="hero">
+        <span class="hero-tag">DESARROLLO GLOBAL · ESCUELA DE GESTIÓN PÚBLICA · PRÁCTICA 15</span>
+        <h2>Análisis de Datos, Gráficos y Predicciones en RStudio usando Inteligencia Artificial</h2>
+        <p>
+          Guía paso a paso desde cero: aprende a crear tu proyecto en <strong>Posit Cloud</strong>, subir un archivo Excel con múltiples hojas (<code>practica_ventas.xlsx</code>) y usar prompts efectivos para que la IA genere los scripts de análisis, visualización y pronóstico en R.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-pill">Plataforma: <strong>posit.cloud (Gratis)</strong></div>
+          <div class="meta-pill">Archivo: <strong>practica_ventas.xlsx</strong></div>
+          <div class="meta-pill">Hojas: <strong>Ventas, Metas, Gastos</strong></div>
+        </div>
+        <div class="dl-cta-row">
+          <a class="dl-cta light" href="plantillas/practica_ventas.xlsx" download>⬇ Descargar practica_ventas.xlsx</a>
+          <a class="dl-cta sec" href="https://posit.cloud" target="_blank" rel="noopener noreferrer">Abrir Posit Cloud ↗</a>
+        </div>
+      </section>
+
+      <!-- KPI REFERENCE -->
+      <section class="kpi-grid" aria-label="Resultados esperados del dataset">
+        <div class="kpi-card">
+          <div class="kpi-title">Venta Neta 2025</div>
+          <div class="kpi-value">1,891,477</div>
+          <div class="kpi-sub">600 transacciones &bull; 2,387 unid.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Utilidad Bruta</div>
+          <div class="kpi-value">415,225</div>
+          <div class="kpi-sub">Margen Bruto: 21.95%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Gastos Operativos</div>
+          <div class="kpi-value">158,516</div>
+          <div class="kpi-sub">Admin 41.9% &bull; Mkt 32.6%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Utilidad Operativa</div>
+          <div class="kpi-value">256,709</div>
+          <div class="kpi-sub">Margen Operativo: 13.57%</div>
+        </div>
+      </section>
+
+      <!-- PASO 0: INGRESAR A POSIT CLOUD -->
+      <article class="step-card" id="paso-0">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">0</div>
+            <div>
+              <h3>Cómo ingresar a Posit Cloud y crear tu proyecto</h3>
+              <p class="step-subtitle">Trabaja con RStudio directamente desde el navegador sin instalar nada en tu PC</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="substep-grid">
+          <div class="substep-box">
+            <span class="substep-tag">Paso 0.1</span>
+            <h4>Ingresa a la web oficial</h4>
+            <p>Abre tu navegador (Chrome o Edge) y entra a <strong>posit.cloud</strong>. Haz clic en <strong>Get Started</strong> o <strong>Log In</strong>.</p>
+            <a class="link-btn" href="https://posit.cloud" target="_blank" rel="noopener">Abrir posit.cloud &rarr;</a>
+          </div>
+          <div class="substep-box">
+            <span class="substep-tag">Paso 0.2</span>
+            <h4>Inicia sesión gratis</h4>
+            <p>Elige el plan <strong>Cloud Free</strong> e inicia sesión rápidamente con tu cuenta de <strong>Google</strong> (o crea una cuenta con tu correo).</p>
+          </div>
+          <div class="substep-box">
+            <span class="substep-tag">Paso 0.3</span>
+            <h4>Crea un proyecto RStudio</h4>
+            <p>En <em>Your Workspace</em>, haz clic en el botón azul <strong>New Project</strong> (arriba a la derecha) y elige <strong>New RStudio Project</strong>.</p>
+          </div>
+          <div class="substep-box">
+            <span class="substep-tag">Paso 0.4</span>
+            <h4>Ponle nombre al proyecto</h4>
+            <p>Espera unos segundos mientras carga el servidor. Arriba, haz clic en <em>Untitled Project</em> y cámbialo a <strong>Taller Ventas IA</strong>.</p>
+          </div>
+        </div>
+
+        <p style="font-size: 0.92rem; margin-top: 10px; font-weight: 600;">Mapa rápido de los 4 paneles que verás en RStudio:</p>
+        <div class="panes-grid">
+          <div class="pane-item">
+            <strong>1. Arriba a la izquierda: Script (Editor)</strong>
+            <span>Donde escribirás y guardarás todo tu código de R (se abre al crear un R Script).</span>
+          </div>
+          <div class="pane-item">
+            <strong>2. Arriba a la derecha: Environment</strong>
+            <span>Muestra tus tablas cargadas (ventas, metas, gastos) y el botón <em>Import Dataset</em>.</span>
+          </div>
+          <div class="pane-item">
+            <strong>3. Abajo a la izquierda: Console</strong>
+            <span>Donde R ejecuta las instrucciones y muestra resultados numéricos o mensajes de error.</span>
+          </div>
+          <div class="pane-item">
+            <strong>4. Abajo a la derecha: Files / Plots</strong>
+            <span>Pestaña <em>Files</em> para subir archivos (<strong>Upload</strong>) y pestaña <em>Plots</em> para ver tus gráficos.</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PASO 1: SUBIR EL ARCHIVO Y PREPARAR RSTUDIO -->
+      <article class="step-card" id="paso-1">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Subir el archivo Excel y preparar RStudio</h3>
+              <p class="step-subtitle">Carga <code>practica_ventas.xlsx</code> al servidor de Posit Cloud e instala las librerías</p>
+              <div style="margin-top:8px"><a class="dl-cta" style="padding:6px 12px;font-size:12.5px" href="plantillas/practica_ventas.xlsx" download>⬇ Descargar practica_ventas.xlsx aquí</a></div>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <ol class="steps-list">
+          <li><strong>Subir el archivo:</strong> En el panel inferior derecho (pestaña <strong>Files</strong>), haz clic en el botón <strong>Upload</strong> (junto a <em>New File</em> y <em>Delete</em>).</li>
+          <li>En la ventana emergente, haz clic en <strong>Seleccionar archivo</strong> (<em>Choose File</em>), busca <code>practica_ventas.xlsx</code> en tu computadora y presiona <strong>OK</strong>.</li>
+          <li><strong>Verificación:</strong> Comprueba que <code>practica_ventas.xlsx</code> aparezca listado en el panel <strong>Files</strong>, justo debajo de <code>project.Rproj</code>.</li>
+          <li><strong>Crear tu R Script:</strong> Ve al menú superior <strong>File &rarr; New File &rarr; R Script</strong> (o presiona <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">N</span>) para abrir el editor de código.</li>
+          <li><strong>Instalar paquetes (solo la primera vez):</strong> Copia y pega esta línea en la <strong>Console</strong> (panel inferior izquierdo) y presiona <span class="kbd">Enter</span>. Espera 1 o 2 minutos hasta que vuelva a aparecer el símbolo <code>&gt;</code>:</li>
+        </ol>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Consola RStudio &mdash; Instalación única de librerías</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code>install.packages(c("tidyverse", "readxl", "scales", "forecast"))</code></pre>
+        </div>
+
+        <div class="warn-box">
+          <strong>¿Por qué no usamos el botón "Import Dataset" para este Excel?</strong><br />
+          El asistente visual (<em>Environment &rarr; Import Dataset &rarr; From Excel...</em>) solo permite cargar <strong>una hoja a la vez</strong>. Como nuestro archivo tiene <strong>3 hojas</strong> (<code>Ventas</code>, <code>Metas</code> y <code>Gastos</code>), usar el comando <code>read_excel()</code> en el Paso 2 nos permite importar las 3 tablas de golpe y sin errores.
+        </div>
+
+        <div class="info-box">
+          <strong>Atajo clave del taller:</strong> Para ejecutar cualquier línea o bloque que pegues en tu <strong>R Script</strong>, selecciónalo y presiona <span class="kbd">Ctrl</span> + <span class="kbd">Enter</span>.
+        </div>
+      </article>
+
+      <!-- PASO 2 -->
+      <article class="step-card" id="paso-2">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Cargar las 3 hojas y explorar los datos</h3>
+              <p class="step-subtitle">Cómo pedirle a la IA que importe un Excel multi-hoja y verifique su calidad</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 1 &mdash; Copiar y pegar en la IA</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Actúa como un analista de datos experto en R. Tengo un archivo llamado practica_ventas.xlsx en Posit Cloud que contiene 3 hojas: Ventas, Metas y Gastos.
+Dame un script de RStudio usando readxl y tidyverse para:
+1. Cargar las 3 hojas en objetos separados (ventas, metas y gastos).
+2. Revisar la estructura de cada tabla, tipos de datos y verificar si existen valores nulos (NA).
+Comenta cada línea de código para explicar qué hace.</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Script R &mdash; Paso 2: Carga y exploración</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code># 1. Cargar librerías
+library(tidyverse)
+library(readxl)
+library(scales)
+
+# 2. Importar las 3 hojas del archivo Excel
+ventas &lt;- read_excel("practica_ventas.xlsx", sheet = "Ventas")
+metas  &lt;- read_excel("practica_ventas.xlsx", sheet = "Metas")
+gastos &lt;- read_excel("practica_ventas.xlsx", sheet = "Gastos")
+
+# 3. Explorar estructura y detectar valores nulos
+glimpse(ventas)
+glimpse(metas)
+glimpse(gastos)
+
+colSums(is.na(ventas))
+colSums(is.na(gastos))</code></pre>
+        </div>
+      </article>
+
+      <!-- PASO 3 -->
+      <article class="step-card" id="paso-3">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Crear variables de negocio y KPIs globales</h3>
+              <p class="step-subtitle">Cálculo de ventas netas, márgenes y cruce mensual con gastos operativos</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 2 &mdash; Copiar y pegar en la IA</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Usando las tablas ya cargadas (ventas, metas y gastos), dame un script en R con dplyr para:
+1. En ventas, calcular: venta_bruta (cantidad * precio_unit), venta_neta (aplicando el porcentaje de descuento), costo_total y utilidad_bruta.
+2. Extraer el mes de la columna fecha en formato YYYY-MM.
+3. Cruzar el resumen mensual de ventas con la hoja gastos (sumando marketing, logistica y administracion) para obtener utilidad_operativa y margen_operativo_pct.
+4. Imprimir una tabla con los KPIs globales del año.</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Script R &mdash; Paso 3: Variables y KPIs</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code># Crear métricas financieras en la tabla de ventas
+ventas &lt;- ventas %&gt;%
+  mutate(
+    venta_bruta     = cantidad * precio_unit,
+    monto_descuento = venta_bruta * descuento,
+    venta_neta      = venta_bruta - monto_descuento,
+    costo_total     = cantidad * costo_unit,
+    utilidad_bruta  = venta_neta - costo_total,
+    mes             = format(as.Date(fecha), "%Y-%m")
+  )
+
+# Resumen mensual cruzado con gastos operativos
+resumen_mensual &lt;- ventas %&gt;%
+  group_by(mes) %&gt;%
+  summarise(
+    transacciones  = n(),
+    unidades       = sum(cantidad),
+    venta_neta     = sum(venta_neta),
+    utilidad_bruta = sum(utilidad_bruta)
+  ) %&gt;%
+  left_join(gastos, by = "mes") %&gt;%
+  mutate(
+    gasto_total          = marketing + logistica + administracion,
+    utilidad_operativa   = utilidad_bruta - gasto_total,
+    margen_operativo_pct = (utilidad_operativa / venta_neta) * 100
+  )
+
+print(resumen_mensual)
+
+# KPIs globales del año 2025
+kpis_globales &lt;- resumen_mensual %&gt;%
+  summarise(
+    venta_neta_total         = sum(venta_neta),
+    utilidad_bruta_total     = sum(utilidad_bruta),
+    gastos_totales           = sum(gasto_total),
+    utilidad_operativa_total = sum(utilidad_operativa),
+    margen_bruto_pct         = (utilidad_bruta_total / venta_neta_total) * 100,
+    margen_operativo_pct     = (utilidad_operativa_total / venta_neta_total) * 100
+  )
+
+print(kpis_globales)</code></pre>
+        </div>
+      </article>
+
+      <!-- PASO 4 -->
+      <article class="step-card" id="paso-4">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">4</div>
+            <div>
+              <h3>Resúmenes por categoría, región y metas</h3>
+              <p class="step-subtitle">Segmentación de rentabilidad y evaluación del equipo comercial</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 3 &mdash; Copiar y pegar en la IA</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Continúa el script en RStudio para generar 3 tablas resumen ordenadas de mayor a menor venta neta:
+1. Ventas, utilidad bruta y margen bruto (%) por categoria.
+2. Ventas y margen bruto (%) por region.
+3. Desempeño por vendedor: cruza sus ventas anuales con la hoja metas (multiplicando meta_mensual por 12) para calcular su porcentaje de cumplimiento y la brecha en dinero.</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Script R &mdash; Paso 4: Tablas resumen</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code># 1. Resumen por categoría
+por_categoria &lt;- ventas %&gt;%
+  group_by(categoria) %&gt;%
+  summarise(
+    unidades         = sum(cantidad),
+    venta_neta       = sum(venta_neta),
+    utilidad_bruta   = sum(utilidad_bruta),
+    margen_bruto_pct = (utilidad_bruta / venta_neta) * 100
+  ) %&gt;%
+  arrange(desc(venta_neta))
+
+print(por_categoria)
+
+# 2. Resumen por región
+por_region &lt;- ventas %&gt;%
+  group_by(region) %&gt;%
+  summarise(
+    transacciones    = n(),
+    venta_neta       = sum(venta_neta),
+    utilidad_bruta   = sum(utilidad_bruta),
+    margen_bruto_pct = (utilidad_bruta / venta_neta) * 100
+  ) %&gt;%
+  arrange(desc(venta_neta))
+
+print(por_region)
+
+# 3. Evaluación de vendedores vs. metas anuales
+vendedores &lt;- ventas %&gt;%
+  group_by(vendedor) %&gt;%
+  summarise(
+    venta_neta     = sum(venta_neta),
+    utilidad_bruta = sum(utilidad_bruta)
+  ) %&gt;%
+  left_join(metas, by = "vendedor") %&gt;%
+  mutate(
+    meta_anual       = meta_mensual * 12,
+    cumplimiento_pct = (venta_neta / meta_anual) * 100,
+    brecha           = venta_neta - meta_anual
+  ) %&gt;%
+  arrange(desc(cumplimiento_pct))
+
+print(vendedores)</code></pre>
+        </div>
+      </article>
+
+      <!-- PASO 5 -->
+      <article class="step-card" id="paso-5">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">5</div>
+            <div>
+              <h3>Identificación de tendencias y gráficos con ggplot2</h3>
+              <p class="step-subtitle">Visualizaciones limpias y listas para reportes ejecutivos (se ven en la pestaña Plots)</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 4 &mdash; Copiar y pegar en la IA</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Con las tablas resumen que creamos, genera el código en R usando ggplot2 y scales para crear 2 gráficos con diseño limpio (theme_minimal) y etiquetas legibles:
+1. Un gráfico de barras y línea con línea de tendencia (geom_smooth) que muestre la evolución mensual de venta_neta durante 2025.
+2. Un gráfico de barras horizontales comparando la venta real de cada vendedor contra su meta anual (usa un rombo negro para marcar la meta y colorea en verde a quienes la superaron y en rojo a quienes no).</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Script R &mdash; Paso 5: Gráficos de tendencias y metas</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code># Gráfico 1: Evolución mensual y línea de tendencia
+resumen_mensual &lt;- resumen_mensual %&gt;%
+  mutate(num_mes = row_number())
+
+ggplot(resumen_mensual, aes(x = num_mes, y = venta_neta)) +
+  geom_col(fill = "#2563eb", alpha = 0.8) +
+  geom_line(color = "#f97316", linewidth = 1.1) +
+  geom_point(color = "#f97316", size = 2.8) +
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed", color = "#0f172a") +
+  scale_x_continuous(breaks = 1:12, labels = resumen_mensual$mes) +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Evolución y Tendencia Mensual de Ventas Netas (2025)",
+    subtitle = "La línea punteada muestra la tendencia lineal del año",
+    x = "Mes",
+    y = "Venta Neta"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+# Gráfico 2: Vendedores vs. Meta Anual
+ggplot(vendedores, aes(x = reorder(vendedor, cumplimiento_pct), y = venta_neta)) +
+  geom_col(aes(fill = cumplimiento_pct &gt;= 100), alpha = 0.85) +
+  geom_point(aes(y = meta_anual), color = "black", size = 3.8, shape = 18) +
+  geom_text(aes(label = paste0(round(cumplimiento_pct, 1), "%")),
+            hjust = -0.2, fontface = "bold") +
+  coord_flip() +
+  scale_fill_manual(
+    values = c("FALSE" = "#dc2626", "TRUE" = "#16a34a"),
+    labels = c("Bajo meta", "Superó meta"),
+    name = "Estado"
+  ) +
+  scale_y_continuous(labels = comma, expand = expansion(mult = c(0, 0.15))) +
+  labs(
+    title = "Desempeño de Vendedores vs. Meta Anual (2025)",
+    subtitle = "El rombo negro indica la meta anual asignada",
+    x = "Vendedor",
+    y = "Venta Neta"
+  ) +
+  theme_minimal()</code></pre>
+        </div>
+      </article>
+
+      <!-- PASO 6: PREDICCIONES -->
+      <article class="step-card" id="paso-6">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">6</div>
+            <div>
+              <h3>Predicciones de Ventas (Pronóstico Q1 2026)</h3>
+              <p class="step-subtitle">Proyección estadística para los próximos 3 meses usando series de tiempo y regresión</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="info-box">
+          <strong>Importante para explicar en el taller:</strong> Con 12 meses de historia podemos hacer proyecciones de corto plazo (3 meses) usando modelos de <strong>suavizamiento exponencial (ETS)</strong> o <strong>regresión lineal</strong>. La IA nos genera el código, pero el analista siempre interpreta el intervalo de confianza.
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 5 &mdash; Copiar y pegar en la IA</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Ahora quiero hacer predicciones en RStudio usando mi tabla resumen_mensual (que tiene los 12 meses de 2025).
+Dame un script en R usando el paquete forecast y ggplot2 para:
+1. Convertir venta_neta en una serie de tiempo mensual (ts).
+2. Aplicar un modelo de pronóstico automático (ets) para predecir los próximos 3 meses (enero, febrero y marzo de 2026).
+3. Mostrar en consola la tabla con el valor predicho y los intervalos de confianza al 80% y 95%.
+4. Graficar los datos reales junto con la predicción y sus bandas de incertidumbre.</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Script R &mdash; Paso 6: Predicción con forecast (ETS)</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code>library(forecast)
+
+# 1. Convertir la venta neta mensual en serie de tiempo (inicio: enero 2025)
+serie_ventas &lt;- ts(resumen_mensual$venta_neta, start = c(2025, 1), frequency = 12)
+
+# 2. Ajustar modelo de suavizamiento exponencial (ETS)
+modelo_ets &lt;- ets(serie_ventas)
+
+# 3. Pronosticar los próximos 3 meses (Ene, Feb, Mar 2026)
+prediccion_3m &lt;- forecast(modelo_ets, h = 3)
+
+# Ver tabla de predicciones e intervalos en la consola
+print(prediccion_3m)
+
+# 4. Graficar histórico + predicción con bandas de confianza
+autoplot(prediccion_3m) +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Predicción de Ventas Netas: Próximos 3 Meses (2026)",
+    subtitle = "Modelo ETS con intervalos de confianza al 80% y 95%",
+    x = "Periodo",
+    y = "Venta Neta Proyectada"
+  ) +
+  theme_minimal()</code></pre>
+        </div>
+
+        <div class="code-container">
+          <div class="code-toolbar">
+            <span>Alternativa rápida (sin instalar forecast) &mdash; Regresión Lineal</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
+          </div>
+          <pre><code># Modelo lineal simple basado en la tendencia de los 12 meses
+modelo_lm &lt;- lm(venta_neta ~ num_mes, data = resumen_mensual)
+
+# Predecir meses 13, 14 y 15 (Ene, Feb, Mar 2026)
+futuro &lt;- tibble(
+  num_mes = c(13, 14, 15),
+  mes     = c("2026-01", "2026-02", "2026-03")
+)
+
+predicciones_lm &lt;- bind_cols(
+  futuro,
+  as_tibble(predict(modelo_lm, newdata = futuro, interval = "prediction"))
+)
+
+print(predicciones_lm)</code></pre>
+        </div>
+      </article>
+
+      <!-- PASO 7 -->
+      <article class="step-card" id="paso-7">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num">7</div>
+            <div>
+              <h3>Interpretación y generación de conclusiones con IA</h3>
+              <p class="step-subtitle">Traduce los resultados de tu consola en decisiones claras de negocio</p>
+            </div>
+          </div>
+          <label class="check-label">
+            <input type="checkbox" class="step-check" /> Completado
+          </label>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt 6 &mdash; Copiar y pegar en la IA (junto con tus resultados)</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Ahora te voy a pegar los resultados numéricos que arrojó mi consola de RStudio (KPIs globales, categorías, vendedores y predicción para los próximos 3 meses).
+Con base únicamente en estos datos, redacta un informe ejecutivo breve con:
+1. Los 3 hallazgos más críticos del año.
+2. Interpretación de la tendencia y de la proyección para el primer trimestre de 2026.
+3. Tres recomendaciones concretas para aumentar el margen operativo y cerrar las brechas de metas.</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hallazgo clave del dataset</th>
+                <th>Evidencia numérica</th>
+                <th>Acción recomendada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Accesorios duplica el margen</strong></td>
+                <td>44.4% margen bruto vs. 20.5% en Tecnología</td>
+                <td>Crear combos (cross-selling) de Laptop/Celular + Mouse/Audífonos</td>
+              </tr>
+              <tr>
+                <td><strong>Brecha comercial polarizada</strong></td>
+                <td>Jorge (128.1%) y María (117.0%) vs. Sofía (60.5%)</td>
+                <td>Revisar zonas asignadas y capacitar usando las tácticas del top 2</td>
+              </tr>
+              <tr>
+                <td><strong>Desaceleración en Q3</strong></td>
+                <td>Julio–Septiembre caen a 130k–142k mensuales</td>
+                <td>Programar campañas promocionales antes de julio y controlar gasto fijo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- BONUS: PROMPT DE RESCATE -->
+      <article class="step-card" id="rescate">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num" style="background: var(--danger);">SOS</div>
+            <div>
+              <h3>Prompt de rescate para errores en RStudio</h3>
+              <p class="step-subtitle">Qué hacer cuando aparece un mensaje rojo en la consola</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="prompt-container">
+          <div class="box-toolbar">
+            <span>Prompt de depuración &mdash; Copiar cuando falle un código</span>
+            <button class="copy-btn" onclick="copyText(this)">Copiar prompt</button>
+          </div>
+          <div class="prompt-text">Al ejecutar tu código en Posit Cloud (RStudio) me salió este error exacto:
+[PEGA AQUÍ EL MENSAJE ROJO DE LA CONSOLA]
+
+Explícame en lenguaje sencillo por qué ocurrió el error y dame únicamente el bloque de código corregido para solucionarlo.</div>
+        </div>
+      </article>
+
+      <!-- FORMULA DEL BUEN PROMPT -->
+      <article class="step-card" id="formula">
+        <div class="step-header">
+          <div class="step-title-group">
+            <div class="step-num" style="background: var(--accent);">Tip</div>
+            <div>
+              <h3>La fórmula de los 4 elementos para cualquier archivo</h3>
+              <p class="step-subtitle">Regla de oro para que tus alumnos creen sus propios prompts después del taller</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-item">
+            <strong>1. Rol claro</strong>
+            <p>"Actúa como analista de datos experto en RStudio y estadística aplicada..."</p>
+          </div>
+          <div class="formula-item">
+            <strong>2. Estructura real</strong>
+            <p>Indica nombre del archivo, hojas exactas y nombres reales de columnas.</p>
+          </div>
+          <div class="formula-item">
+            <strong>3. Paquetes modernos</strong>
+            <p>Pide explícitamente <code>tidyverse</code>, <code>ggplot2</code> o <code>forecast</code> para código limpio.</p>
+          </div>
+          <div class="formula-item">
+            <strong>4. Pasos numerados</strong>
+            <p>Divide lo que quieres en 3 o 4 viñetas concretas para evitar errores de lógica.</p>
+          </div>
+        </div>
+      </article>
+      <footer class="site-footer">
+        <strong>ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública<br />
+        Curso: Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa · Archivo de práctica: <code>practica_ventas.xlsx</code>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Copiar texto de prompts o bloques de código
+    function copyText(button) {
+      const container = button.closest('.prompt-container, .code-container');
+      const target = container.querySelector('.prompt-text, pre code');
+      const text = target.innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+        const original = button.innerText;
+        button.innerText = '¡Copiado!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerText = original;
+          button.classList.remove('copied');
+        }, 1800);
+      });
+    }
+
+    // Seguimiento interactivo de progreso del taller
+    const checkboxes = document.querySelectorAll('.step-check');
+    const progressText = document.getElementById('progress-text');
+    const progressFill = document.getElementById('progress-fill');
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      let checked = 0;
+
+      checkboxes.forEach((cb, index) => {
+        const label = cb.closest('.check-label');
+        if (cb.checked) {
+          checked++;
+          label.classList.add('done');
+        } else {
+          label.classList.remove('done');
+        }
+        localStorage.setItem('taller_r_v2_step_' + index, cb.checked);
+      });
+
+      progressText.textContent = `${checked} / ${total}`;
+      progressFill.style.width = `${(checked / total) * 100}%`;
+    }
+
+    // Restaurar progreso guardado en el navegador
+    checkboxes.forEach((cb, index) => {
+      if (localStorage.getItem('taller_r_v2_step_' + index) === 'true') {
+        cb.checked = true;
+      }
+      cb.addEventListener('change', updateProgress);
+    });
+    updateProgress();
+  </script>
+</body>
+</html>
