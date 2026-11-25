@@ -9,7 +9,7 @@
         { n: '01', title: 'Historia de la IA', desc: 'Línea de tiempo y 25 hitos clave', href: 'historia.html' },
         { n: '02', title: 'Aprende IA', desc: 'Tipos de IA, neurona y simuladores', href: 'aprende.html' },
         { n: '03', title: 'Gestión universitaria', desc: 'Predicción, alucinaciones y riesgo', href: 'gestion.html' },
-        { n: '04', title: 'Directorio de herramientas', desc: '74 herramientas filtrables por tarea', href: 'directorio.html' }
+        { n: '04', title: 'Directorio de herramientas', desc: '75 herramientas filtrables por tarea', href: 'directorio.html' }
       ]
     },
     {
