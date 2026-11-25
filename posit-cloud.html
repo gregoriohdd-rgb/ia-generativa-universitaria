@@ -850,10 +850,14 @@
 
         <div class="code-container">
           <div class="code-toolbar">
-            <span>Consola RStudio &mdash; Instalación única de librerías</span>
+            <span>Consola RStudio &mdash; Instalación segura de librerías (solo si faltan)</span>
             <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
           </div>
-          <pre><code>install.packages(c("tidyverse", "readxl", "scales", "forecast"))</code></pre>
+          <pre><code># Instala cada paquete solo si no está instalado en tu proyecto de Posit Cloud
+if (!require("readxl")) install.packages("readxl")
+if (!require("tidyverse")) install.packages("tidyverse") # puede tardar 1 a 2 minutos
+if (!require("scales")) install.packages("scales")
+if (!require("forecast")) install.packages("forecast")</code></pre>
         </div>
 
         <div class="warn-box">
@@ -888,8 +892,9 @@
           </div>
           <div class="prompt-text">Actúa como un analista de datos experto en R. Tengo un archivo llamado practica_ventas.xlsx en Posit Cloud que contiene 3 hojas: Ventas, Metas y Gastos.
 Dame un script de RStudio usando readxl y tidyverse para:
-1. Cargar las 3 hojas en objetos separados (ventas, metas y gastos).
-2. Revisar la estructura de cada tabla, tipos de datos y verificar si existen valores nulos (NA).
+1. Verificar e instalar automáticamente readxl y tidyverse (y scales para formato numérico) solo si no están instalados en mi proyecto de Posit Cloud (usando if (!require("...")) install.packages("...")), y luego cargarlos con library().
+2. Cargar las 3 hojas en objetos separados (ventas, metas y gastos).
+3. Revisar la estructura de cada tabla, tipos de datos y verificar si existen valores nulos (NA).
 Comenta cada línea de código para explicar qué hace.</div>
         </div>
 
@@ -898,17 +903,27 @@ Comenta cada línea de código para explicar qué hace.</div>
             <span>Script R &mdash; Paso 2: Carga y exploración</span>
             <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
           </div>
-          <pre><code># 1. Cargar librerías
+          <pre><code># 1. Instalar paquetes solo si no están instalados en tu proyecto de Posit Cloud
+# Instala 'readxl' solo si no está instalado
+if (!require("readxl")) install.packages("readxl")
+
+# Instala 'tidyverse' solo si no está instalado (puede tardar 1 a 2 minutos)
+if (!require("tidyverse")) install.packages("tidyverse")
+
+# Instala 'scales' solo si no está instalado (para formato de moneda y porcentajes)
+if (!require("scales")) install.packages("scales")
+
+# 2. Cargar librerías
 library(tidyverse)
 library(readxl)
 library(scales)
 
-# 2. Importar las 3 hojas del archivo Excel
+# 3. Importar las 3 hojas del archivo Excel
 ventas &lt;- read_excel("practica_ventas.xlsx", sheet = "Ventas")
 metas  &lt;- read_excel("practica_ventas.xlsx", sheet = "Metas")
 gastos &lt;- read_excel("practica_ventas.xlsx", sheet = "Gastos")
 
-# 3. Explorar estructura y detectar valores nulos
+# 4. Explorar estructura y detectar valores nulos
 glimpse(ventas)
 glimpse(metas)
 glimpse(gastos)
@@ -1169,10 +1184,11 @@ ggplot(vendedores, aes(x = reorder(vendedor, cumplimiento_pct), y = venta_neta))
           </div>
           <div class="prompt-text">Ahora quiero hacer predicciones en RStudio usando mi tabla resumen_mensual (que tiene los 12 meses de 2025).
 Dame un script en R usando el paquete forecast y ggplot2 para:
-1. Convertir venta_neta en una serie de tiempo mensual (ts).
-2. Aplicar un modelo de pronóstico automático (ets) para predecir los próximos 3 meses (enero, febrero y marzo de 2026).
-3. Mostrar en consola la tabla con el valor predicho y los intervalos de confianza al 80% y 95%.
-4. Graficar los datos reales junto con la predicción y sus bandas de incertidumbre.</div>
+1. Verificar e instalar el paquete forecast solo si no está instalado en mi proyecto de Posit Cloud (con if (!require("forecast")) install.packages("forecast")) y cargarlo con library(forecast).
+2. Convertir venta_neta en una serie de tiempo mensual (ts).
+3. Aplicar un modelo de pronóstico automático (ets) para predecir los próximos 3 meses (enero, febrero y marzo de 2026).
+4. Mostrar en consola la tabla con el valor predicho y los intervalos de confianza al 80% y 95%.
+5. Graficar los datos reales junto con la predicción y sus bandas de incertidumbre.</div>
         </div>
 
         <div class="code-container">
@@ -1180,7 +1196,9 @@ Dame un script en R usando el paquete forecast y ggplot2 para:
             <span>Script R &mdash; Paso 6: Predicción con forecast (ETS)</span>
             <button class="copy-btn" onclick="copyText(this)">Copiar código</button>
           </div>
-          <pre><code>library(forecast)
+          <pre><code># Instala 'forecast' solo si no está instalado en tu proyecto de Posit Cloud
+if (!require("forecast")) install.packages("forecast")
+library(forecast)
 
 # 1. Convertir la venta neta mensual en serie de tiempo (inicio: enero 2025)
 serie_ventas &lt;- ts(resumen_mensual$venta_neta, start = c(2025, 1), frequency = 12)
