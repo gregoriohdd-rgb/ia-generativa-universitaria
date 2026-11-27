@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutorial de QwenWork — Guía práctica para Windows</title>
+<meta name="description" content="Tutorial completo de QwenWork en Windows: qué es, cómo pedirle tareas, y todo lo que puedes hacer (documentos, DingTalk, web, código, automatizaciones, imágenes, video y música).">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f6f7f9;
+    --bg-code:#f2f4f7;
+    --text:#1b1f24;
+    --text-soft:#5b6570;
+    --border:#e3e6ea;
+    --accent:#2f6fed;
+    --accent-soft:#e8effe;
+    --green:#1a7f4b;
+    --green-soft:#e6f4ec;
+    --amber:#9a6400;
+    --amber-soft:#fdf1dc;
+    --red:#b3261e;
+    --red-soft:#fdeceb;
+    --nav-w:270px;
+    --max-w:860px;
+  }
+  html[data-theme="dark"]{
+    --bg:#14171c;
+    --bg-soft:#1a1e24;
+    --bg-code:#1e232a;
+    --text:#e6e9ed;
+    --text-soft:#9aa4b0;
+    --border:#2b3138;
+    --accent:#6d9dff;
+    --accent-soft:#1e2a44;
+    --green:#5ac88a;
+    --green-soft:#16281f;
+    --amber:#e0b060;
+    --amber-soft:#2b2314;
+    --red:#f08a84;
+    --red-soft:#2d1919;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,kbd,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace}
+
+  /* ---------- barra superior ---------- */
+  header.top{
+    position:sticky;top:0;z-index:40;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    padding:10px 18px;
+    display:flex;align-items:center;gap:14px;
+  }
+  header.top .brand{font-weight:700;letter-spacing:-.01em}
+  header.top .brand span{color:var(--accent)}
+  header.top .spacer{flex:1}
+  .btn{
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    color:var(--text);
+    border-radius:8px;
+    padding:6px 12px;
+    font:inherit;font-size:14px;
+    cursor:pointer;
+  }
+  .btn:hover{border-color:var(--accent);text-decoration:none}
+  #menuBtn{display:none}
+
+  /* ---------- portada ---------- */
+  .hero{
+    background:var(--bg-soft);
+    border-bottom:1px solid var(--border);
+    padding:44px 18px 38px;
+  }
+  .hero-inner{max-width:var(--max-w);margin:0 auto}
+  .hero h1{margin:0 0 10px;font-size:34px;line-height:1.2;letter-spacing:-.02em}
+  .hero p{margin:0;color:var(--text-soft);font-size:17px;max-width:62ch}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .badge{
+    font-size:13px;padding:4px 10px;border-radius:999px;
+    background:var(--bg);border:1px solid var(--border);color:var(--text-soft);
+  }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1200px;margin:0 auto;padding:0 18px;display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:40px}
+  nav.toc{position:sticky;top:61px;align-self:start;max-height:calc(100vh - 61px);overflow:auto;padding:26px 0 40px}
+  nav.toc h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-soft);margin:0 0 10px}
+  nav.toc ol{list-style:none;margin:0;padding:0}
+  nav.toc li{margin:0}
+  nav.toc a{
+    display:block;padding:5px 10px;border-left:2px solid transparent;
+    font-size:14px;color:var(--text-soft);border-radius:0 6px 6px 0;
+  }
+  nav.toc a:hover{background:var(--bg-soft);color:var(--text);text-decoration:none}
+  nav.toc a.active{border-left-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:600}
+  main{padding:26px 0 80px;min-width:0}
+  section{scroll-margin-top:76px;margin-bottom:52px}
+  h2.sec{
+    font-size:26px;letter-spacing:-.01em;margin:0 0 6px;
+    padding-bottom:10px;border-bottom:1px solid var(--border);
+  }
+  h2.sec .n{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:8px}
+  h3{font-size:18px;margin:26px 0 8px}
+  h4{font-size:15px;margin:20px 0 6px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.05em}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:24px}
+  li{margin:5px 0}
+  strong{font-weight:650}
+  .lead{color:var(--text-soft);font-size:17px;margin-top:0}
+
+  /* ---------- código ---------- */
+  pre{
+    position:relative;background:var(--bg-code);border:1px solid var(--border);
+    border-radius:10px;padding:14px 16px;overflow:auto;margin:14px 0;font-size:14px;line-height:1.55;
+  }
+  pre code{background:none;padding:0;border:0}
+  code{background:var(--bg-code);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.9em}
+  kbd{background:var(--bg-soft);border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:.85em}
+  .copy{
+    position:absolute;top:8px;right:8px;font-size:12px;padding:3px 9px;
+    background:var(--bg);border:1px solid var(--border);border-radius:6px;cursor:pointer;color:var(--text-soft);
+  }
+  .copy:hover{color:var(--accent);border-color:var(--accent)}
+  .prompt{
+    display:block;background:var(--accent-soft);border:1px solid var(--border);
+    border-left:3px solid var(--accent);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:15px;
+  }
+  .prompt::before{content:"Ejemplo · ";color:var(--accent);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+
+  /* ---------- tarjetas y avisos ---------- */
+  .grid{display:grid;gap:14px;margin:16px 0}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--bg-soft);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .card h4{margin:0 0 6px;color:var(--text);text-transform:none;letter-spacing:0;font-size:15px}
+  .card p{margin:0;font-size:14px;color:var(--text-soft)}
+  .tip,.warn,.danger,.ok{border-radius:10px;padding:12px 16px;margin:16px 0;border:1px solid var(--border);font-size:15px}
+  .tip{background:var(--accent-soft);border-left:4px solid var(--accent)}
+  .ok{background:var(--green-soft);border-left:4px solid var(--green)}
+  .warn{background:var(--amber-soft);border-left:4px solid var(--amber)}
+  .danger{background:var(--red-soft);border-left:4px solid var(--red)}
+  .tip b,.ok b,.warn b,.danger b{display:block;margin-bottom:3px}
+  .tip p,.ok p,.warn p,.danger p{margin:4px 0}
+
+  /* ---------- tablas ---------- */
+  .table-wrap{overflow-x:auto;margin:16px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--bg-soft);font-weight:650}
+  tbody tr:nth-child(even){background:var(--bg-soft)}
+
+  /* ---------- detalles desplegables ---------- */
+  details{border:1px solid var(--border);border-radius:10px;padding:0;margin:12px 0;background:var(--bg)}
+  details>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::before{content:"▸ ";color:var(--accent)}
+  details[open]>summary::before{content:"▾ "}
+  details[open]>summary{border-bottom:1px solid var(--border)}
+  details .body{padding:4px 16px 14px}
+
+  /* ---------- buscador de ejemplos ---------- */
+  .search{display:flex;gap:10px;align-items:center;margin:14px 0;flex-wrap:wrap}
+  .search input{
+    flex:1;min-width:220px;font:inherit;font-size:15px;padding:9px 13px;
+    border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--text);
+  }
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .count{font-size:14px;color:var(--text-soft)}
+  .hidden{display:none !important}
+
+  footer{border-top:1px solid var(--border);background:var(--bg-soft);padding:26px 18px;color:var(--text-soft);font-size:14px}
+  footer .wrap{display:block;max-width:var(--max-w)}
+  .to-top{position:fixed;right:18px;bottom:18px;z-index:30;display:none}
+  .to-top.show{display:block}
+
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr;gap:0}
+    #menuBtn{display:inline-block}
+    nav.toc{
+      position:fixed;top:53px;left:0;bottom:0;width:280px;z-index:50;
+      background:var(--bg);border-right:1px solid var(--border);
+      padding:20px 14px;transform:translateX(-100%);transition:transform .18s ease;
+    }
+    nav.toc.open{transform:none}
+    .hero h1{font-size:27px}
+  }
+  @media print{
+    #site-nav-root,header.top,nav.toc,.copy,.to-top,#menuBtn{display:none !important}
+    .wrap{grid-template-columns:1fr;padding:0}
+    body{font-size:12pt}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+
+<header class="top">
+  <button class="btn" id="menuBtn" aria-label="Abrir índice">☰ Índice</button>
+  <div class="brand">Qwen<span>Work</span> · Tutorial</div>
+  <div class="spacer"></div>
+  <button class="btn" id="themeBtn" aria-label="Cambiar tema">🌙 Tema</button>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Aprende a trabajar con QwenWork</h1>
+    <p>Guía práctica desde cero para tu PC con Windows: qué es, cómo pedirle tareas y todo lo que puedes hacer con él — documentos, DingTalk, web, código, automatizaciones, imágenes, video y música.</p>
+    <div class="badges">
+      <span class="badge">Práctica 16 · Desarrollo Global</span>
+      <span class="badge">Nivel: principiante</span>
+      <span class="badge">Idioma: español</span>
+      <span class="badge">Sin dependencias externas</span>
+      <span class="badge">Listo para GitHub Pages</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<nav class="toc" id="toc" aria-label="Índice de contenidos">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#que-es">1. ¿Qué es QwenWork?</a></li>
+    <li><a href="#primeros-pasos">2. Primeros pasos</a></li>
+    <li><a href="#como-pedir">3. Cómo pedir bien</a></li>
+    <li><a href="#documentos">4. Documentos y archivos</a></li>
+    <li><a href="#dingtalk">5. DingTalk</a></li>
+    <li><a href="#web">6. Web e investigación</a></li>
+    <li><a href="#codigo">7. Código y terminal</a></li>
+    <li><a href="#automatizaciones">8. Automatizaciones</a></li>
+    <li><a href="#medios">9. Imágenes, video y música</a></li>
+    <li><a href="#memoria">10. Memoria, skills y equipos</a></li>
+    <li><a href="#seguridad">11. Permisos y seguridad</a></li>
+    <li><a href="#ejemplos">12. Banco de prompts</a></li>
+    <li><a href="#buenas-practicas">13. Buenas prácticas</a></li>
+    <li><a href="#problemas">14. Solución de problemas</a></li>
+    <li><a href="#github">15. Publicar en GitHub</a></li>
+    <li><a href="#glosario">16. Glosario</a></li>
+  </ol>
+</nav>
+
+<main id="main">
+
+<!-- ============ 1 ============ -->
+<section id="que-es">
+  <h2 class="sec"><span class="n">1</span>¿Qué es QwenWork?</h2>
+  <p class="lead">QwenWork es un asistente que <strong>ejecuta</strong>, no solo responde. Vive en tu computadora, trabaja con tus archivos reales y puede tomar acciones por ti.</p>
+
+  <p>La diferencia con un chatbot común es sencilla: un chatbot te escribe <em>cómo</em> hacer algo. QwenWork <strong>lo hace</strong>. Le dices «ordena las facturas de este mes en un Excel» y abre tu carpeta, lee los archivos, calcula y te devuelve el archivo terminado.</p>
+
+  <div class="grid g3">
+    <div class="card">
+      <h4>Local</h4>
+      <p>Se ejecuta en tu máquina. Lee y escribe archivos de tus discos, y corre comandos en PowerShell o cmd.</p>
+    </div>
+    <div class="card">
+      <h4>Conectado</h4>
+      <p>Se integra con apps como DingTalk y con herramientas MCP que instales o programes.</p>
+    </div>
+    <div class="card">
+      <h4>Autónomo</h4>
+      <p>Divide una tarea grande en pasos, los ejecuta en orden y te informa del avance.</p>
+    </div>
+  </div>
+
+  <h3>Un ejemplo de principio a fin</h3>
+  <p>Le pides: <em>«Revisa la carpeta <code>K:\Practicando\Documentos</code>, dime qué archivos hay y agrúpalos por tipo»</em>. QwenWork:</p>
+  <ol>
+    <li>Lista el contenido de la carpeta.</li>
+    <li>Abre los archivos que necesita para entenderlos.</li>
+    <li>Te devuelve un resumen ordenado y, si le pides, reorganiza las carpetas.</li>
+  </ol>
+
+  <div class="tip">
+    <b>Regla de oro</b>
+    <p>Trátalo como a un asistente humano muy rápido pero que <strong>no conoce tu contexto</strong>. Dale la ruta exacta, el formato que quieres y dónde entregar el resultado.</p>
+  </div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="primeros-pasos">
+  <h2 class="sec"><span class="n">2</span>Primeros pasos en Windows</h2>
+
+  <h3>2.1 La carpeta de trabajo</h3>
+  <p>Cada conversación trabaja sobre un <strong>directorio</strong>. Todo lo que QwenWor cree o modifique debería vivir ahí. Antes de empezar, dile la ruta:</p>
+  <span class="prompt">Vamos a trabajar en K:\Practicando. Crea las carpetas Documentos, Imagenes y Videos.</span>
+  <p>Si la carpeta no está conectada, QwenWork te pedirá acceso la primera vez. Acepta solo las rutas que reconozcas.</p>
+
+  <h3>2.2 Dónde cae el resultado</h3>
+  <p>Los entregables que tú pides van a la carpeta de salida (<code>outputs</code>) de la sesión; desde ahí los copias o los abres. Los archivos temporales (borradores, scripts intermedios) se guardan aparte para no ensuciar tu trabajo.</p>
+
+  <h3>2.3 Las tres formas de darle trabajo</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Forma</th><th>Para qué sirve</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Chat normal</strong></td><td>Una tarea puntual, con ida y vuelta</td><td>«Hazme un informe de ventas en Word»</td></tr>
+      <tr><td><strong>Tarea programada</strong></td><td>Se repite en el tiempo, sin ti</td><td>«Cada lunes a las 9 resumen de ventas»</td></tr>
+      <tr><td><strong>Automatización por evento</strong></td><td>Reacciona cuando algo ocurre</td><td>«Cuando Juan escriba al grupo, avísame»</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>2.4 Primera tarea sugerida</h3>
+  <p>Empieza con algo pequeño y verificable para entender cómo trabaja:</p>
+  <span class="prompt">Lee K:\Practicando\tutorial\index.html y dime en 5 puntos qué cubre este tutorial.</span>
+  <p>Así compruebas tres cosas de una vez: que lee tus archivos, que resume y que responde en español.</p>
+
+  <div class="ok">
+    <b>Buena señal</b>
+    <p>Si QwenWork ejecuta comandos y te muestra las rutas reales de tus archivos, está trabajando correctamente sobre tu máquina.</p>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="como-pedir">
+  <h2 class="sec"><span class="n">3</span>Cómo pedir las cosas bien</h2>
+  <p class="lead">La calidad del resultado depende más de la instrucción que de la suerte. Esta fórmula cubre el 90 % de los casos.</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>1 · Qué</h4><p>La acción concreta: crear, resumir, comparar, convertir, ordenar.</p></div>
+    <div class="card"><h4>2 · Dónde</h4><p>Ruta del archivo, grupo de DingTalk, sitio web. La ruta exacta evita suposiciones.</p></div>
+    <div class="card"><h4>3 · Formato</h4><p>Word, Excel, HTML, Markdown, PDF, tabla, lista de 6 puntos.</p></div>
+    <div class="card"><h4>4 · Para quién</h4><p>Audiencia y tono: «para el director, formal», «para mí, directo».</p></div>
+    <div class="card"><h4>5 · Dónde entregar</h4><p>«Guárdalo en K:\...\Documentos», «mándalo al grupo Operaciones», «solo dímelo aquí».</p></div>
+    <div class="card"><h4>6 · Límites</h4><p>«No toques el archivo original», «máximo 2 páginas», «sin inventar datos».</p></div>
+  </div>
+
+  <h3>Mal vs. bien</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>❌ Vago</th><th>✅ Claro</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>«Hazme un Excel»</td>
+        <td>«Crea un Excel en <code>K:\Practicando\Documentos</code> con hojas de Gastos, Ingresos y Resumen. Fórmula de total en cada hoja y formato de moneda».</td>
+      </tr>
+      <tr>
+        <td>«Busca sobre esto»</td>
+        <td>«Busca las 5 noticias más recientes sobre aranceles de semiconductores y dame fecha, fuente y un resumen de 2 líneas cada una».</td>
+      </tr>
+      <tr>
+        <td>«Manda el mensaje»</td>
+        <td>«Envía al grupo <em>Operaciones</em> de DingTalk: <em>“Reunión movida a las 16:00”</em>. No lo envíes hasta que te confirme el texto».</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Iterar en vez de reiniciar</h3>
+  <p>Cuando el resultado casi sirve, no reescribas todo el pedido. Pide el ajuste:</p>
+  <span class="prompt">Queda bien. Cambia solo dos cosas: quita la sección de precios y pon el resumen al principio.</span>
+
+  <div class="warn">
+    <b>Si falta información, QwenWork debería preguntar</b>
+    <p>Antes de una tarea larga, es normal que te haga una o dos preguntas de alcance. Respóndelas: ahorra trabajo rehecho. Si prefieres que decida solo, dilo: <em>«elige opciones razonables y avísame de los supuestos»</em>.</p>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="documentos">
+  <h2 class="sec"><span class="n">4</span>Documentos y archivos de oficina</h2>
+  <p class="lead">Word, Excel, PowerPoint y PDF: crear, leer, editar y convertir.</p>
+
+  <h3>4.1 Word (.docx)</h3>
+  <ul>
+    <li><strong>Desde Markdown o texto plano:</strong> convierte apuntes en un documento con estilos, títulos y tipografía cuidada.</li>
+    <li><strong>Con plantilla:</strong> reemplaza campos tipo <code>{{cliente}}</code> o <code>{{fecha}}</code> y genera la versión final.</li>
+    <li><strong>Edición fina:</strong> insertar o sustituir párrafos e imágenes, buscar y reemplazar, agregar comentarios y <em>cambios controlados</em> (tracked changes) para que otro revise.</li>
+    <li><strong>Documentos en chino o español:</strong> maneja tipografía CJK correctamente.</li>
+  </ul>
+  <span class="prompt">Convierte K:\Practicando\apuntes.md en un Word con portada, índice y números de página. Guárdalo en Documentos.</span>
+
+  <h3>4.2 Excel (.xlsx, .csv, .tsv)</h3>
+  <ul>
+    <li>Crear hojas desde cero o a partir de un CSV desordenado.</li>
+    <li>Fórmulas reales, no valores pegados: totales, <code>BUSCARV</code>/<code>XLOOKUP</code>, tablas dinámicas.</li>
+    <li>Gráficos, formatos condicionales, validación de datos.</li>
+    <li><strong>Limpiar datos sucios:</strong> filas duplicadas, fechas en cinco formatos distintos, columnas mal separadas.</li>
+  </ul>
+  <span class="prompt">Abre ventas.csv, agrupa por producto y mes, y entrega un Excel con una hoja de datos, una de resumen y un gráfico de barras.</span>
+
+  <h3>4.3 PowerPoint (.pptx / .ppt)</h3>
+  <ul>
+    <li>Decks completos desde un esquema o un documento.</li>
+    <li>Trabajar con plantillas: conservar layouts, fuentes y notas del orador.</li>
+    <li>Unir o separar presentaciones, editar diapositivas existentes, manejar comentarios y gráficos.</li>
+  </ul>
+  <span class="prompt">Haz una presentación de 10 diapositivas con este informe: portada, problema, datos, propuesta, costos, cierre. Nota del orador en cada una.</span>
+
+  <h3>4.4 PDF</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tarea</th><th>Qué le pides</th></tr></thead>
+    <tbody>
+      <tr><td>Formularios</td><td>«Rellena los campos de este PDF con estos datos»</td></tr>
+      <tr><td>Unir / dividir</td><td>«Une estos 6 PDF en uno, en este orden»</td></tr>
+      <tr><td>Marca de agua</td><td>«Pon CONFIDENCIAL al centro, diagonal, 20 % opacidad»</td></tr>
+      <tr><td>Escaneados</td><td>«Convierte cada página en imagen y léelo» (OCR por render + visión)</td></tr>
+      <tr><td>Editar</td><td>«Reconstruye este PDF como Word editable»</td></tr>
+      <tr><td>Comprimir</td><td>«Baja el peso a menos de 5 MB sin perder legibilidad»</td></tr>
+      <tr><td>Crear</td><td>«Genera un PDF de marca desde este Markdown»</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tip">
+    <b>Consejo</b>
+    <p>Si quieres <strong>analizar</strong> un PDF largo sin editarlo, no uses el flujo de edición: pídele un resumen o que extraiga tablas. El skill de PDF es para manipular el archivo.</p>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="dingtalk">
+  <h2 class="sec"><span class="n">5</span>DingTalk: tu oficina conectada</h2>
+  <p class="lead">Si tienes DingTalk vinculado, QwenWork trabaja dentro de él: mensajes, correo, calendario, documentos, bases de datos, aprobaciones y grabaciones de reuniones.</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>Mensajes y grupos</h4><p>Enviar, responder, crear grupos, robots y webhooks, filtrar mensajes por persona, palabra clave o fecha.</p></div>
+    <div class="card"><h4>Correo</h4><p>Redactar y enviar, buscar, responder, reenviar, leer adjuntos, contar no leídos.</p></div>
+    <div class="card"><h4>Calendario</h4><p>Crear y mover reuniones, buscar huecos libres, reservar sala, ver la agenda del día o de la semana.</p></div>
+    <div class="card"><h4>Documentos y Drive</h4><p>Crear y editar documentos en línea, subir y bajar archivos, permisos, versiones, importar y exportar.</p></div>
+    <div class="card"><h4>AI Tables</h4><p>Bases multidimensionales: tablas, vistas, formularios, automatizaciones internas.</p></div>
+    <div class="card"><h4>Tareas pendientes</h4><p>Crear pendientes, asignarlos, repetirlos, marcar listos, ver los vencidos.</p></div>
+    <div class="card"><h4>AI Minutes</h4><p>Resumen y transcripción de reuniones, palabras clave, acciones, mapa mental, quién habló qué.</p></div>
+    <div class="card"><h4>Contactos y búsqueda</h4><p>Buscar personas por nombre, puesto, área o responsabilidad; ver organigrama y datos.</p></div>
+  </div>
+
+  <h3>Flujo típico: de reunión a acción</h3>
+  <ol>
+    <li>«Dame el resumen y las acciones de la reunión de hoy en AI Minutes.»</li>
+    <li>«Convierte esas acciones en tareas de DingTalk asignadas a cada persona.»</li>
+    <li>«Publica el acta como documento y compártela al grupo Operaciones.»</li>
+  </ol>
+
+  <h3>Escuchar eventos</h3>
+  <p>QwenWork puede mantener una conexión para reaccionar cuando pasa algo: llega un mensaje, alguien te menciona, se crea o se aprueba una solicitud.</p>
+  <span class="prompt">Crea una automatización: cuando María me escriba por privado, resúmeme el mensaje y avísame.</span>
+
+  <div class="warn">
+    <b>Antes de enviar</b>
+    <p>Los mensajes y correos son difíciles de retractar. Pide siempre una <strong>borrador para revisar</strong> antes del envío definitivo, sobre todo a grupos grandes.</p>
+  </div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="web">
+  <h2 class="sec"><span class="n">6</span>Web e investigación</h2>
+  <p class="lead">QwenWork busca en internet, abre páginas y trae datos frescos. No depende solo de lo que sabía al entrenarse.</p>
+
+  <h3>6.1 Búsqueda</h3>
+  <p>Pídele información actualizada y te devuelve títulos, fuentes, fechas y extractos. Útil para noticias, precios, versiones de software, normativas que cambian.</p>
+  <span class="prompt">Busca qué cambió en la última versión de Node.js y si rompe algo con Express 4.</span>
+
+  <h3>6.2 Leer una página concreta</h3>
+  <p>Si ya tienes la URL, ve directo:</p>
+  <span class="prompt">Abre esta URL y extrae la tabla de precios en formato Markdown: https://…</span>
+
+  <h3>6.3 Cuándo verificar</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Tema</th><th>¿Buscar?</th></tr></thead>
+    <tbody>
+      <tr><td>Un hecho estable y antiguo</td><td>No hace falta</td></tr>
+      <tr><td>Noticias, precios, divisas</td><td><strong>Sí</strong>, siempre</td></tr>
+      <tr><td>Versiones y APIs de software</td><td><strong>Sí</strong>, mejor la documentación oficial</td></tr>
+      <tr><td>Algo que puede ser posterior a su conocimiento</td><td><strong>Sí</strong></td></tr>
+      <tr><td>Datos de tu empresa</td><td>No — usar tus archivos o DingTalk</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tip">
+    <b>Pídele las fuentes</b>
+    <p>Añade <em>«dime de dónde sacaste cada dato»</em> cuando vayas a usar la información en una decisión o en un documento formal.</p>
+  </div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="codigo">
+  <h2 class="sec"><span class="n">7</span>Código, terminal y apps locales</h2>
+  <p class="lead">Escribe, ejecuta y depura código en tu propia máquina. También levanta servidores que abres en tu navegador.</p>
+
+  <h3>7.1 Ejecutar comandos</h3>
+  <p>QwenWork corre PowerShell en tu Windows. Puedes pedirle operaciones de línea de comandos sin saber la sintaxis exacta:</p>
+  <span class="prompt">Cuenta cuántos archivos .jpg hay en cada subcarpeta de E:\Fotos y dime cuál pesa más.</span>
+
+  <h3>7.2 Programar y arreglar</h3>
+  <ul>
+    <li>Scripts en Python, Node.js, PowerShell o Bash para tareas repetitivas.</li>
+    <li>Leer un proyecto, entender su estructura y modificarlo respetando su estilo.</li>
+    <li>Correr pruebas y corregir hasta que pasen.</li>
+    <li>Instalar dependencias y configurar entornos.</li>
+  </ul>
+
+  <h3>7.3 Una app local en minutos</h3>
+  <p>Le pides una página o un pequeño servidor, lo crea, lo ejecuta y te da la dirección para que la abras:</p>
+  <span class="prompt">Haz una app en HTML y JavaScript, en un solo archivo, para registrar gastos del día con gráfico. Ábrela para que la vea.</span>
+  <p>Te dará algo como <code>http://localhost:3000</code>, que abres en tu navegador.</p>
+
+  <h3>7.4 Cuatro tareas listas para automatizar</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Renombrar en lote</h4><p>«Renombra los PDF como AAAA-MM-Proveedor.pdf según su fecha y emisor.»</p></div>
+    <div class="card"><h4>Convertir formatos</h4><p>«Pasa todos los PNG de esta carpeta a JPG al 85 % y guárdalos en una subcarpeta nueva.»</p></div>
+    <div class="card"><h4>Unir reportes</h4><p>«Lee los 12 CSV de la carpeta y consolida en un solo Excel por cliente.»</p></div>
+    <div class="card"><h4>Nota de audio/video</h4><p>«Extrae el texto de este MP3 y entrégame un resumen con marcas de tiempo.»</p></div>
+  </div>
+
+  <div class="warn">
+    <b>Antes de dejarlo actuar</b>
+    <p>Un script puede tocar muchos archivos. Pide primero que te <strong>muestre</strong> lo que haría y luego que lo ejecute: <em>«dime qué renombraría, sin ejecutarlo todavía»</em>.</p>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="automatizaciones">
+  <h2 class="sec"><span class="n">8</span>Automatizaciones y tareas programadas</h2>
+  <p class="lead">Aquí es donde QwenWork deja de ser un chat y pasa a trabajar mientras tú haces otra cosa.</p>
+
+  <h3>8.1 Programar una vez</h3>
+  <span class="prompt">Recuérdame el viernes a las 15:00 enviar el reporte mensual.</span>
+
+  <h3>8.2 Programar en serie</h3>
+  <span class="prompt">Todos los días hábiles a las 8:30 revisa la carpeta K:\Practicando\Documentos y dime qué archivos nuevos llegaron.</span>
+
+  <h3>8.3 Reaccionar a un evento</h3>
+  <p>Para DingTalk, QwenWork crea reglas que se disparan cuando ocurre algo concreto:</p>
+  <ul>
+    <li>Llega un mensaje de una persona o grupo específico.</li>
+    <li>Te mencionan, o un mensaje queda leído o retirado.</li>
+    <li>Se crea, se reasigna o se aprueba una solicitud en el flujo de aprobaciones.</li>
+    <li>Entran o salen miembros de un grupo.</li>
+  </ul>
+  <span class="prompt">Cuando alguien del grupo Facturación mencione "urgente", avísame por privado con el mensaje y el contexto.</span>
+
+  <h3>8.4 Cómo elegir</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Lo que necesitas</th><th>Usa</th></tr></thead>
+    <tbody>
+      <tr><td>Que pase a una hora fija</td><td>Tarea programada (cron / intervalo)</td></tr>
+      <tr><td>Que pase cuando alguien hace algo</td><td>Automatización por evento</td></tr>
+      <tr><td>Que se ejecute en tu PC con tus archivos</td><td>Programación en modo escritorio</td></tr>
+      <tr><td>Que corra aunque apagues la máquina</td><td>Programación en la nube</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tip">
+    <b>Recuerda decirle a dónde entregar</b>
+    <p>Una tarea programada corre en su propia sesión y <strong>no recuerda esta conversación</strong>. Por eso el mensaje debe incluir el destino: <em>«envía el resultado al grupo X»</em> o <em>«avísame por DingTalk»</em>.</p>
+  </div>
+
+  <h3>8.5 Administrarlas</h3>
+  <span class="prompt">Lista mis tareas programadas y desactiva las que estén vencidas.</span>
+  <span class="prompt">Cambia el recordatorio del reporte: ahora los lunes a las 9.</span>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="medios">
+  <h2 class="sec"><span class="n">9</span>Imágenes, video y música</h2>
+  <p class="lead">Genera material desde cero, edita lo que ya tienes y también extrae información de archivos multimedia.</p>
+
+  <h3>9.1 Imágenes</h3>
+  <ul>
+    <li><strong>Texto a imagen:</strong> describe la escena y el estilo; la genera.</li>
+    <li><strong>Editar imágenes:</strong> hasta 14 a la vez, con máscara opcional para indicar la zona a cambiar.</li>
+    <li><strong>Formatos:</strong> PNG, JPEG, WebP. Distintas relaciones de aspecto y resoluciones hasta 4K.</li>
+  </ul>
+  <span class="prompt">Genera una imagen 16:9, estilo ilustración plana, de una persona trabajando con su asistente en un escritorio ordenado. Paleta azul y blanca.</span>
+
+  <h3>9.2 Video</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Modo</th><th>Le das</th><th>Sale</th></tr></thead>
+    <tbody>
+      <tr><td>Texto a video</td><td>Una descripción</td><td>Un clip nuevo</td></tr>
+      <tr><td>Imagen a video</td><td>Una imagen inicial</td><td>Animación de esa imagen</td></tr>
+      <tr><td>Primera y última</td><td>Dos imágenes</td><td>La transición entre ambas</td></tr>
+      <tr><td>Referencias</td><td>De 1 a 9 imágenes</td><td>Un video que conserva ese estilo o personaje</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Duración típica de 4 a 15 segundos, con audio opcional y hasta resolución 4K según el modelo.</p>
+
+  <h3>9.3 Música</h3>
+  <span class="prompt">Compón una pista de 30 segundos, lo-fi suave, para fondo de un video corporativo tranquilo.</span>
+
+  <h3>9.4 Leer medios que ya tienes</h3>
+  <p>Tan útil como generar: transcribir una grabación, leer el texto de una captura, describir un gráfico, extraer los datos de un comprobante.</p>
+  <span class="prompt">Transcribe esta grabación de la reunión y sepárala por hablante, con marcas de hora.</span>
+
+  <div class="tip">
+    <b>Las generaciones tardan</b>
+    <p>Video y música se procesan en segundo plano. QwenWork lanza la tarea, espera y te entrega el archivo cuando esté listo. Puedes seguir pidiendo otras cosas mientras tanto.</p>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="memoria">
+  <h2 class="sec"><span class="n">10</span>Memoria, skills y trabajo en paralelo</h2>
+
+  <h3>10.1 Memoria</h3>
+  <p>QwenWork guarda notas entre sesiones: tus preferencias, datos de tu entorno, decisiones de proyectos. Puedes ordenarlo directamente:</p>
+  <span class="prompt">Recuerda que siempre quiero los entregables en español y las tablas con formato Markdown.</span>
+  <span class="prompt">¿Qué sabes de mí y de mis proyectos?</span>
+  <p>Y para corregirlo: <em>«olvida lo de la ruta de la carpeta de fotos»</em>.</p>
+
+  <h3>10.2 Skills (habilidades)</h3>
+  <p>Un <strong>skill</strong> es un procedimiento reutilizable: los pasos exactos para lograr algo bien, guardados una vez y aplicados siempre. Vienen incluidos para Word, Excel, PowerPoint, PDF, DingTalk, generación de medios y búsqueda web.</p>
+  <p>Cuando haces una tarea difícil y sale bien, puedes pedirle que la convierta en skill:</p>
+  <span class="prompt">Convierte el proceso que acabas de hacer en un skill reutilizable llamado reporte-semanal.</span>
+  <p>También puedes crearlos a mano o modificar los existentes.</p>
+
+  <h3>10.3 Plugins y expertos</h3>
+  <p>Agrupan varios skills y conexiones en un «experto» de un área concreta. Sirve cuando tu equipo repite un flujo específico.</p>
+
+  <h3>10.4 Herramientas externas (MCP)</h3>
+  <p>QwenWork se conecta a <strong>servidores MCP</strong> para sumar capacidades: una API propia, un sistema interno, una app que tú escribas. En esta guía verás que hay un servidor de Office disponible, por ejemplo.</p>
+
+  <h3>10.5 Subagentes: trabajo en paralelo</h3>
+  <p>Cuando una tarea tiene varias partes independientes, QwenWork lanza <strong>subagentes</strong> que avanzan a la vez. Ejemplo: revisar cinco competidores, analizar cuatro carpetas, producir tres diseños distintos.</p>
+  <span class="prompt">Investiga en paralelo estos cinco competidores y compáralos en una tabla de precios, enfoque y fortalezas.</span>
+
+  <h3>10.6 Cuadernos Jupyter</h3>
+  <p>Puede crear y editar notebooks <code>.ipynb</code>: celdas de código y de texto con visualizaciones, útiles para análisis de datos documentado.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="seguridad">
+  <h2 class="sec"><span class="n">11</span>Permisos, seguridad y recuperación</h2>
+
+  <h3>11.1 Qué necesita tu aprobación</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Acción</th><th>Comportamiento</th></tr></thead>
+    <tbody>
+      <tr><td>Leer, crear y editar archivos en tu carpeta</td><td>Directo, reversible</td></tr>
+      <tr><td>Correr comandos de análisis o build</td><td>Directo</td></tr>
+      <tr><td>Acceder a una carpeta nueva</td><td>Te pide permiso la primera vez</td></tr>
+      <tr><td>Borrar archivos</td><td>Confirmación + va a la Papelera</td></tr>
+      <tr><td>Enviar mensajes, correos, publicar</td><td>Mejor confirmar antes</td></tr>
+      <tr><td>Subir o compartir contenido</td><td>Confirmación</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>11.2 Borrar sin perder</h3>
+  <p>QwenWork <strong>nunca borra de forma permanente</strong> por orden tuya: mueve los archivos a la Papelera de Windows, de donde los recuperas cuando quieras. Si alguna vez necesitas deshacer, pide antes que copie a una carpeta de respaldo.</p>
+
+  <h3>11.3 Modificar archivos importantes</h3>
+  <ol>
+    <li>Si el archivo está en <code>git</code>, basta con el control de versiones.</li>
+    <li>Si no, pídele una copia previa: <em>«haz un backup antes de tocarlo»</em>.</li>
+    <li>Para cambios grandes (reestructurar, convertir formato), pide una <strong>copia nueva</strong> y decide tú si reemplaza al original.</li>
+  </ol>
+
+  <h3>11.4 Datos sensibles</h3>
+  <div class="danger">
+    <b>No hagas esto</b>
+    <p>No pidas que envíe credenciales, tokens o datos personales de terceros a servicios externos. QwenWork tampoco debe mostrarte secretos que encuentre en archivos: si los ve, los marca con un placeholder.</p>
+  </div>
+  <ul>
+    <li>Antes de compartir un documento generado, revisa que no contenga datos internos.</li>
+    <li>Si sospechas que una página o archivo intenta darle instrucciones a QwenWork, él debe avisarte. Vale la pena que lo revises tú también.</li>
+  </ul>
+
+  <h3>11.5 Regla del paso difícil de deshacer</h3>
+  <p>Ordena así: <strong>¿me equivoco y lo arreglo fácil?</strong> → actúe directo. <strong>¿Me equivoco y se pierde trabajo o queda publicado?</strong> → pregúntame primero.</p>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="ejemplos">
+  <h2 class="sec"><span class="n">12</span>Banco de prompts</h2>
+  <p class="lead">Ejemplos listos para copiar. Escribe una palabra para filtrar; clic en cualquier tarjeta para copiarla.</p>
+
+  <div class="search">
+    <input type="search" id="promptSearch" placeholder="Filtrar: excel, pdf, dingtalk, video, script…" aria-label="Filtrar ejemplos">
+    <span class="count" id="promptCount"></span>
+  </div>
+
+  <div id="promptList">
+    <h3>Archivos y carpetas</h3>
+    <span class="prompt">Analiza cuánto espacio ocupa cada subcarpeta de D:\ y dime cuáles puedo limpiar sin riesgo.</span>
+    <span class="prompt">Busca en K:\Practicando todos los archivos duplicados por contenido y muéstrame la lista antes de borrar nada.</span>
+    <span class="prompt">Renombra las fotos como AAAA-MM-DD-titulo usando la fecha y el motivo de la captura.</span>
+    <span class="prompt">Convierte todas las imágenes .png de Imagenes a .jpg y guarda el resultado en una carpeta nueva sin tocar los originales.</span>
+    <span class="prompt">Compara la carpeta local K:\Practicando\Documentos con la de DingTalk Drive y dime qué falta en cada lado.</span>
+
+    <h3>Word</h3>
+    <span class="prompt">Redacta un contrato de prestación de servicios con estas cláusulas: objeto, plazo, honorarios, confidencialidad, terminación. Formato profesional en Word.</span>
+    <span class="prompt">Toma informe-borrador.docx y aplica cambios controlados corrigiendo ortografía, concordancia y estilo. No aceptes los cambios, déjalos marcados.</span>
+    <span class="prompt">Genera 12 cartas a partir de datos.xlsx usando plantilla.docx como base, una por fila, todas en una carpeta.</span>
+    <span class="prompt">Resume este acta en una página y entrégame también cinco puntos de acción con responsable.</span>
+
+    <h3>Excel</h3>
+    <span class="prompt">Limpia este CSV: separa nombre y apellido, normaliza fechas a AAAA-MM-DD, quita duplicados, y devuélvelo como .xlsx con filtros.</span>
+    <span class="prompt">Arma un modelo financiero simple: supuestos, ingresos, costos, flujo de caja a 24 meses y punto de equilibrio, con fórmulas vivas.</span>
+    <span class="prompt">Crea una hoja de control de inventario con validación de datos, alerta en rojo cuando el stock baje del mínimo y un resumen arriba.</span>
+    <span class="prompt">De estos 8 reportes regionales, haz un consolidado con una hoja por área y una de totales con gráfico comparativo.</span>
+
+    <h3>PowerPoint</h3>
+    <span class="prompt">Convierte este Word en 12 diapositivas limpias, una idea por lámina, con notas del orador.</span>
+    <span class="prompt">Rediseña la presentación actual para que quepa en 6 diapositivas y hable a una audiencia no técnica.</span>
+    <span class="prompt">Revisa deck.pptx y dime qué diapositivas tienen demasiado texto o conclusiones sin datos que las respalden.</span>
+
+    <h3>PDF</h3>
+    <span class="prompt">Une estos PDF en uno solo, en orden alfabético, y pon numeración de páginas.</span>
+    <span class="prompt">Este PDF es un escaneo: conviértelo a Word editable revisando que las tablas queden bien.</span>
+    <span class="prompt">Extrae todas las tablas de reporte.pdf a un Excel, una hoja por tabla.</span>
+    <span class="prompt">Protege este PDF con contraseña y quítale los metadatos antes de enviarlo.</span>
+
+    <h3>DingTalk</h3>
+    <span class="prompt">¿Qué reuniones tengo hoy? Dame agenda, participantes y si hay huecos libres de 30 minutos.</span>
+    <span class="prompt">Busca a las personas del equipo de logística y dime quién reporta a quién.</span>
+    <span class="prompt">Resume los mensajes sin leer de los últimos tres días por grupo y marca los que requieren mi respuesta.</span>
+    <span class="prompt">Crea una AI Table para dar seguimiento a proyectos: estado, responsable, fecha límite, prioridad, y una vista por responsable.</span>
+    <span class="prompt">Convierte las acciones de la última reunión en tareas asignadas con fecha.</span>
+    <span class="prompt">Borrador de correo para pedir una prórroga de dos días al cliente. Tono cordial pero firme. No lo envíes, muéstralo primero.</span>
+    <span class="prompt">Cuando llegue una aprobación de gastos mayor a 1000, avísame por privado con el detalle.</span>
+
+    <h3>Web e investigación</h3>
+    <span class="prompt">Investiga las tres alternativas open source más usadas para reemplazar Notion y compáralas en tabla: licencias, nubes, curva de aprendizaje.</span>
+    <span class="prompt">Dame el estado actual de la normativa de protección de datos aplicable a mi país, con fuentes oficiales y fechas.</span>
+    <span class="prompt">Explica esta página técnica en español sencillo, en cinco puntos, para alguien sin background.</span>
+
+    <h3>Código</h3>
+    <span class="prompt">Escribe un script de PowerShell que haga backup diario de K:\Practicando\Documentos a una carpeta con fecha y borre los backups de más de 30 días.</span>
+    <span class="prompt">Este script de Python falla con este error. Encuentra la causa y corrígelo explicando qué cambiaste.</span>
+    <span class="prompt">Crea una API REST mínima en Node.js con tres endpoints y documentación, y corre el servidor para probarla.</span>
+    <span class="prompt">Agrega pruebas unitarias a este módulo y cubre los casos límite.</span>
+    <span class="prompt">Haz una página web de una sola pantalla para contar el agua que tomo al día, con historial guardado en el navegador.</span>
+
+    <h3>Automatizar</h3>
+    <span class="prompt">Todos los días a las 9 resumen de mi agenda del día y de mis pendientes vencidos, por DingTalk.</span>
+    <span class="prompt">Cada viernes a las 17, genera el reporte semanal en Word con los archivos nuevos de la semana y guárdalo en Documentos.</span>
+    <span class="prompt">Cada hora revisa si hay correos nuevos con la palabra "factura" y avísame solo si los hay.</span>
+
+    <h3>Medios</h3>
+    <span class="prompt">Genera un logo simple, vectorial, de un búho con un libro, en azul marino sobre fondo transparente.</span>
+    <span class="prompt">Edita esta foto: quita el fondo, ilumina la cara y déjala lista para foto de perfil.</span>
+    <span class="prompt">Convierte esta imagen en un clip de 8 segundos con movimiento suave de cámara, formato vertical 9:16.</span>
+    <span class="prompt">Transcribe esta nota de voz y dime las tres decisiones que se tomaron.</span>
+
+    <h3>Meta: usar mejor a QwenWork</h3>
+    <span class="prompt">Antes de empezar, dime qué información te falta para hacer bien esto.</span>
+    <span class="prompt">Divide este trabajo en pasos, muéstrame el plan y espera mi OK para ejecutar.</span>
+    <span class="prompt">Guarda este procedimiento como un skill para no volver a explicártelo.</span>
+    <span class="prompt">Revisa tu propio resultado y dime qué asumiste sin que yo lo confirmara.</span>
+  </div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="buenas-practicas">
+  <h2 class="sec"><span class="n">13</span>Buenas prácticas</h2>
+
+  <div class="grid g2">
+    <div class="card"><h4>Da rutas, no nombres sueltos</h4><p><code>K:\Practicando\Documentos</code> funciona mejor que «la carpeta de documentos».</p></div>
+    <div class="card"><h4>Pide el plan primero</h4><p>En tareas largas: «dime cómo lo harías antes de hacerlo». Corregir un plan cuesta poco.</p></div>
+    <div class="card"><h4>Un objetivo por tarea</h4><p>Mezclar tres pedidos en un mensaje alarga y dispersa. Sepáralos.</p></div>
+    <div class="card"><h4>Define «terminado»</h4><p>«Terminado significa: archivo en Documentos, con 3 hojas y totales correctos».</p></div>
+    <div class="card"><h4>Prohíbe inventar</h4><p>«Si un dato no está en el archivo, déjalo en blanco y avísame. No lo estimes».</p></div>
+    <div class="card"><h4>Pide verificación</h4><p>«Al final, comprueba que las cifras cuadran y dime qué verificaste».</p></div>
+  </div>
+
+  <h3>Errores frecuentes de quien empieza</h3>
+  <ol>
+    <li><strong>Pedir sin decir dónde guardar.</strong> El resultado existe pero no sabes dónde quedó.</li>
+    <li><strong>Asumir que recuerda otra conversación.</strong> Cada sesión arranca limpia, salvo que esté en su memoria.</li>
+    <li><strong>Aceptar el primer borrador sin revisarlo.</strong> Revisa siempre cifras, nombres y fechas.</li>
+    <li><strong>Un solo mensaje gigante.</strong> Es mejor encadenar: primero estructura, luego contenido, luego formato.</li>
+    <li><strong>No aprovechar la iteración.</strong> Cambiar «solo la sección 3» es más rápido que rehacer todo.</li>
+  </ol>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="problemas">
+  <h2 class="sec"><span class="n">14</span>Solución de problemas</h2>
+
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>«No encuentro el archivo»</td><td>Quedó en la carpeta de salida de la sesión</td><td>Pregunta: «¿en qué ruta exacta guardaste el archivo?»</td></tr>
+      <tr><td>«No puede leer la carpeta»</td><td>No está conectada o no tienes permisos de Windows</td><td>Indica la ruta completa y acepta el permiso que aparezca</td></tr>
+      <tr><td>«No recuerda lo de ayer»</td><td>Es otra sesión y el dato no está en memoria</td><td>Pídele que lo guarde: «recuerda esto para las próximas sesiones»</td></tr>
+      <tr><td>Un archivo no abre</td><td>Formato o codificación incorrecta</td><td>Pide que valide el archivo y regenere con el estándar correcto</td></tr>
+      <tr><td>El Excel tiene valores pegados en vez de fórmulas</td><td>Se calculó fuera de la hoja</td><td>Repite especificando: «con fórmulas reales en las celdas»</td></tr>
+      <tr><td>Una imagen o video tarda mucho</td><td>Generación en segundo plano</td><td>Espera o continúa con otra cosa; la tarea sigue corriendo</td></tr>
+      <tr><td>Una tarea programada no se ejecutó</td><td>La PC estaba apagada o la tarea está desactivada</td><td>Pide «lista mis tareas programadas y su próximo horario»</td></tr>
+      <tr><td>La automatización no dispara</td><td>El filtro apunta a otra persona o grupo</td><td>Pide la regla actual y revisa el destinatario exacto</td></tr>
+      <tr><td>La unidad K: no aparece</td><td>Disco extraíble o de red desconectado</td><td>Verifica en el Explorador y vuelve a conectar</td></tr>
+      <tr><td>Responde en otro idioma</td><td>Mezcla de textos o archivos</td><td>Aclara: «respóndeme siempre en español»</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>El truco que casi siempre funciona</h3>
+  <span class="prompt">Explícame qué hiciste paso a paso y qué supusiste. Con eso reviso si el resultado es correcto.</span>
+  <p>Cuando algo sale mal, esa pregunta suele revelar el punto exacto donde se fue por otro camino.</p>
+</section>
+
+<!-- ============ 15 ============ -->
+<section id="github">
+  <h2 class="sec"><span class="n">15</span>Publicar este tutorial en GitHub</h2>
+  <p class="lead">Tienes una carpeta con <code>index.html</code> y <code>README.md</code>. Con eso ya es un sitio estático. Subirlo toma cinco comandos.</p>
+
+  <h3>15.1 Opción A — desde la terminal (recomendada)</h3>
+  <p>Primero, crea el repositorio vacío en <code>github.com/new</code> sin README ni <code>.gitignore</code>, y cópiala URL.</p>
+  <pre><code>cd K:\Practicando\tutorial
+
+git init
+git add .
+git commit -m "Tutorial de QwenWork en HTML"
+
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/tutorial-qwenwork.git
+git push -u origin main</code></pre>
+
+  <h3>15.2 Activar GitHub Pages</h3>
+  <ol>
+    <li>Entra al repositorio en GitHub → <strong>Settings</strong>.</li>
+    <li>Menú lateral: <strong>Pages</strong>.</li>
+    <li>Source: <strong>Deploy from a branch</strong>.</li>
+    <li>Branch: <code>main</code> y carpeta <code>/ (root)</code>. Guarda.</li>
+    <li>En un minuto aparece la dirección:
+      <code>https://TU-USUARIO.github.io/tutorial-qwenwork/</code></li>
+  </ol>
+
+  <div class="tip">
+    <b>El archivo debe llamarse <code>index.html</code></b>
+    <p>GitHub Pages sirve <code>index.html</code> como portada. Si lo renombras, la raíz quedará en 404.</p>
+  </div>
+
+  <h3>15.3 Opción B — sin terminal</h3>
+  <ol>
+    <li>En <code>github.com/new</code> crea el repo.</li>
+    <li><strong>Adding → Upload files</strong> y arrastra <code>index.html</code> y <code>README.md</code>.</li>
+    <li><strong>Commit changes</strong>.</li>
+    <li>Activa Pages como en el punto 15.2.</li>
+  </ol>
+  <p>Para actualizar después: abre el archivo en GitHub, lápiz para editar, <em>Commit changes</em>. Los cambios se publican solos.</p>
+
+  <h3>15.4 Actualizar desde tu PC</h3>
+  <pre><code>cd K:\Practicando\tutorial
+git add .
+git commit -m "Agrego sección de automatizaciones"
+git push</code></pre>
+
+  <h3>15.5 Sugerencias de contenido para el repo</h3>
+  <ul>
+    <li>Un <code>LICENSE</code> (MIT si quieres que otros lo reutilicen libremente).</li>
+    <li>Una carpeta <code>assets/</code> si agregas capturas; enlázalas con rutas relativas.</li>
+    <li>Un <code>docs/</code> si el tutorial crece y lo partes en varias páginas.</li>
+    <li>Evita subir archivos privados: revisa antes cada <em>commit</em>.</li>
+  </ul>
+
+  <div class="warn">
+    <b>Si <code>git</code> no está instalado</b>
+    <p>Instala Git for Windows desde la página oficial, o usa GitHub Desktop. También puedes pedirle a QwenWork: <em>«revisa si tengo git y si no, dime cómo instalarlo»</em>.</p>
+  </div>
+</section>
+
+<!-- ============ 16 ============ -->
+<section id="glosario">
+  <h2 class="sec"><span class="n">16</span>Glosario</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Término</th><th>Significado práctico</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Prompt</strong></td><td>La instrucción que le escribes.</td></tr>
+      <tr><td><strong>Sesión / chat</strong></td><td>Una conversación. Las tareas nuevas no heredan el contexto de las anteriores.</td></tr>
+      <tr><td><strong>Carpeta de trabajo</strong></td><td>El directorio sobre el que actúa. Debes conectarlo o autorizarlo.</td></tr>
+      <tr><td><strong>Carpeta de salida</strong></td><td>Donde caen los entregables finales de la sesión.</td></tr>
+      <tr><td><strong>Skill</strong></td><td>Un procedimiento guardado y reutilizable.</td></tr>
+      <tr><td><strong>Plugin / experto</strong></td><td>Un paquete de skills y conexiones para un área concreta.</td></tr>
+      <tr><td><strong>MCP</strong></td><td>Protocolo para conectar herramientas externas al asistente.</td></tr>
+      <tr><td><strong>Subagente</strong></td><td>Una copia de trabajo que ejecuta una parte en paralelo.</td></tr>
+      <tr><td><strong>Tarea programada</strong></td><td>Se ejecuta por horario, aunque tú no estés.</td></tr>
+      <tr><td><strong>Automatización</strong></td><td>Se ejecuta cuando ocurre un evento.</td></tr>
+      <tr><td><strong>Memoria</strong></td><td>Notas que persisten entre sesiones.</td></tr>
+      <tr><td><strong>Contexto</strong></td><td>La información disponible para la tarea actual.</td></tr>
+      <tr><td><strong>OCR</strong></td><td>Reconocer texto dentro de imágenes o PDF escaneados.</td></tr>
+      <tr><td><strong>Entregable</strong></td><td>El archivo o resultado final que pediste.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Ruta de aprendizaje sugerida</h3>
+  <ol>
+    <li><strong>Día 1:</strong> tres tareas de archivos (listar, resumir, convertir).</li>
+    <li><strong>Día 2:</strong> un documento completo en Word o Excel.</li>
+    <li><strong>Día 3:</strong> una tarea programada simple.</li>
+    <li><strong>Día 4:</strong> una automatización por evento en DingTalk.</li>
+    <li><strong>Día 5:</strong> convierte tu flujo repetitivo en un skill.</li>
+  </ol>
+</section>
+
+</main>
+</div>
+
+<button class="btn to-top" id="toTop" aria-label="Volver arriba">↑ Arriba</button>
+
+<footer>
+  <div class="wrap">
+    <p><strong>ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+    <p><strong>Tutorial de QwenWork</strong> — documento de referencia práctica, escrito en HTML autocontenido.</p>
+    <p>Puedes copiar, adaptar y publicar este archivo libremente en tu repositorio.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.documentElement;
+
+  /* ---------- tema ---------- */
+  var saved=null;
+  try{saved=localStorage.getItem("qw-theme");}catch(e){}
+  if(saved==="dark"||saved==="light"){root.setAttribute("data-theme",saved);}
+  else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){root.setAttribute("data-theme","dark");}
+  function syncTheme(){
+    var b=document.getElementById("themeBtn");
+    if(b){b.textContent=root.getAttribute("data-theme")==="dark"?"☀️ Tema":"🌙 Tema";}
+  }
+  syncTheme();
+  var tb=document.getElementById("themeBtn");
+  if(tb){tb.addEventListener("click",function(){
+    var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("qw-theme",next);}catch(e){}
+    syncTheme();
+  });}
+
+  /* ---------- índice móvil ---------- */
+  var toc=document.getElementById("toc"),mb=document.getElementById("menuBtn");
+  if(mb&&toc){mb.addEventListener("click",function(e){e.stopPropagation();toc.classList.toggle("open");});
+    document.addEventListener("click",function(e){if(toc.classList.contains("open")&&!toc.contains(e.target)){toc.classList.remove("open");}});}
+  if(toc){toc.addEventListener("click",function(e){if(e.target.tagName==="A"){toc.classList.remove("open");}});}
+
+  /* ---------- copiar bloques de código ---------- */
+  var pres=document.querySelectorAll("pre");
+  for(var i=0;i<pres.length;i++){
+    (function(pre){
+      var b=document.createElement("button");
+      b.className="copy";b.type="button";b.textContent="Copiar";
+      b.addEventListener("click",function(){
+        var t=pre.innerText.replace(/^Copiar\s*/,"").trim();
+        function done(){b.textContent="✓ Copiado";setTimeout(function(){b.textContent="Copiar";},1400);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback(t,done);});}
+        else{fallback(t,done);}
+      });
+      pre.appendChild(b);
+    })(pres[i]);
+  }
+  function fallback(text,cb){
+    var ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");cb();}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- copiar prompts ---------- */
+  var prompts=document.querySelectorAll(".prompt");
+  for(var j=0;j<prompts.length;j++){
+    (function(p){
+      p.style.cursor="pointer";
+      p.title="Clic para copiar";
+      p.addEventListener("click",function(){
+        var t=p.textContent.replace(/^Ejemplo\s*·\s*/i,"").trim();
+        function done(){var o=p.style.borderLeftColor;p.style.borderLeftColor="var(--green)";setTimeout(function(){p.style.borderLeftColor=o;},900);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){});}
+      });
+    })(prompts[j]);
+  }
+
+  /* ---------- scroll spy ---------- */
+  var links=[].slice.call(document.querySelectorAll("nav.toc a"));
+  var map={};
+  links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a;});
+  var secs=[].slice.call(document.querySelectorAll("main section[id]"));
+  function spy(){
+    var y=window.scrollY+110,cur=null;
+    for(var k=0;k<secs.length;k++){if(secs[k].offsetTop<=y){cur=secs[k].id;}}
+    links.forEach(function(a){a.classList.remove("active");});
+    if(cur&&map[cur]){map[cur].classList.add("active");}
+    var tt=document.getElementById("toTop");
+    if(tt){tt.classList.toggle("show",window.scrollY>600);}
+  }
+  window.addEventListener("scroll",spy,{passive:true});
+  window.addEventListener("resize",spy);
+  spy();
+
+  var top=document.getElementById("toTop");
+  if(top){top.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});}
+
+  /* ---------- buscador del banco de prompts ---------- */
+  var box=document.getElementById("promptSearch");
+  if(box){
+    var items=[].slice.call(document.querySelectorAll("#promptList .prompt"));
+    var counter=document.getElementById("promptCount");
+    box.addEventListener("input",function(){
+      var q=box.value.trim().toLowerCase(),n=0;
+      items.forEach(function(it){
+        var hit=!q||it.textContent.toLowerCase().indexOf(q)>-1;
+        it.classList.toggle("hidden",!hit);
+        if(hit){n++;}
+      });
+      if(counter){counter.textContent=n+" de "+items.length+" ejemplos";}
+    });
+    if(counter){counter.textContent=items.length+" de "+items.length+" ejemplos";}
+  }
+})();
+</script>
+</body>
+</html>
