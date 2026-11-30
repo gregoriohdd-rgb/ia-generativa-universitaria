@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Design Thinking en 35 segundos</title>
+<style>
+:root{--bg:#f4f1ea;--fg:#1c1c1c;--bt:#14213d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--fg:#e6e6e6;--bt:#2a3a66}}
+:root[data-theme="dark"]{--bg:#0d1117;--fg:#e6e6e6;--bt:#2a3a66}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px;gap:12px}
+#v{width:100%;max-width:1100px;aspect-ratio:16/9;position:relative;container-type:inline-size;border-radius:12px;overflow:hidden;background:#14213d}
+svg{width:100%;height:100%;display:block}
+#sub{position:absolute;left:5%;right:5%;bottom:3%;text-align:center;font-size:2.3cqw;line-height:1.3;color:#fff}
+#sub span{opacity:.3}#sub .p{opacity:.85}#sub .n{opacity:1;color:#fca311;font-weight:700}
+#c{display:flex;gap:10px;align-items:center;width:100%;max-width:1100px}
+#c button{background:var(--bt);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer}
+#c input{flex:1}
+</style></head><body>
+<div id="v"><svg id="s" viewBox="0 0 1600 900"></svg><div id="sub"></div></div>
+<div id="c"><button id="pp">Pausa</button><button id="rs">Reiniciar</button><input id="sl" type="range" min="0" max="35" step="0.01" value="0"><span id="tm">0.0 s</span></div>
+<script>
+const S=[0,7,14,21,28],TOT=35;
+const SC=[["Primero,","empatizá:","escuchá","y","observá","a","personas","reales."],["Luego","definí:","de","tantas","necesidades,","elegí","un","solo","problema."],["Ahora","idear:","muchas","ideas,","sin","miedo,","y","elegí","una."],["Prototipá","rápido:","construí","algo","simple","con","cartón."],["Por","último,","probalo","con","personas","y","aprendé."]];
+const LAB=["Empatizar","Definir","Idear","Prototipar","Testear"];
+const wt=(s,i)=>S[s]+.5+i*6/SC[s].length;
+const E=x=>x<0?0:x>1?1:x*x*(3-2*x),pr=(T,a,b)=>E((T-a)/(b-a)),L=(a,b,p)=>a+(b-a)*p;
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,p)=>{const A=hx(a),B=hx(b);return`rgb(${A.map((v,i)=>Math.round(L(v,B[i],p))).join(",")})`};
+const R=i=>Math.abs((Math.sin(i*127.1+3.7)*43758.5453)%1);
+const C=[1050,450],G=i=>[640+i%4*240,230+Math.floor(i/4)*220];
+const svg=document.getElementById("s"),$=id=>document.getElementById(id);
+let h=`<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#fca311"/></marker></defs>
+<text id="lab" x="90" y="130" font-size="68" font-weight="700" fill="#fff" font-family="system-ui,sans-serif"></text>
+<text id="cnt" x="0" y="130" font-size="68" font-weight="700" fill="#fca311" font-family="system-ui,sans-serif"></text>
+<g id="trg" fill="none" stroke="#fca311" stroke-width="6"><circle id="t1"/><circle id="t2" stroke-width="4"/><circle id="t3" fill="#fca311" stroke="none"/><path id="t4" d="M-110 0H110M0-110V110" stroke-width="3"/></g><g id="dots" fill="#4cc9f0">`;
+for(let i=0;i<30;i++)h+=`<circle id="d${i}" r="8"/>`;
+h+=`</g><g id="bulbs">`;
+for(let i=0;i<12;i++){h+=`<g id="b${i}"><g id="ry${i}" stroke="#ffd54a" stroke-width="5" stroke-linecap="round">`;
+for(let a=0;a<8;a++){const r=a*Math.PI/4;h+=`<line x1="${Math.cos(r)*56|0}" y1="${Math.sin(r)*56|0}" x2="${Math.cos(r)*76|0}" y2="${Math.sin(r)*76|0}"/>`}
+h+=`</g><rect id="ba${i}" fill="#8d99ae" x="-18" width="36" height="18" rx="4"/><rect id="br${i}"/>`;
+if(i==5){h+=`<g id="cl" stroke="#a67c45" stroke-width="4">`;for(let k=-4;k<=4;k++)h+=`<line x1="-140" x2="140" y1="${k*22}" y2="${k*22}"/>`;h+=`</g><rect id="scr" x="-100" y="-65" width="200" height="130" rx="12" fill="none" stroke="#14213d" stroke-width="5" stroke-dasharray="14 10"/>`;
+for(let k=0;k<3;k++)h+=`<rect id="tp${k}" x="${-17+(k-1)*100}" y="-112" width="34" height="224" fill="#efe2bd" opacity=".95"/>`}
+h+=`</g>`}
+h+=`</g><g id="W" fill="none" stroke="#4cc9f0" stroke-width="6" stroke-linecap="round">`;
+for(let k=0;k<3;k++)h+=`<path id="w${k}" d="M70-130Q105-85 70-40"/>`;
+h+=`</g><g id="P"><path d="M-62 85Q-62-35 0-35Q62-35 62 85Z" fill="#e5e5e5"/><circle cx="0" cy="-85" r="42" fill="#f4d9b8"/><circle cx="-14" cy="-95" r="5" fill="#14213d"/><circle cx="14" cy="-95" r="5" fill="#14213d"/><path id="mo" fill="none" stroke="#14213d" stroke-width="4" stroke-linecap="round"/></g>
+<g id="M" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><circle r="52" fill="#4cc9f033"/><line x1="37" y1="37" x2="95" y2="95"/></g>
+<g id="bb"><rect x="-55" y="-45" width="110" height="80" rx="20" fill="#fff"/><path d="M-12 35L-24 58L8 35z" fill="#fff"/><path id="ck" pathLength="1" d="M-26 -5L-8 15L28 -28" fill="none" stroke="#2bb673" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="st">`;
+for(let i=0;i<5;i++)h+=`<circle id="n${i}" cx="${500+i*150}" cy="715" r="24" stroke="#fff" stroke-width="3"/><text x="${500+i*150}" y="725" font-size="28" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif">${i+1}</text>`;
+h+=`</g><path id="lp" pathLength="1" d="M1100 742C1100 815 500 815 500 742" fill="none" stroke="#fca311" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)" stroke-dasharray="1"/>`;
+svg.innerHTML=h;
+let T=0,last=performance.now(),play=true,cs=-1;
+function render(){
+const s=Math.min(4,S.findLastIndex(v=>v<=T));
+if(s!=cs){cs=s;$("sub").innerHTML=SC[s].map((w,i)=>`<span id="w_${i}">${w} </span>`).join("");$("lab").textContent=LAB[s]}
+SC[s].forEach((w,i)=>{const e=$("w_"+i);e.className=T>=wt(s,i)?(i==SC[s].length-1||T<wt(s,i+1)?"n":"p"):""});
+$("lab").setAttribute("opacity",pr(T,S[s],S[s]+.4));
+// counter
+const nb=Math.min(12,Math.max(0,Math.floor((T-wt(2,2))/.08)+1));
+$("cnt").textContent=s==2&&T>=wt(2,2)?"×"+nb:"";$("cnt").setAttribute("x",90+$("lab").getComputedTextLength()+24);
+// person
+const sc=L(L(1,.55,pr(T,7.8,9.3)),.9,pr(T,28.3,29.8))*(T>=28?1:1)*(T>=28?1:1);
+const sc2=T<28?L(1,.55,pr(T,7.8,9.3)):L(.55,.9,pr(T,28.3,29.8));
+const px=T<28?L(420,200,pr(T,7.8,9.3)):L(200,1290,pr(T,28.3,29.8));
+$("P").setAttribute("transform",`translate(${px} 570) scale(${sc2})`);
+const sm=pr(T,wt(4,4),wt(4,4)+.5);
+$("mo").setAttribute("d",`M-14 -68Q0 ${-68+4+sm*16} 14 -68`);
+$("bb").setAttribute("transform",`translate(${px} ${570-190*sc2}) scale(${pr(T,wt(4,4),wt(4,4)+.4)})`);
+$("ck").setAttribute("stroke-dasharray","1");$("ck").setAttribute("stroke-dashoffset",1-pr(T,wt(4,4)+.3,wt(4,4)+.9));
+// ear waves & magnifier
+for(let k=0;k<3;k++){const ph=((T-wt(0,2)-k*.45)%1.35+1.35)%1.35/1.35,on=T>wt(0,2)&&T<wt(0,4)+.3;
+$("w"+k).setAttribute("transform",`translate(${px} ${570-85*sc2}) scale(${.6+ph*.9})`);$("w"+k).setAttribute("opacity",on?1-ph:0)}
+const mp=pr(T,wt(0,4),wt(0,4)+.9),mo=T<7?1:1-pr(T,7,7.5);
+$("M").setAttribute("transform",`translate(${L(900,px-20,mp)} ${L(300,570-85*sc2-20,mp)})`);$("M").setAttribute("opacity",T>=wt(0,4)?mo:0);
+// dots
+for(let i=0;i<30;i++){const ox=720+R(i)*740,oy=190+R(i+50)*470,a=pr(T,wt(1,3),wt(1,6))*1.4,dx=ox-C[0],dy=oy-C[1];
+const rx=C[0]+dx*Math.cos(a)-dy*Math.sin(a),ry=C[1]+dx*Math.sin(a)+dy*Math.cos(a),p=pr(T,wt(1,6),wt(1,8));
+const ap=pr(T,wt(0,6)+i*.03,wt(0,6)+i*.03+.3);
+const d=$("d"+i);d.setAttribute("cx",L(rx,C[0],p));d.setAttribute("cy",L(ry,C[1],p));d.setAttribute("r",8*ap);d.setAttribute("opacity",1-pr(T,wt(1,8)+.1,wt(1,8)+.5))}
+// target
+const tr=70*pr(T,wt(1,7),wt(1,8)+.3)*(1-pr(T,wt(2,2),wt(2,2)+.6)),pl=1+.06*Math.sin(T*5);
+$("trg").setAttribute("transform",`translate(${C[0]} ${C[1]})`);
+$("t1").setAttribute("r",tr*1.6*pl);$("t2").setAttribute("r",tr*1.25);$("t3").setAttribute("r",tr*.6);
+$("t4").setAttribute("transform",`scale(${tr/70})`);
+// bulbs
+const m=pr(T,wt(3,1),wt(3,1)+.8),ct=pr(T,wt(3,6),wt(3,6)+.6),ch=pr(T,wt(2,7),wt(2,7)+.8);
+for(let i=0;i<12;i++){const g=G(i),p=pr(T,wt(2,2)+i*.08,wt(2,2)+i*.08+.7);let x=L(C[0],g[0],p),y=L(C[1],g[1],p),o=p,k=1,w=80,hh=80,rx=40,f="#ffd54a",rv=1,bs=1;
+if(i!=5){o=p*(1-.85*pr(T,wt(2,7),wt(2,7)+.7))}
+else{k=L(1,1.5,ch);w=L(80*k,300,m);hh=L(80*k,200,m);rx=L(40*k,14,m);rv=1-m;x=L(x,T<28?x:1000,pr(T,wt(4,2),wt(4,2)+1));bs=L(1,.85,pr(T,wt(4,2),wt(4,2)+1));
+f=T>wt(3,6)-.01?mix("#e8eaf0","#c9a066",ct):mix("#ffd54a","#e8eaf0",m)}
+const gr=$("b"+i);gr.setAttribute("transform",`translate(${x} ${y}) scale(${bs})`);gr.setAttribute("opacity",o);
+$("ry"+i).setAttribute("transform",`scale(${k})`);$("ry"+i).setAttribute("opacity",rv*p);
+const ba=$("ba"+i);ba.setAttribute("y",hh/2-2);ba.setAttribute("opacity",rv);
+const r=$("br"+i);r.setAttribute("x",-w/2);r.setAttribute("y",-hh/2);r.setAttribute("width",w);r.setAttribute("height",hh);r.setAttribute("rx",rx);r.setAttribute("fill",f);}
+for(let k=0;k<3;k++){const t0=wt(3,2)+k*.5,pp=pr(T,t0,t0+.45);$("tp"+k).setAttribute("transform",`translate(0 ${L(-380,0,pp)})`);$("tp"+k).setAttribute("opacity",pp)}
+$("cl").setAttribute("opacity",ct);$("scr").setAttribute("opacity",pr(T,wt(3,4),wt(3,4)+.5));
+// stepper + loop
+for(let i=0;i<5;i++)$("n"+i).setAttribute("fill",i==s?"#fca311":i<s?"#fca31166":"none");
+$("lp").setAttribute("stroke-dashoffset",1-pr(T,wt(4,6),wt(4,6)+1));
+$("sl").value=T;$("tm").textContent=T.toFixed(1)+" s";
+}
+function loop(n){if(play){T+=(n-last)/1000;if(T>=TOT){T=TOT-.01;play=false;$("pp").textContent="Play"}}last=n;render();requestAnimationFrame(loop)}
+$("pp").onclick=()=>{if(!play&&T>=TOT-.02)T=0;play=!play;$("pp").textContent=play?"Pausa":"Play"};
+$("rs").onclick=()=>{T=0;play=true;$("pp").textContent="Pausa"};
+$("sl").oninput=e=>{T=+e.target.value};
+requestAnimationFrame(loop);
+</script></body></html>

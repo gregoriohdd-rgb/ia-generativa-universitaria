@@ -30,7 +30,8 @@
         { n: '06', title: 'Agentes de Código IA', desc: 'Antigravity, Claude Code, Codex, Cursor', href: 'agentes.html' },
         { n: '08', title: 'Códigos de Imagen IA', desc: '200+ atajos visuales y marco S-C-A-L-S', href: 'codigos-imagen.html' },
         { n: '09', title: 'Diagramas con IA', desc: 'Mermaid, PlantUML, Draw.io y H·T·E·F', href: 'diagramas.html' },
-        { n: '16', title: 'Tutorial de QwenWork', desc: 'Guía Windows, automatizaciones y 45 prompts', href: 'qwenwork.html' }
+        { n: '16', title: 'Tutorial de QwenWork', desc: 'Guía Windows, 182 prompts y 5 plantillas', href: 'qwenwork.html' },
+        { n: '17', title: 'Animaciones con Claude', desc: 'HTML/SVG 16:9, Design Thinking y 5 prompts', href: 'animaciones-claude.html' }
       ]
     },
     {

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Taller práctico: crea animaciones visuales 16:9 con Claude (claude.ai). Incluye el ejemplo Design Thinking en 35 segundos y 5 prompts de práctica.">
+<title>Animaciones visuales con Claude · ExploraIA</title>
+<style>
+:root{
+  --bg:#0b1220;--surface:#121c2e;--surface2:#182338;--line:rgba(252,163,17,.18);
+  --txt:#eef3fb;--muted:#9aadc4;--amber:#fca311;--amber-soft:rgba(252,163,17,.12);
+  --cyan:#4cc9f0;--green:#2bb673;--navy:#14213d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{
+  margin:0;background:
+    radial-gradient(ellipse 70% 35% at 90% 0%,rgba(252,163,17,.14),transparent 60%),
+    radial-gradient(ellipse 45% 30% at 0% 20%,rgba(76,201,240,.08),transparent 55%),
+    var(--bg);
+  color:var(--txt);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a{color:var(--amber);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:42px 0 28px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;
+  letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;
+  border:1px solid rgba(252,163,17,.35);background:var(--amber-soft);
+  border-radius:999px;padding:6px 12px;margin-bottom:14px;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);display:inline-block}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px;font-weight:820}
+h1 span{color:var(--amber)}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 16px;font-size:17px}
+.author{font-weight:800;font-size:13.5px;margin:0 0 14px}
+.author span{display:block;font-weight:500;color:var(--muted);margin-top:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.pills span{
+  font-size:12.5px;color:#d7e3f2;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;
+}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:11px 16px;
+  font-size:14px;font-weight:750;border:1px solid transparent;text-decoration:none;
+}
+.btn:hover{filter:brightness(1.06);text-decoration:none}
+.btn-primary{background:linear-gradient(110deg,#fca311,#ffc14d);color:#1a1200}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--txt)}
+.navstrip{display:flex;gap:8px;overflow-x:auto;padding:8px 0 18px;scrollbar-width:none}
+.navstrip::-webkit-scrollbar{display:none}
+.navstrip a{
+  white-space:nowrap;font-size:12.5px;font-weight:700;color:#c9d8ea;
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(18,28,46,.7);
+}
+.navstrip a:hover{color:#fff;border-color:rgba(252,163,17,.45);text-decoration:none}
+.section{padding:36px 0 10px;border-top:1px solid rgba(255,255,255,.06)}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,30px);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);max-width:70ch;margin:0 0 18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+@media(max-width:880px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:1px solid var(--line);border-radius:14px;padding:16px;
+}
+.step .n{
+  width:28px;height:28px;border-radius:8px;display:grid;place-items:center;
+  background:var(--amber);color:#1a1200;font-weight:850;font-size:13px;margin-bottom:10px;
+}
+.step strong{display:block;margin-bottom:4px}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}
+@media(max-width:700px){.rules{grid-template-columns:1fr}}
+.rule{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 15px;
+  font-size:14px;
+}
+.rule b{color:var(--amber)}
+.card{
+  background:linear-gradient(165deg,rgba(20,33,61,.95),rgba(12,20,36,.98));
+  border:1px solid var(--line);border-radius:18px;padding:20px;margin:18px 0;
+}
+.card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card-head h3{margin:0;font-size:20px}
+.badge{
+  font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  background:var(--amber-soft);color:#ffd27a;border:1px solid rgba(252,163,17,.35);
+  border-radius:999px;padding:4px 10px;
+}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px;font-size:12.5px;color:var(--muted)}
+.meta span{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:4px 9px}
+.prompt-box{
+  position:relative;background:#0a101b;border:1px solid rgba(252,163,17,.28);
+  border-left:4px solid var(--amber);border-radius:12px;padding:14px 16px;margin:12px 0;
+}
+.prompt-box .label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.prompt-text{white-space:pre-wrap;font-size:14.5px;line-height:1.55;color:#e7eef8;margin:0}
+.copy-btn{
+  position:absolute;top:10px;right:10px;font-size:12px;font-weight:700;
+  background:var(--surface);border:1px solid var(--line);color:var(--txt);
+  border-radius:8px;padding:5px 10px;
+}
+.copy-btn:hover{border-color:var(--amber);color:var(--amber)}
+.copy-btn.done{border-color:var(--green);color:var(--green)}
+.preview-wrap{
+  margin-top:16px;border:1px solid rgba(252,163,17,.3);border-radius:14px;overflow:hidden;
+  background:#14213d;
+}
+.preview-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:#0e1829;border-bottom:1px solid rgba(255,255,255,.08);
+  font-size:13px;font-weight:700;
+}
+.preview-bar a{color:#ffd27a}
+.preview-frame{
+  width:100%;aspect-ratio:16/9;border:0;display:block;background:#14213d;
+}
+.downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{
+  margin:14px 0;padding:12px 14px;border-radius:0 12px 12px 0;
+  border-left:4px solid var(--cyan);background:rgba(76,201,240,.08);color:#cfe8f4;font-size:14px;
+}
+.note.warn{border-left-color:var(--amber);background:var(--amber-soft);color:#f6e2b8}
+.practice-grid{display:grid;gap:16px;margin:18px 0 28px}
+.practice{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;
+}
+.practice-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.practice h3{margin:0;font-size:17px}
+.practice .tag{
+  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;
+  color:#9ff0ff;background:rgba(76,201,240,.1);border:1px solid rgba(76,201,240,.25);
+  border-radius:999px;padding:3px 9px;
+}
+.practice p.blurb{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+footer{
+  margin-top:40px;border-top:1px solid rgba(255,255,255,.08);
+  padding:26px 0 40px;color:var(--muted);font-size:13px;
+}
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);
+  background:#fff2d4;color:#3a2a00;padding:10px 16px;border-radius:10px;
+  font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  transition:transform .22s;z-index:50;
+}
+.toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+
+<main class="shell">
+  <header class="hero">
+    <div class="eyebrow"><i></i> Práctica 17 · Claude + animación 16:9</div>
+    <h1>Animaciones visuales con <span>Claude</span></h1>
+    <p class="author">ING. GREGORIO BAUTISTA OBLITAS<span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+    <p class="lead">Aprendé a pedirle a <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude</a> que diseñe y construya animaciones educativas en HTML/SVG (formato 16:9). Primero ves un ejemplo real sobre <strong>Design Thinking</strong> y después practicás con cinco prompts listos para copiar.</p>
+    <div class="pills">
+      <span>Formato 16:9</span>
+      <span>HTML + SVG interactivo</span>
+      <span>Máx. 4 palabras clave / escena</span>
+      <span>Sincronía subtítulo ↔ acción</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Abrir Claude ↗</a>
+      <a class="btn btn-ghost" href="#ejemplo-dt">Ver ejemplo Design Thinking</a>
+      <a class="btn btn-ghost" href="#practica">Ir a la práctica</a>
+    </div>
+  </header>
+
+  <nav class="navstrip" aria-label="Secciones de la práctica">
+    <a href="#metodo">Método</a>
+    <a href="#reglas">Reglas visuales</a>
+    <a href="#ejemplo-dt">Ejemplo Design Thinking</a>
+    <a href="#practica">Prompts de práctica</a>
+  </nav>
+
+  <section class="section" id="metodo">
+    <div class="kicker">Flujo de trabajo</div>
+    <h2>Cómo producir una animación con Claude</h2>
+    <p class="sub">No pedís “un video”. Pedís un <strong>storyboard con acciones</strong> y después un <strong>archivo HTML 16:9</strong> reproducible en el navegador.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><strong>Abrí Claude</strong><p>Entrá a <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">claude.ai</a> (cuenta gratuita o Pro).</p></div>
+      <div class="step"><div class="n">2</div><strong>Pegá el prompt</strong><p>Usá el ejemplo de Design Thinking o uno de la práctica. Completá tema, público y duración.</p></div>
+      <div class="step"><div class="n">3</div><strong>Pedí el HTML</strong><p>Cuando apruebes el guion, pedí: «Ahora construí la animación en un solo HTML 16:9 con Play/Pausa».</p></div>
+      <div class="step"><div class="n">4</div><strong>Guardá y abrí</strong><p>Copiá el código a un archivo <code>.html</code>, abrilo en el navegador y ajustá con Claude si hace falta.</p></div>
+    </div>
+    <div class="note">Tip de taller: primero pedí el <strong>guion por escenas</strong> (tabla con tiempo, subtítulo y acción). Recién después pedí el código. Así corregís ideas baratas antes de regenerar todo el SVG.</div>
+  </section>
+
+  <section class="section" id="reglas">
+    <div class="kicker">Criterios de calidad</div>
+    <h2>Reglas que Claude debe respetar</h2>
+    <p class="sub">Estas reglas están en el prompt maestro. Si Claude las ignora, respondé: «Rehacé la escena X cumpliendo la lista».</p>
+    <div class="rules">
+      <div class="rule"><b>1.</b> Una acción visual por bloque / escena.</div>
+      <div class="rule"><b>2.</b> Máximo cuatro palabras clave por escena (además del subtítulo).</div>
+      <div class="rule"><b>3.</b> Convertí ideas en acciones; dibujá analogías <em>literalmente</em>.</div>
+      <div class="rule"><b>4.</b> Mostrá magnitudes con escala (tamaño, cantidad, crecimiento).</div>
+      <div class="rule"><b>5.</b> Enfocá lo importante y atenuá el resto.</div>
+      <div class="rule"><b>6.</b> Conservá elementos entre escenas para ver la transformación.</div>
+      <div class="rule"><b>7.</b> Sincronizá cada acción clave con la palabra del subtítulo.</div>
+      <div class="rule"><b>8.</b> Dejá una imagen final clara y quieta al cerrar cada escena · canvas 16:9.</div>
+    </div>
+  </section>
+
+  <section class="section" id="ejemplo-dt">
+    <div class="kicker">Ejemplo resuelto</div>
+    <h2>Design Thinking en 35 segundos</h2>
+    <p class="sub">Primer prompt del taller + resultado visible. Claude generó un HTML/SVG interactivo con 5 escenas (Empatizar → Definir → Idear → Prototipar → Testear).</p>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <span class="badge">Prompt 1 · Maestro</span>
+          <h3>Metodología Design Thinking</h3>
+        </div>
+      </div>
+      <div class="meta">
+        <span>16:9</span>
+        <span>35 segundos</span>
+        <span>5 escenas</span>
+        <span>HTML + SVG</span>
+      </div>
+
+      <div class="prompt-box">
+        <div class="label">Copiar y pegar en Claude</div>
+        <button type="button" class="copy-btn" data-copy="p-dt">Copiar</button>
+        <pre class="prompt-text" id="p-dt">Propone una acción visual por bloque y después construí la animación. Usá como máximo cuatro palabras por escena, aparte de los subtítulos. Convertí las ideas en acciones y dibujá las analogías del guion literalmente. Mostrá las magnitudes con escala, enfocá lo importante y conservá elementos entre escenas para que se vea cómo se transforman. Sincronizá cada acción clave con la palabra correspondiente y dejá una imagen final clara en cada escena. La proporción 16:9 y quiero el video sobre trabajar la metodología Design Thinking.</pre>
+      </div>
+
+      <div class="note warn">Después del guion, pedile: «Ahora construí la animación completa en un solo archivo HTML 16:9, con subtítulos sincronizados, controles Play / Pausa / Reiniciar y barra de tiempo».</div>
+
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Resultado visible · Design Thinking en 35 s</span>
+          <span>
+            <a href="ejemplos/design-thinking-35s.html" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a>
+            ·
+            <a href="ejemplos/design-thinking-35s.html" download>Descargar .html</a>
+            ·
+            <a href="ejemplos/design-thinking-35s.md" download>Descargar .md</a>
+          </span>
+        </div>
+        <iframe class="preview-frame" title="Animación Design Thinking en 35 segundos" src="ejemplos/design-thinking-35s.html" loading="lazy"></iframe>
+      </div>
+
+      <div class="downloads">
+        <a class="btn btn-ghost" href="ejemplos/design-thinking-35s.html" target="_blank" rel="noopener">Ver animación</a>
+        <a class="btn btn-ghost" href="ejemplos/design-thinking-35s.md" download>Storyboard (.md)</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="section" id="practica">
+    <div class="kicker">Parte práctica</div>
+    <h2>Cinco prompts para aplicar el método</h2>
+    <p class="sub">Copiá uno, pegalo en Claude, revisá el guion y pedí el HTML 16:9. En el taller cada participante elige un tema distinto.</p>
+
+    <div class="practice-grid">
+
+      <article class="practice">
+        <div class="practice-top">
+          <h3>1 · Arquitectura MVC</h3>
+          <span class="tag">Programación · 30 s · 6 escenas</span>
+        </div>
+        <p class="blurb">Público: programadores junior. Analogía de restaurante. Una petición-sobre atraviesa Modelo, Vista y Controlador.</p>
+        <div class="prompt-box">
+          <div class="label">Prompt de práctica</div>
+          <button type="button" class="copy-btn" data-copy="p-mvc">Copiar</button>
+          <pre class="prompt-text" id="p-mvc">Actuá como un diseñador de animaciones técnicas. Creá una animación en 16:9 de 30 segundos y seis escenas sobre el patrón Modelo-Vista-Controlador, para programadores junior que vienen de escribir todo en un solo archivo. Al final tienen que entender qué hace cada capa y por dónde viaja una petición.
+
+Usá fondo oscuro, formas geométricas y un color de acento por capa, con una petición en forma de sobre que atraviesa todo el recorrido. Escribí el guion con una analogía de restaurante: el cliente, el mesero, la cocina y el almacén. Dibujala literalmente y relacioná cada parte con su capa. El sobre se transforma en pedido, luego en plato y al final en pantalla. Mostrá con escala cuánto trabajo hace cada capa, enfocá la capa que se explica y apagá las demás. Máximo cuatro palabras por escena, acciones sincronizadas con el subtítulo y una imagen final clara en cada escena.</pre>
+        </div>
+      </article>
+
+      <article class="practice">
+        <div class="practice-top">
+          <h3>2 · Ciclo del agua</h3>
+          <span class="tag">Ciencias · 28 s · 4 escenas</span>
+        </div>
+        <p class="blurb">Público: niños de 8 a 10 años. Una gota protagonista recorre evaporación, condensación, precipitación y retorno al mar.</p>
+        <div class="prompt-box">
+          <div class="label">Prompt de práctica</div>
+          <button type="button" class="copy-btn" data-copy="p-agua">Copiar</button>
+          <pre class="prompt-text" id="p-agua">Actuá como un ilustrador y animador de contenido infantil. Creá una animación en 16:9 de 28 segundos y cuatro escenas sobre el ciclo del agua, para niños de 8 a 10 años. Al final tienen que poder contar el recorrido de una gota desde el mar hasta volver al mar.
+
+El estilo es colorido y amable, con una gota protagonista que atraviesa todas las escenas con ojos y expresión. Dibujá cada fenómeno tal como es: el sol que calienta, la gota que sube, la nube que se llena hasta que pesa y la lluvia que cae. Mostrá la escala con una nube que va creciendo y gotas diminutas que se juntan. Máximo cuatro palabras por escena, cada movimiento sincronizado con la palabra que lo nombra y una imagen final clara y quieta en cada escena.</pre>
+        </div>
+      </article>
+
+      <article class="practice">
+        <div class="practice-top">
+          <h3>3 · Interés compuesto</h3>
+          <span class="tag">Finanzas · 30 s · 5 escenas</span>
+        </div>
+        <p class="blurb">Público: adultos sin formación financiera. Analogía semilla → árbol; comparar empezar temprano vs. tarde.</p>
+        <div class="prompt-box">
+          <div class="label">Prompt de práctica</div>
+          <button type="button" class="copy-btn" data-copy="p-interes">Copiar</button>
+          <pre class="prompt-text" id="p-interes">Actuá como un diseñador de infografías animadas para finanzas personales. Creá una animación en 16:9 de 30 segundos y cinco escenas que expliquen por qué el interés compuesto hace crecer el dinero cada vez más rápido. El público son adultos sin formación financiera, y al terminar tienen que entender por qué empezar temprano importa.
+
+Usá estilo limpio, fondo claro y verde como único acento, con una semilla que se vuelve árbol como analogía literal: cada año el árbol da frutos y esos frutos se plantan y dan nuevos árboles. Mostrá la magnitud con escala real, comparando dos personas, una que empieza temprano y otra tarde, con árboles de tamaños muy distintos. Enfocá a la persona que se explica y apagá la otra. Máximo cuatro palabras por escena, acciones sincronizadas con el subtítulo y una imagen final clara en cada escena.</pre>
+        </div>
+      </article>
+
+      <article class="practice">
+        <div class="practice-top">
+          <h3>4 · Base de datos relacional</h3>
+          <span class="tag">MySQL · 35 s · 5 escenas</span>
+        </div>
+        <p class="blurb">Público: estudiantes de desarrollo web. Clientes y pedidos unidos por clave foránea (carné + etiqueta).</p>
+        <div class="prompt-box">
+          <div class="label">Prompt de práctica</div>
+          <button type="button" class="copy-btn" data-copy="p-bd">Copiar</button>
+          <pre class="prompt-text" id="p-bd">Actuá como un diseñador de animaciones para educación en programación. Creá una animación en 16:9 de 35 segundos y cinco escenas sobre cómo se relacionan las tablas de una base de datos MySQL, usando el ejemplo de clientes y pedidos. Va dirigida a estudiantes de desarrollo web que ya conocen las tablas pero no las claves foráneas.
+
+Usá fondo oscuro, tablas dibujadas como hojas de cálculo y un color de acento para las relaciones. Dibujá la analogía literalmente: un cliente con su carné y cada pedido con una etiqueta que lleva ese número de carné, de modo que el vínculo se vea como un hilo. Mostrá la escala con un cliente y sus muchos pedidos, y enfocá la fila que se explica mientras el resto se atenúa. Las filas se mueven y se unen sin teletransportarse, de una escena a otra. Máximo cuatro palabras por escena, acciones sincronizadas con el subtítulo y una imagen final clara en cada escena.</pre>
+        </div>
+      </article>
+
+      <article class="practice">
+        <div class="practice-top">
+          <h3>5 · Reanimación cardiopulmonar (RCP)</h3>
+          <span class="tag">Salud · 30 s · 5 escenas</span>
+        </div>
+        <p class="blurb">Público: personas sin formación médica. Orden: verificar → llamar → comprimir, con ritmo visible.</p>
+        <div class="prompt-box">
+          <div class="label">Prompt de práctica</div>
+          <button type="button" class="copy-btn" data-copy="p-rcp">Copiar</button>
+          <pre class="prompt-text" id="p-rcp">Actuá como un diseñador de animaciones de salud y seguridad. Creá una animación en 16:9 de 30 segundos y cinco escenas con los pasos básicos de la RCP, para personas sin formación médica. Al final tienen que recordar el orden: verificar, llamar, comprimir.
+
+Usá estilo simple y de alto contraste, con fondo oscuro y rojo como único acento, y una silueta de persona que atraviesa todas las escenas. Dibujá los gestos de forma literal: las manos en el centro del pecho y el ritmo de las compresiones marcado por un latido visible. Mostrá la profundidad con una regla de escala. Enfocá las manos y apagá el resto. Máximo cuatro palabras por escena, cada acción sincronizada con la palabra del subtítulo y una imagen final clara y quieta en cada escena.</pre>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="note">Entrega sugerida del taller: 1) guion en tabla (escena · tiempo · subtítulo · acción), 2) archivo <code>.html</code> 16:9 con controles, 3) captura o enlace de la animación funcionando.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="shell">
+    <p><strong style="color:var(--txt)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+    <p>Práctica 17 · Animaciones visuales con Claude · Material didáctico. Claude es un producto de Anthropic; el acceso depende de cuenta y plan.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+  function copyText(text, btn) {
+    function done() {
+      if (btn) {
+        var old = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1400);
+      }
+      toast('Prompt copiado');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+  function fallback(text, cb) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch (e) { toast('Copiá el texto manualmente'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-copy');
+      var el = document.getElementById(id);
+      if (!el) return;
+      copyText(el.textContent.trim(), btn);
+    });
+  });
+})();
+</script>
+</body>
+</html>
