@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ejemplo &middot; Control Remoto (Remote Control) en QwenWork</title>
+<style>
+  :root{
+    --bg:#10141c;
+    --panel:#1a2030;
+    --panel-2:#222a3d;
+    --ink:#eef2f8;
+    --muted:#a4b0c4;
+    --line:#2e3850;
+    --accent:#38bdf8;
+    --accent-2:#34d399;
+    --ok:#34d399;
+    --warn:#fbbf24;
+    --code:#0b0f17;
+    --radius:14px;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:var(--panel);border-bottom:1px solid var(--line);padding:40px 24px 30px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  h1{font-size:2rem;margin:.35rem 0 .5rem}
+  .sub{color:var(--muted);font-size:1.02rem;margin:0}
+  .author{margin:.75rem 0 .35rem;font-weight:800;font-size:.92rem;letter-spacing:.01em}
+  .author span{display:inline;font-weight:500;color:var(--muted)}
+  main{padding:28px 0 60px}
+  section{margin:34px 0}
+  h2{font-size:1.35rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--accent);color:#06222f;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;flex:none}
+  h3{font-size:1.05rem;margin:18px 0 8px}
+  p{margin:.5rem 0}
+  .lead{font-size:1.05rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+  code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-family:"Consolas","Courier New",monospace;font-size:.9em;color:#bfe6ff}
+  ul,ol{margin:.4rem 0;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .say{background:var(--panel-2);border-left:4px solid var(--accent-2);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .say b{color:var(--accent-2)}
+  .pill{display:inline-block;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.82rem;color:var(--muted);margin:2px 4px 2px 0}
+  .tip{border-left:4px solid var(--warn);background:rgba(251,191,36,.08);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+  .tip b{color:var(--warn)}
+  .ok{border-left:4px solid var(--ok);background:rgba(52,211,153,.08);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+  .ok b{color:var(--ok)}
+  .device{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:16px 0}
+  @media(max-width:680px){.device{grid-template-columns:1fr;gap:8px}}
+  .dev{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+  .dev .ic{font-size:1.8rem}
+  .dev .lbl{font-weight:700;margin-top:6px}
+  .dev .cap{color:var(--muted);font-size:.85rem}
+  .link{color:var(--accent);font-weight:800;text-align:center;font-size:1.4rem}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#06222f;font-weight:800;display:flex;align-items:center;justify-content:center}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:22px 0}
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+<header>
+  <div class="wrap">
+    <div class="kicker">Práctica 19 · QwenWork</div>
+    <h1>Control Remoto (Remote Control)</h1>
+        <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+    <p class="sub">C&oacute;mo manejar a QwenWork de tu PC desde otro dispositivo, como si tuvieras la computadora enfrente. Complemento del <a href="qwenwork.html">Tutorial de QwenWork</a> y de las <a href="tutorial-scheduled-tasks.html">tareas programadas</a>.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="card" style="margin-bottom:10px"><b>Relacionadas:</b> <a href="qwenwork.html">Tutorial QwenWork (P16)</a> · <a href="tutorial-scheduled-tasks.html">Tareas Programadas (P18)</a></div>
+    <div class="card">
+      <b>Qu&eacute; vas a ver ac&aacute;:</b>
+      <span class="pill">Qu&eacute; es</span>
+      <span class="pill">C&oacute;mo funciona</span>
+      <span class="pill">Activarlo</span>
+      <span class="pill">Ejemplo paso a paso</span>
+      <span class="pill">Casos de uso</span>
+      <span class="pill">Seguridad</span>
+    </div>
+
+    <section>
+      <h2><span class="n">1</span> &iquest;Qu&eacute; es el control remoto?</h2>
+      <p class="lead">Es la posibilidad de <b>seguir usando a QwenWork desde tu celular (u otro dispositivo) mientras la tarea se ejecuta en tu computadora</b>. Mand&aacute;s &oacute;rdenes desde donde est&eacute;s y tu PC trabaja; no hace falta que est&eacute;s sentado delante de ella.</p>
+      <div class="device">
+        <div class="dev">
+          <div class="ic">&#128241;</div>
+          <div class="lbl">Tu celular</div>
+          <div class="cap">Vos escrib&iacute;s &aquo;hac&eacute; X&laquo;</div>
+        </div>
+        <div class="link">&#8646;</div>
+        <div class="dev">
+          <div class="ic">&#128421;&#65039;</div>
+          <div class="lbl">Tu PC (QwenWork)</div>
+          <div class="cap">Ejecuta la tarea y te muestra el resultado</div>
+        </div>
+      </div>
+      <p>La diferencia con una <b>tarea programada</b> es simple: la programada corre sola por horario; el control remoto la dispar&aacute;s <b>vos, cuando quer&eacute;s</b>, desde afuera.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span> C&oacute;mo funciona</h2>
+      <p>Cuando habilit&aacute;s el acceso remoto, tu computadora queda &laquo;conectada&raquo; a tu cuenta de QwenWork. Desde el otro dispositivo pod&eacute;s:</p>
+      <ul>
+        <li><b>Enviar tareas</b> que se ejecutan en tu PC (con acceso a tus archivos locales).</li>
+        <li><b>Ver el avance</b> de lo que est&aacute; haciendo y recibir el resultado.</li>
+        <li><b>Continuar una conversaci&oacute;n</b> que empezaste en la compu, desde el celular.</li>
+        <li><b>Aprobar o rechazar</b> acciones que la tarea te pida confirmar.</li>
+      </ul>
+      <div class="tip"><b>Requisito clave:</b> la PC tiene que estar <b>encendida y con QwenWork abierto</b>. El control remoto &laquo;manda &oacute;rdenes&raquo; a la m&aacute;quina; si est&aacute; apagada, no hay d&oacute;nde ejecutar. (Para tareas que no dependen de tu PC, existe la ejecuci&oacute;n en la nube.)</div>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span> Activarlo</h2>
+      <ol class="steps">
+        <li>En tu PC, abr&iacute; <b>QwenWork</b> y entr&aacute; a <b>Configuraci&oacute;n</b>.</li>
+        <li>Busc&aacute; la opci&oacute;n de <b>acceso desde el celular / control remoto</b> (&laquo;allow phone access to this computer&raquo;) y <b>activala</b>.</li>
+        <li>Ingres&aacute; a tu <b>misma cuenta</b> desde el otro dispositivo (app de QwenWork).</li>
+        <li>Seleccion&aacute; esta computadora como <b>destino de ejecuci&oacute;n</b> cuando crees una tarea o automatizaci&oacute;n.</li>
+      </ol>
+      <div class="ok"><b>Listo:</b> desde ahora, lo que pidas desde el celular corre en tu PC. Ver&aacute;s cada tarea aparecer en el historial de QwenWork.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span> Ejemplo paso a paso</h2>
+      <p>Situaci&oacute;n: est&aacute;s en la calle y necesit&aacute;s un archivo que est&aacute; en tu PC.</p>
+      <ol class="steps">
+        <li>Desde el celular abr&iacute;s QwenWork y eleg&iacute;s tu computadora como destino.</li>
+        <li>Escrib&iacute;s la orden:
+          <div class="say">&laquo;En <code>K:\QwenWork\Documentos</code> busc&aacute; el &uacute;ltimo informe del mes, sacame un resumen de 5 puntos y guardalo como Word.&raquo;</div>
+        </li>
+        <li>Tu PC ejecuta la tarea: lee la carpeta, arma el resumen y guarda el archivo.</li>
+        <li>Te llega el resultado al celular y ves el archivo creado en tu carpeta.</li>
+        <li>Si la tarea necesita un permiso (por ejemplo, tocar una carpeta nueva), te lo pide y <b>lo aprob&aacute;s desde el celular</b>.</li>
+      </ol>
+      <h3>Otros pedidos que pod&eacute;s lanzar en remoto</h3>
+      <ul>
+        <li>&laquo;Orden&aacute; las descargas de la PC por tipo y borr&aacute; los duplicados.&raquo;</li>
+        <li>&laquo;Convert&iacute; el PDF de <code>K:\QwenWork\Documentos</code> en un Word editable.&raquo;</li>
+        <li>&laquo;Cheque&eacute; si termin&oacute; la tarea de anoche y pasame el resultado.&raquo;</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span> Casos de uso t&iacute;picos</h2>
+      <div class="card">
+        <p><span class="pill">Fuera de casa</span> Lanzar trabajos que necesitan tus archivos locales sin volver a la PC.</p>
+        <p><span class="pill">Automatizaciones en tu compu</span> Que un evento dispare una tarea que corre <b>en tu escritorio</b> (no en la nube) para que acceda a tus carpetas.</p>
+        <p><span class="pill">Seguimiento</span> Mirar c&oacute;mo avanza una tarea larga y responderle desde el tel&eacute;fono.</p>
+        <p><span class="pill">Aprobaciones r&aacute;pidas</span> Confirmar permisos o decisiones sin estar frente a la pantalla.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span> Seguridad y buenas pr&aacute;cticas</h2>
+      <ul>
+        <li><b>Activ&aacute; el acceso solo si lo necesit&aacute;s</b> y desactivalo cuando termines una racha de uso remoto.</li>
+        <li><b>Misma cuenta siempre:</b> el control remoto une tus dispositivos a trav&eacute;s de tu usuario; no compartas tu sesi&oacute;n.</li>
+        <li><b>Revis&aacute; los permisos:</b> le&eacute; qu&eacute; approve cada tarea antes de confirmar, sobre todo si toca carpetas importantes.</li>
+        <li><b>PC encendida:</b> para tareas locales, dej&aacute; la computadora despierta; si no, eleg&iacute; ejecuci&oacute;n en la nube.</li>
+        <li><b>Delimit&aacute; las rutas:</b> ped&iacute; trabajos sobre carpetas concretas (ej. <code>K:\QwenWork</code>) en vez de &laquo;toda la PC&raquo;.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="card">
+        <h3>&#128161; Para recordar</h3>
+        <p>
+          <span class="pill">Activ&aacute; el acceso en Configuraci&oacute;n</span>
+          <span class="pill">Entr&aacute; con tu misma cuenta</span>
+          <span class="pill">Eleg&iacute; tu PC como destino</span>
+          <span class="pill">PC encendida + QwenWork abierto</span>
+          <span class="pill">Aprob&aacute; permisos desde el celu</span>
+        </p>
+        <p>As&iacute; tu computadora trabaja para vos aunque no est&eacute;s delante.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+    <div class="wrap">
+    <p><strong style="color:var(--ink)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+    <p>Práctica 19 · Control Remoto (Remote Control) en QwenWork · Material didáctico del curso. Relacionado: <a href="qwenwork.html">Tutorial QwenWork</a> · <a href="tutorial-scheduled-tasks.html"> Tareas Programadas</a></p>
+  </div>
+</footer>
+</body>
+</html>

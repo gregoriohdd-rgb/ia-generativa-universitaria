@@ -31,7 +31,9 @@
         { n: '08', title: 'Códigos de Imagen IA', desc: '200+ atajos visuales y marco S-C-A-L-S', href: 'codigos-imagen.html' },
         { n: '09', title: 'Diagramas con IA', desc: 'Mermaid, PlantUML, Draw.io y H·T·E·F', href: 'diagramas.html' },
         { n: '16', title: 'Tutorial de QwenWork', desc: 'Guía Windows, 182 prompts y 5 plantillas', href: 'qwenwork.html' },
-        { n: '17', title: 'Animaciones con Claude', desc: 'HTML/SVG 16:9, Design Thinking y 5 prompts', href: 'animaciones-claude.html' }
+        { n: '17', title: 'Animaciones con Claude', desc: 'HTML/SVG 16:9, Design Thinking y 5 prompts', href: 'animaciones-claude.html' },
+        { n: '18', title: 'Tareas Programadas', desc: 'Automatizar trabajos por horario en QwenWork', href: 'tutorial-scheduled-tasks.html' },
+        { n: '19', title: 'Control Remoto', desc: 'Usar QwenWork del PC desde el celular', href: 'ejemplo-remote-control.html' }
       ]
     },
     {

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tutorial &middot; Tareas Programadas en QwenWork</title>
+<style>
+  :root{
+    --bg:#0f1720;
+    --panel:#17222e;
+    --panel-2:#1d2b3a;
+    --ink:#e8eef4;
+    --muted:#9fb0c0;
+    --line:#2a3a4b;
+    --accent:#38bdf8;
+    --accent-2:#34d399;
+    --warn:#fbbf24;
+    --code:#0b1219;
+    --radius:14px;
+    --maxw:880px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  header{
+    background:linear-gradient(0deg,var(--panel),var(--panel));
+    border-bottom:1px solid var(--line);
+    padding:40px 24px 30px;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  h1{font-size:2rem;margin:.35rem 0 .5rem}
+  .sub{color:var(--muted);font-size:1.02rem;margin:0}
+  .author{margin:.75rem 0 .35rem;font-weight:800;font-size:.92rem;letter-spacing:.01em}
+  .author span{display:inline;font-weight:500;color:var(--muted)}
+  main{padding:28px 0 60px}
+  section{margin:34px 0}
+  h2{font-size:1.35rem;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+  h2 .n{background:var(--accent);color:#06222f;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;font-weight:800;flex:none}
+  h3{font-size:1.05rem;margin:18px 0 8px;color:var(--ink)}
+  p{margin:.5rem 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:14px 0}
+  .lead{font-size:1.05rem;color:var(--ink)}
+  code{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-family:"Consolas","Courier New",monospace;font-size:.9em;color:#bfe6ff}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:none;padding:0;color:#d7e8f5;white-space:pre}
+  ul,ol{margin:.4rem 0;padding-left:1.4rem}
+  li{margin:.35rem 0}
+  .say{background:var(--panel-2);border-left:4px solid var(--accent-2);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+  .say b{color:var(--accent-2)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+  th{background:var(--panel-2);color:var(--ink)}
+  td code{font-size:.85em}
+  .pill{display:inline-block;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:.82rem;color:var(--muted);margin:2px 4px 2px 0}
+  .tip{border-left:4px solid var(--warn);background:rgba(251,191,36,.08);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+  .tip b{color:var(--warn)}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+  .step{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem}
+  .arrow{color:var(--accent);font-weight:800}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;padding:22px 0}
+  a{color:var(--accent)}
+  .toc a{color:var(--muted);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+<header>
+  <div class="wrap">
+    <div class="kicker">Práctica 18 · QwenWork</div>
+    <h1>Tareas Programadas en QwenWork</h1>
+        <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+    <p class="sub">Aprend&eacute; a que QwenWork haga cosas solo, en el momento y cada vez que vos quieras. Complemento del <a href="qwenwork.html">Tutorial de QwenWork</a>.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="card" style="margin-bottom:10px"><b>Relacionadas:</b> <a href="qwenwork.html">Tutorial QwenWork (P16)</a> · <a href="ejemplo-remote-control.html">Control Remoto (P19)</a></div>
+    <div class="card toc">
+      <b>En esta gu&iacute;a:</b>
+      <a href="#que">Qu&eacute; es</a> &nbsp;&middot;&nbsp;
+      <a href="#crear">C&oacute;mo crear una</a> &nbsp;&middot;&nbsp;
+      <a href="#tipos">Tipos de horario</a> &nbsp;&middot;&nbsp;
+      <a href="#piezas">Las 3 piezas</a> &nbsp;&middot;&nbsp;
+      <a href="#ejemplos">Ejemplos listos</a> &nbsp;&middot;&nbsp;
+      <a href="#gestionar">Gestionar</a> &nbsp;&middot;&nbsp;
+      <a href="#buenas">Buenas pr&aacute;cticas</a>
+    </div>
+
+    <section id="que">
+      <h2><span class="n">1</span> &iquest;Qu&eacute; es una tarea programada?</h2>
+      <p class="lead">Es una instrucci&oacute;n que le das <b>una sola vez</b> y QwenWork ejecuta <b>autom&aacute;ticamente</b> seg&uacute;n un horario: a una fecha puntual, cada cierto tiempo, o d&iacute;a/semana espec&iacute;fico.</p>
+      <p>Pensala como un recordatorio inteligente: no solo te avisa, sino que <b>trabaja</b> (genera un archivo, analiza datos, arma un informe) y te deja el resultado listo.</p>
+      <div class="flow">
+        <span class="step">Vos defin&iacute;s qu&eacute; + cu&aacute;ndo</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">QwenWork se despierta solo</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Ejecuta la tarea</span>
+        <span class="arrow">&rarr;</span>
+        <span class="step">Guarda / entrega el resultado</span>
+      </div>
+    </section>
+
+    <section id="crear">
+      <h2><span class="n">2</span> C&oacute;mo crear una (lo m&aacute;s simple)</h2>
+      <p>No hay que llenar formularios: <b>se lo ped&iacute;s en lenguaje natural</b> y QwenWork arma la programaci&oacute;n por vos. La clave es decir tres cosas: <b>qu&eacute;</b>, <b>cu&aacute;ndo</b> y <b>d&oacute;nde</b> lo quer&eacute;s.</p>
+      <div class="say"><b>Ped&iacute; as&iacute;:</b> &laquo;Todos los d&iacute;as a las 9 de la ma&ntilde;ana, gener&aacute; un resumen de los archivos de <code>K:\QwenWork\Documentos</code> y guardalo como Word en esa misma carpeta.&raquo;</div>
+      <p>QwenWork confirma la tarea creada y te dice <b>cu&aacute;ndo es la pr&oacute;xima ejecuci&oacute;n</b>. No hace falta que la pruebes ah&iacute; mismo.</p>
+    </section>
+
+    <section id="tipos">
+      <h2><span class="n">3</span> Tipos de horario</h2>
+      <p>Pod&eacute;s pedirlo de tres maneras. Decilo con tus palabras y QwenWork elige la forma correcta:</p>
+      <table>
+        <tr><th>Forma</th><th>Para qu&eacute; sirve</th><th>Ejemplo de pedido</th></tr>
+        <tr><td><b>Una vez</b></td><td>Un momento puntual, no se repite</td><td>&laquo;Ma&ntilde;ana a las 15 recordame revisar el informe&raquo;</td></tr>
+        <tr><td><b>Cada X tiempo</b></td><td>Intervalo continuo (m&iacute;nimo 1 minuto)</td><td>&laquo;Cada 30 minutos revis&aacute; la carpeta de descargas&raquo;</td></tr>
+        <tr><td><b>Calendario</b></td><td>D&iacute;a/hora fijos (diario, semanal, mensual)</td><td>&laquo;Cada viernes a las 18 arm&aacute; el reporte semanal&raquo;</td></tr>
+      </table>
+      <div class="tip"><b>Ojo con la zona horaria:</b> si la tarea depende de tu hora local (ej. &laquo;a las 9&raquo;), aclar&aacute; &laquo;hora de Argentina&raquo; para que no se desfas&eacute;.</div>
+    </section>
+
+    <section id="piezas">
+      <h2><span class="n">4</span> Las 3 piezas de toda tarea</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>&#127919; QU&Eacute; (la instrucci&oacute;n)</h3>
+          <p>La tarea que debe ejecutar. Es un mensaje para el agente: escribilo claro y completo, porque <b>corre sin tu conversaci&oacute;n delante</b>.</p>
+        </div>
+        <div class="card">
+          <h3>&#128337; CU&Aacute;NDO (el horario)</h3>
+          <p>Una vez, cada intervalo, o d&iacute;a/hora fijo. Defin&iacute; tambi&eacute;n si arranca <b>activa</b> o <b>pausada</b>.</p>
+        </div>
+        <div class="card">
+          <h3>&#128230; D&Oacute;NDE (la entrega)</h3>
+          <p>Ad&oacute;nde va el resultado. Como no ten&eacute;s DingTalk ni email conectados, lo natural es <b>guardar un archivo</b> en una carpeta tuya (ej. <code>K:\QwenWork</code>) o dejarlo en el historial de tareas.</p>
+        </div>
+        <div class="card">
+          <h3>&#9881;&#65039; Extra: modelo y pol&iacute;tica</h3>
+          <p>Por defecto hereda el modelo actual. Si la maquina estaba apagada a la hora pautada, se define qu&eacute; hacer (saltar, correr la &uacute;ltima, etc.).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ejemplos">
+      <h2><span class="n">5</span> Ejemplos listos para copiar</h2>
+
+      <h3>Reporte diario de una carpeta</h3>
+      <div class="say">Todos los d&iacute;as a las 9 (hora de Argentina), list&aacute; los archivos nuevos de <code>K:\QwenWork\Documentos</code> y gener&aacute; un Word &laquo;Resumen diario&raquo; en la misma carpeta.</div>
+
+      <h3>Orden semanal de im&aacute;genes</h3>
+      <div class="say">Cada viernes a las 18, organiz&aacute; los archivos de <code>K:\QwenWork\Imagenes</code> por mes y dejame un Excel con el listado.</div>
+
+      <h3>Recordatorio &uacute;nico</h3>
+      <div class="say">Ma&ntilde;ana a las 15 avisame que revise el informe de ventas.</div>
+
+      <h3>Proceso peri&oacute;dico de datos</h3>
+      <div class="say">El d&iacute;a 1 de cada mes, proces&aacute; el CSV de gastos de <code>K:\QwenWork\Documentos</code> y devolv&eacute; un Excel con totales y un gr&aacute;fico.</div>
+
+      <h3>Plantilla recurrente</h3>
+      <div class="say">Cada lunes a las 8, cre&aacute; una plantilla de acta de reuni&oacute;n en Word dentro de <code>K:\QwenWork\Documentos</code>.</div>
+    </section>
+
+    <section id="gestionar">
+      <h2><span class="n">6</span> Gestionar tus tareas</h2>
+      <p>Una vez creadas, pod&eacute;s pedirme (o pedirle a QwenWork) cualquier acci&oacute;n:</p>
+      <ul>
+        <li><b>Listar</b> &rarr; &laquo;mostrame todas mis tareas programadas&raquo;</li>
+        <li><b>Ejecutar ya</b> &rarr; &laquo;corr&eacute; ahora la tarea del reporte diario&raquo;</li>
+        <li><b>Pausar / reactivar</b> &rarr; &laquo;desactiv&aacute; la tarea semanal hasta nuevo aviso&raquo;</li>
+        <li><b>Editar</b> &rarr; &laquo;cambi&aacute; el horario del reporte a las 10&raquo;</li>
+        <li><b>Borrar</b> &rarr; &laquo;eliminá el recordatorio de ma&ntilde;ana&raquo;</li>
+      </ul>
+      <div class="tip"><b>Para verlas en la app:</b> entr&aacute; a la secci&oacute;n de <b>Tareas programadas</b> (Scheduled Tasks) desde el men&uacute; de QwenWork; ah&iacute; est&aacute;n todas con su pr&oacute;ximo horario y estado.</div>
+    </section>
+
+    <section id="buenas">
+      <h2><span class="n">7</span> Buenas pr&aacute;cticas</h2>
+      <ol>
+        <li><b>S&eacute; espec&iacute;fico con el QU&Eacute;:</b> la tarea corre sin tu chat delante, as&iacute; que inclu&iacute; rutas, nombres de archivo y qu&eacute; formato quer&eacute;s.</li>
+        <li><b>Defin&iacute; d&oacute;nde entregar:</b> una carpeta concreta evita que el resultado &laquo;se pierda&raquo;.</li>
+        <li><b>Una tarea por patr&oacute;n:</b> si es lo mismo repetido, cre&aacute; <b>una</b> tarea recurrente en vez de varias de una sola vez.</li>
+        <li><b>Prob&aacute; antes de confiar:</b> us&aacute; &laquo;ejecutar ahora&raquo; una vez para validar el resultado y reci&eacute;n dejala corriendo sola.</li>
+        <li><b>Record&aacute; el estado:</b> pausada = guardada pero no se ejecuta; activa = corre seg&uacute;n el horario.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="card">
+        <h3>&#128161; Resumen r&aacute;pido</h3>
+        <p>
+          <span class="pill">Dec&iacute; QU&Eacute;</span>
+          <span class="pill">Dec&iacute; CU&Aacute;NDO</span>
+          <span class="pill">Dec&iacute; D&Oacute;NDE</span>
+          <span class="pill">Confirm&aacute; la pr&oacute;xima ejecuci&oacute;n</span>
+          <span class="pill">Gestion&aacute; cuando quieras</span>
+        </p>
+        <p>Con eso, QwenWork trabaja solo mientras vos hac&eacute;s otra cosa.</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+    <div class="wrap">
+    <p><strong style="color:var(--ink)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+    <p>Práctica 18 · Tareas Programadas en QwenWork · Material didáctico del curso. Relacionado: <a href="qwenwork.html">Tutorial QwenWork</a> · <a href="ejemplo-remote-control.html"> Control Remoto</a></p>
+  </div>
+</footer>
+</body>
+</html>
