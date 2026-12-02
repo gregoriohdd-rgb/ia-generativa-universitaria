@@ -42,7 +42,8 @@
       items: [
         { n: '13', title: 'Sesión 4: Datos con IA', desc: 'Excel local, Gemini, Colab y jamovi', href: 'sesion4-analisis.html' },
         { n: '14', title: 'Google Colab con IA', desc: 'Python, pandas, KPIs y proyecciones', href: 'colab-datos.html' },
-        { n: '15', title: 'Posit Cloud (RStudio)', desc: 'Scripts en R, gráficos y forecast', href: 'posit-cloud.html' }
+        { n: '15', title: 'Posit Cloud (RStudio)', desc: 'Scripts en R, gráficos y forecast', href: 'posit-cloud.html' },
+        { n: '20', title: 'Google Sheets + Gemini', desc: 'Clasificar solicitudes y borradores con Apps Script', href: 'gemini-sheets.html' }
       ]
     }
   ];

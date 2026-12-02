@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 20 · Google Sheets + Gemini (automatización administrativa)</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --border: #e5e7eb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 48px 20px 56px;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      max-width: 780px;
+      margin: 0 auto 12px;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.92;
+    }
+    header .author {
+      margin: 18px auto 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      opacity: 1;
+      max-width: 650px;
+    }
+    header .author span {
+      display: block;
+      margin-top: 4px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 880px;
+      margin: -28px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Barra de progreso */
+    .progress-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Tarjetas de cada fase */
+    .step-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.25s ease;
+    }
+
+    .step-card.completed {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.completed .step-number {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .step-title-group h2 {
+      font-size: 1.3rem;
+      color: var(--text);
+    }
+
+    .step-title-group small {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    /* Checkbox de completado */
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .check-label:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .step-card.completed .check-label {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    /* Lista de pasos internos */
+    ol.instructions {
+      padding-left: 22px;
+      margin-bottom: 18px;
+    }
+
+    ol.instructions li {
+      margin-bottom: 12px;
+    }
+
+    .ui-btn {
+      display: inline-block;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .link-btn {
+      display: inline-block;
+      margin-top: 4px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Cajas de aviso */
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      margin-top: 14px;
+    }
+
+    .callout.info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      color: #1e3a8a;
+    }
+
+    .callout.warning {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      color: #92400e;
+    }
+
+    .callout.success {
+      background: var(--success-soft);
+      border-left: 4px solid var(--success);
+      color: #166534;
+    }
+
+    /* Simulación de tabla Google Sheets */
+    .sheet-preview {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      display: block;
+    }
+
+    .sheet-preview table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    .sheet-preview th,
+    .sheet-preview td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    .sheet-preview thead th {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .sheet-preview .row-num {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      width: 36px;
+    }
+
+    .sheet-preview .header-row td:not(.row-num) {
+      background: #e0f2fe;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .sheet-preview .ai-cell {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Bloque de código */
+    .code-wrapper {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+      border: 1px solid #1e293b;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 10px 16px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+    }
+
+    pre {
+      padding: 18px;
+      overflow-x: auto;
+      color: var(--code-text);
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+    }
+
+    /* Preguntas frecuentes (Acordeón) */
+    .faq-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .faq-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: #374151;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+
+  <header>
+    <div class="badge">Práctica 20 · Desarrollo Global · Google Sheets + Gemini</div>
+    <h1>Automatización Administrativa con Google Sheets + IA (Gemini)</h1>
+    <p>Aprende paso a paso a crear una hoja inteligente que clasifica solicitudes por urgencia y redacta borradores de respuesta automáticamente, sin pagar nada.</p>
+    <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+  </header>
+
+  <main class="container">
+
+    <!-- Barra de progreso -->
+    <section class="progress-card" aria-label="Progreso del tutorial">
+      <div class="progress-header">
+        <span>Tu progreso en el tutorial</span>
+        <span id="progress-text">0 de 4 pasos completados</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- PASO 1 -->
+    <article class="step-card" data-step="1">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">1</div>
+          <div>
+            <h2>Consigue tu clave gratuita de IA</h2>
+            <small>En Google AI Studio (no requiere tarjeta de crédito)</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>
+          Abre Google AI Studio e inicia sesión con tu cuenta de Google:<br />
+          <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="link-btn">Abrir Google AI Studio ↗</a>
+        </li>
+        <li>Si entras a la pantalla de <strong>Proyectos</strong> y está vacía, haz clic arriba a la derecha en el botón <span class="ui-btn">+ Crear un proyecto nuevo</span>.</li>
+        <li>Ponle un nombre sencillo (por ejemplo: <code>Automatizacion</code>) y confirma.</li>
+        <li>En el menú lateral izquierdo, haz clic en <span class="ui-btn">🔑 Claves de API</span> (justo encima de "Proyectos").</li>
+        <li>Haz clic en el botón <span class="ui-btn">Crear clave de API</span> y selecciona el proyecto que acabas de crear.</li>
+        <li>Se generará un texto largo que empieza con <code>AIza...</code>. Haz clic en <span class="ui-btn">Copiar</span> y guárdalo momentáneamente (lo pegarás en el Paso 3).</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>Importante:</strong> Tu clave de API es como una contraseña. No la compartas públicamente ni la subas a internet.
+      </div>
+    </article>
+
+    <!-- PASO 2 -->
+    <article class="step-card" data-step="2">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">2</div>
+          <div>
+            <h2>Prepara tu hoja de Google Sheets</h2>
+            <small>Donde escribirás las solicitudes y la IA llenará las respuestas</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>
+          Crea una hoja de cálculo nueva en Google Sheets:<br />
+          <a href="https://sheets.new" target="_blank" rel="noopener noreferrer" class="link-btn">Crear Google Sheet nuevo ↗</a>
+        </li>
+        <li>Ponle un nombre arriba a la izquierda, por ejemplo: <strong>Control Administrativo IA</strong>.</li>
+        <li>Escribe exactamente estos títulos en la <strong>Fila 1</strong> y un par de ejemplos en la Columna A (deja las columnas B y C vacías, porque la IA las llenará):</li>
+      </ol>
+
+      <div class="sheet-preview">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>A</th>
+              <th>B</th>
+              <th>C</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="header-row">
+              <td class="row-num">1</td>
+              <td>Solicitud</td>
+              <td>Urgencia</td>
+              <td>Borrador de respuesta</td>
+            </tr>
+            <tr>
+              <td class="row-num">2</td>
+              <td>Necesito mi constancia de estudios urgente para mañana a las 8am.</td>
+              <td class="ai-cell">(Dejar vacío)</td>
+              <td class="ai-cell">(Dejar vacío)</td>
+            </tr>
+            <tr>
+              <td class="row-num">3</td>
+              <td>Hola, ¿me podrían indicar cuál es el horario de atención en mesa de partes?</td>
+              <td class="ai-cell">(Dejar vacío)</td>
+              <td class="ai-cell">(Dejar vacío)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- PASO 3 -->
+    <article class="step-card" data-step="3">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">3</div>
+          <div>
+            <h2>Pega el código en Google Apps Script</h2>
+            <small>El motor gratuito dentro de Google Sheets que conecta con la IA</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>Dentro de tu hoja de Google Sheets, ve al menú superior y haz clic en <span class="ui-btn">Extensiones</span> → <span class="ui-btn">Apps Script</span>.</li>
+        <li>Se abrirá una nueva pestaña con un editor de código. Selecciona todo el texto que aparece por defecto (<code>function myFunction()...</code>) y <strong>bórralo</strong>.</li>
+        <li>Haz clic en el botón <strong>Copiar código</strong> de abajo y pégalo en el editor vacío.</li>
+        <li>En la línea 3, reemplaza <code>TU_CLAVE_API_AQUI</code> por la clave que copiaste en el Paso 1 (manteniendo las comillas).</li>
+        <li>Haz clic en el ícono de guardar <span class="ui-btn">💾 Guardar proyecto</span> (o presiona <code>Ctrl + S</code>).</li>
+      </ol>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Código.gs (Google Apps Script)</span>
+          <button class="copy-btn" id="copy-code-btn" type="button">Copiar código</button>
+        </div>
+        <pre><code id="script-code">function procesarSolicitudesConIA() {
+  // 1. Pega aquí tu clave gratuita de Google AI Studio (mantén las comillas)
+  const API_KEY = "TU_CLAVE_API_AQUI"; 
+  const URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`;
+
+  const hoja = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const datos = hoja.getDataRange().getValues();
+
+  // Recorre las filas empezando desde la fila 2 (índice 1)
+  for (let i = 1; i &lt; datos.length; i++) {
+    const solicitud = datos[i][0];      // Columna A
+    const urgenciaActual = datos[i][1]; // Columna B
+
+    // Solo procesa si hay una solicitud y aún no ha sido respondida
+    if (solicitud !== "" &amp;&amp; urgenciaActual === "") {
+      
+      const prompt = `Actúa como un asistente administrativo eficiente y cordial.
+      Analiza esta solicitud: "${solicitud}".
+      Devuelve estrictamente un objeto JSON con dos campos:
+      - "urgencia": clasifica en "Alta", "Media" o "Baja".
+      - "respuesta": redacta un borrador breve y profesional de respuesta.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      };
+
+      const opciones = {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify(payload),
+        muteHttpExceptions: true
+      };
+
+      try {
+        const respuesta = UrlFetchApp.fetch(URL, opciones);
+        const json = JSON.parse(respuesta.getContentText());
+        const textoIA = json.candidates[0].content.parts[0].text;
+        const resultado = JSON.parse(textoIA);
+
+        // Escribe los resultados en la Columna B (2) y Columna C (3)
+        hoja.getRange(i + 1, 2).setValue(resultado.urgencia);
+        hoja.getRange(i + 1, 3).setValue(resultado.respuesta);
+        
+      } catch (error) {
+        hoja.getRange(i + 1, 2).setValue("Error");
+        Logger.log("Error en fila " + (i + 1) + ": " + error);
+      }
+    }
+  }
+}</code></pre>
+      </div>
+    </article>
+
+    <!-- PASO 4 -->
+    <article class="step-card" data-step="4">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">4</div>
+          <div>
+            <h2>Ejecútalo y haz que funcione en piloto automático</h2>
+            <small>Aceptar permisos la primera vez y programar la ejecución automática</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>En la barra superior del editor de Apps Script, haz clic en <span class="ui-btn">▶ Ejecutar</span>.</li>
+        <li><strong>La primera vez te pedirá permisos:</strong> haz clic en <span class="ui-btn">Revisar permisos</span> y elige tu cuenta de Google.</li>
+        <li>Si aparece una pantalla que dice <em>"Google no ha verificado esta aplicación"</em>, no te preocupes (es porque el código lo creaste tú). Haz clic en <span class="ui-btn">Configuración avanzada</span> → <span class="ui-btn">Ir a Proyecto sin título (no seguro)</span> → <span class="ui-btn">Permitir</span>.</li>
+        <li>Espera unos segundos y vuelve a tu hoja de Google Sheets: verás las columnas <strong>Urgencia</strong> y <strong>Borrador de respuesta</strong> llenas automáticamente.</li>
+        <li><strong>Para que trabaje solo sin que tengas que apretar nada:</strong> en el menú izquierdo de Apps Script, haz clic en <span class="ui-btn">⏰ Activadores</span> → <span class="ui-btn">+ Añadir activador</span> (abajo a la derecha).</li>
+        <li>Configura: Función <code>procesarSolicitudesConIA</code>, Fuente del evento <strong>Según tiempo</strong>, y elige cada cuánto quieres que revise nuevas filas (por ejemplo, cada hora). Guarda y listo.</li>
+      </ol>
+
+      <div class="callout success">
+        <strong>¡Listo!</strong> A partir de ahora, solo tienes que pegar nuevas solicitudes en la Columna A y la IA se encargará de clasificarlas y redactar tus respuestas.
+      </div>
+    </article>
+
+    <!-- FAQ -->
+    <section class="faq-card">
+      <h2>Solución rápida de problemas comunes</h2>
+
+      <details>
+        <summary>Me apareció la palabra "Error" en la columna Urgencia</summary>
+        <p>Lo más común es que olvidaste reemplazar <code>TU_CLAVE_API_AQUI</code> por tu clave real, o borraste accidentalmente las comillas dobles. Revisa la línea 3 del código, borra la palabra "Error" de la celda en Google Sheets y vuelve a darle a <strong>Ejecutar</strong>.</p>
+      </details>
+
+      <details>
+        <summary>¿Esto me va a cobrar dinero en algún momento?</summary>
+        <p>No. Google Sheets y Apps Script son gratuitos, y la capa gratuita de Google AI Studio no pide tarjeta de crédito. Si alguna vez superaras el límite gratuito diario (que es muy amplio para uso administrativo), simplemente dejaría de responder hasta el día siguiente sin cobrarte nada.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo cambiar el tono de las respuestas que escribe la IA?</summary>
+        <p>Sí. En el código, busca la parte que dice <code>Actúa como un asistente administrativo eficiente y cordial</code> y modifícala a tu gusto (por ejemplo, agrega el nombre de tu oficina, institución o firma al final).</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong style="color:var(--text)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+      <p>Práctica 20 · Automatización administrativa con Google Sheets + Gemini · Material didáctico. La clave API es personal: no la compartas ni la publiques.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Funcionalidad de barra de progreso y guardado local en el navegador
+    const checkboxes = document.querySelectorAll('.step-checkbox');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const STORAGE_KEY = 'practica20_gemini_sheets_progreso_v1';
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      let completed = 0;
+      const state = [];
+
+      checkboxes.forEach((cb, index) => {
+        const card = cb.closest('.step-card');
+        if (cb.checked) {
+          completed++;
+          card.classList.add('completed');
+          state.push(true);
+        } else {
+          card.classList.remove('completed');
+          state.push(false);
+        }
+      });
+
+      const percent = Math.round((completed / total) * 100);
+      progressFill.style.width = percent + '%';
+      progressText.textContent = `${completed} de ${total} pasos completados`;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora si el navegador bloquea localStorage en archivos locales
+      }
+    }
+
+    // Cargar progreso guardado si existe
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved)) {
+        checkboxes.forEach((cb, i) => {
+          if (saved[i]) cb.checked = true;
+        });
+      }
+    } catch (e) {}
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    updateProgress();
+
+    // 2. Botón para copiar el código de Google Apps Script
+    const copyBtn = document.getElementById('copy-code-btn');
+    const codeEl = document.getElementById('script-code');
+
+    copyBtn.addEventListener('click', async () => {
+      const text = codeEl.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        showCopied();
+      } catch (err) {
+        // Método alternativo para navegadores locales estrictos
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showCopied();
+      }
+    });
+
+    function showCopied() {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '¡Código copiado!';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = original;
+        copyBtn.classList.remove('copied');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>

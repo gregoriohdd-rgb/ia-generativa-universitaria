@@ -54,8 +54,8 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 "Trebuchet MS",system-ui,sans-serif;margin:
 <main>
 <h1>IA generativa en la universidad</h1>
 <p class="author">ING. GREGORIO BAUTISTA OBLITAS<span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
-<p class="lead">Prácticas interactivas del curso <i>Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa</i>: fundamentos, ingeniería de prompts, redacción y análisis documental, agentes, diagramas, animaciones con Claude, automatización con QwenWork y análisis de datos en Google Colab y Posit Cloud (RStudio) con plantillas descargables.</p>
-<p class="route"><b>Recorrido sugerido.</b> Empieza por <i>Historia de la IA</i> y <i>Aprende IA</i>, continúa con <i>Gestión universitaria</i>, <i>Directorio</i> y <i>Arte del Prompt</i>, y practica los casos administrativos, datos, agentes, animaciones con Claude y automatización con QwenWork en las Prácticas 11 a 19.</p>
+<p class="lead">Prácticas interactivas del curso <i>Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa</i>: fundamentos, ingeniería de prompts, redacción y análisis documental, agentes, diagramas, animaciones con Claude, automatización con QwenWork, Google Sheets + Gemini y análisis de datos en Google Colab y Posit Cloud (RStudio) con plantillas descargables.</p>
+<p class="route"><b>Recorrido sugerido.</b> Empieza por <i>Historia de la IA</i> y <i>Aprende IA</i>, continúa con <i>Gestión universitaria</i>, <i>Directorio</i> y <i>Arte del Prompt</i>, y practica los casos administrativos, datos, agentes, animaciones, QwenWork y Google Sheets + Gemini en las Prácticas 11 a 20.</p>
 <div class="grid" id="mods" role="group" aria-label="Elegir práctica"></div>
 <div class="panel" id="panel" hidden>
 <h3 id="pt"></h3>
@@ -136,7 +136,9 @@ steps:["Abrí Claude y aplicá las 8 reglas visuales (acción por bloque, escala
 {id:"qwenwork-tareas",k:"Práctica 18",t:"Tareas Programadas en QwenWork",d:"Aprendé a programar trabajos recurrentes en QwenWork: qué, cuándo y dónde entregar; tipos de horario y ejemplos listos para copiar.",href:"tutorial-scheduled-tasks.html",
 steps:["Entendé qué es una tarea programada y en qué se diferencia de un chat normal.","Creá una tarea en lenguaje natural con QUÉ + CUÁNDO + DÓNDE.","Probá los tres tipos de horario: una vez, cada X tiempo y calendario.","Copiá un ejemplo listo, ejecutalo ya y luego dejalo activo o pausado."]},
 {id:"qwenwork-remoto",k:"Práctica 19",t:"Control Remoto en QwenWork",d:"Manejá QwenWork de tu PC desde el celular: activar acceso remoto, lanzar tareas locales, aprobar permisos y cuidar la seguridad.",href:"ejemplo-remote-control.html",
-steps:["Activá el acceso remoto en Configuración de QwenWork en tu PC.","Ingresá con la misma cuenta desde el celular y elegí tu PC como destino.","Lanzá un ejemplo real (resumen de carpeta local a Word) y aprobá permisos desde el celu.","Repasá seguridad: PC encendida, rutas delimitadas y desactivar el acceso cuando no lo uses."]}
+steps:["Activá el acceso remoto en Configuración de QwenWork en tu PC.","Ingresá con la misma cuenta desde el celular y elegí tu PC como destino.","Lanzá un ejemplo real (resumen de carpeta local a Word) y aprobá permisos desde el celu.","Repasá seguridad: PC encendida, rutas delimitadas y desactivar el acceso cuando no lo uses."]},
+{id:"gemini-sheets",k:"Práctica 20",t:"Google Sheets + Gemini",d:"Tutorial gratuito paso a paso: crea una hoja inteligente que clasifica solicitudes por urgencia y redacta borradores con la API de Gemini (Apps Script).",href:"gemini-sheets.html",
+steps:["Consigue gratis tu clave de API en Google AI Studio (sin tarjeta).","Prepara la hoja de Google Sheets con las columnas de solicitud, urgencia y respuesta.","Pega el Apps Script, reemplaza TU_CLAVE_API_AQUI y crea el menú personalizado.","Prueba con solicitudes ficticias, marca tu progreso y ajusta el tono del asistente."]}
 ];
 var box=document.getElementById("mods"),panel=document.getElementById("panel"),cur=null;
 mods.forEach(function(m){
