@@ -54,8 +54,8 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 "Trebuchet MS",system-ui,sans-serif;margin:
 <main>
 <h1>IA generativa en la universidad</h1>
 <p class="author">ING. GREGORIO BAUTISTA OBLITAS<span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
-<p class="lead">Prácticas interactivas del curso <i>Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa</i>: fundamentos, ingeniería de prompts, redacción y análisis documental, agentes, diagramas, animaciones con Claude, automatización con QwenWork, Google Sheets + Gemini y análisis de datos en Google Colab y Posit Cloud (RStudio) con plantillas descargables.</p>
-<p class="route"><b>Recorrido sugerido.</b> Empieza por <i>Historia de la IA</i> y <i>Aprende IA</i>, continúa con <i>Gestión universitaria</i>, <i>Directorio</i> y <i>Arte del Prompt</i>, y practica los casos administrativos, datos, agentes, animaciones, QwenWork y Google Sheets + Gemini en las Prácticas 11 a 20.</p>
+<p class="lead">Prácticas interactivas del curso <i>Herramientas de Inteligencia Artificial Aplicadas a la Gestión Administrativa</i>: fundamentos, ingeniería de prompts, redacción y análisis documental, agentes, diagramas, animaciones con Claude, automatización con QwenWork, Google Sheets + Gemini, automatización de procedimientos y análisis de datos en Google Colab y Posit Cloud (RStudio) con plantillas descargables.</p>
+<p class="route"><b>Recorrido sugerido.</b> Empieza por <i>Historia de la IA</i> y <i>Aprende IA</i>, continúa con <i>Gestión universitaria</i>, <i>Directorio</i> y <i>Arte del Prompt</i>, y practica los casos administrativos, datos, agentes, animaciones, QwenWork, Sheets + Gemini y automatización de procedimientos en las Prácticas 11 a 21.</p>
 <div class="grid" id="mods" role="group" aria-label="Elegir práctica"></div>
 <div class="panel" id="panel" hidden>
 <h3 id="pt"></h3>
@@ -138,7 +138,9 @@ steps:["Entendé qué es una tarea programada y en qué se diferencia de un chat
 {id:"qwenwork-remoto",k:"Práctica 19",t:"Control Remoto en QwenWork",d:"Manejá QwenWork de tu PC desde el celular: activar acceso remoto, lanzar tareas locales, aprobar permisos y cuidar la seguridad.",href:"ejemplo-remote-control.html",
 steps:["Activá el acceso remoto en Configuración de QwenWork en tu PC.","Ingresá con la misma cuenta desde el celular y elegí tu PC como destino.","Lanzá un ejemplo real (resumen de carpeta local a Word) y aprobá permisos desde el celu.","Repasá seguridad: PC encendida, rutas delimitadas y desactivar el acceso cuando no lo uses."]},
 {id:"gemini-sheets",k:"Práctica 20",t:"Google Sheets + Gemini",d:"Tutorial gratuito paso a paso: crea una hoja inteligente que clasifica solicitudes por urgencia y redacta borradores con la API de Gemini (Apps Script).",href:"gemini-sheets.html",
-steps:["Consigue gratis tu clave de API en Google AI Studio (sin tarjeta).","Prepara la hoja de Google Sheets con las columnas de solicitud, urgencia y respuesta.","Pega el Apps Script, reemplaza TU_CLAVE_API_AQUI y crea el menú personalizado.","Prueba con solicitudes ficticias, marca tu progreso y ajusta el tono del asistente."]}
+steps:["Consigue gratis tu clave de API en Google AI Studio (sin tarjeta).","Prepara la hoja de Google Sheets con las columnas de solicitud, urgencia y respuesta.","Pega el Apps Script, reemplaza TU_CLAVE_API_AQUI y crea el menú personalizado.","Prueba con solicitudes ficticias, marca tu progreso y ajusta el tono del asistente."]},
+{id:"automatizacion-admin",k:"Práctica 21",t:"Automatización de Procedimientos",d:"Guía de referencia: herramientas gratis/freemium/pago (Apps Script, Make, n8n, Power Automate, Gemini) y 4 flujos reales para oficina e institución.",href:"automatizacion-admin.html",
+steps:["Entendé las 4 piezas de una automatización: disparador, conector, cerebro (IA) y salida.","Explorá el catálogo filtrable de herramientas y su costo (gratis, freemium o pago).","Revisá los 4 flujos reales listos para replicar (solicitudes, facturas, constancias, etc.).","Elegí una herramienta según tu perfil y aplicá las reglas de oro (humano en el bucle y datos sensibles)."]}
 ];
 var box=document.getElementById("mods"),panel=document.getElementById("panel"),cur=null;
 mods.forEach(function(m){

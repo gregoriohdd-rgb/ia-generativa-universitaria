@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 21 · Automatización de Procedimientos Administrativos</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --warning-bg: #fffbeb;
+      --warning-border: #f59e0b;
+      --free-bg: #dcfce7;
+      --free-text: #166534;
+      --freemium-bg: #e0f2fe;
+      --freemium-text: #075985;
+      --paid-bg: #fff7ed;
+      --paid-text: #9a3412;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+
+    .author {
+      margin: 14px auto 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      max-width: 720px;
+    }
+    .author span {
+      display: block;
+      margin-top: 4px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Navegación fija */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 72px 24px 84px;
+      text-align: center;
+    }
+
+    header .pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      max-width: 860px;
+      margin: 0 auto 16px;
+      line-height: 1.15;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 28px;
+      opacity: 0.92;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 14px 22px;
+      border-radius: 12px;
+      min-width: 180px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+    }
+
+    .stat-box span {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* Contenedor general */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-header {
+      margin-bottom: 28px;
+    }
+
+    .section-header h2 {
+      font-size: 1.8rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Pilares de una automatización */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-num {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* Filtros de herramientas */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Tarjetas de herramientas */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: #93c5fd;
+    }
+
+    .tool-card.hidden {
+      display: none;
+    }
+
+    .tool-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .tool-name {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tool-cat {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge.free { background: var(--free-bg); color: var(--free-text); }
+    .badge.freemium { background: var(--freemium-bg); color: var(--freemium-text); }
+    .badge.paid { background: var(--paid-bg); color: var(--paid-text); }
+
+    .tool-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tool-uses {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+    }
+
+    .tool-uses strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tool-uses ul {
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .tool-uses li {
+      margin-bottom: 4px;
+    }
+
+    /* Casos de uso / Flujos reales */
+    .workflow-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 540px) {
+      .workflow-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .workflow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .workflow-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .workflow-meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+      background: var(--accent-light);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .flow-steps {
+      list-style: none;
+      counter-reset: flow;
+    }
+
+    .flow-steps li {
+      counter-increment: flow;
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .flow-steps li::before {
+      content: counter(flow);
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-steps li strong {
+      color: var(--text);
+    }
+
+    /* Tabla comparativa */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Buenas prácticas */
+    .tips-box {
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--warning-border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+    }
+
+    .tips-box h3 {
+      color: #92400e;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+    }
+
+    .tips-box ul {
+      padding-left: 20px;
+      color: #78350f;
+    }
+
+    .tips-box li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+
+  <!-- Barra de navegación -->
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Práctica 21 · AutoAdmin</div>
+      <div class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#herramientas">Herramientas</a>
+        <a href="#procedimientos">Procedimientos reales</a>
+        <a href="#comparativa">¿Cuál elegir?</a>
+        <a href="#buenas-practicas">Buenas prácticas</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Portada -->
+  <header>
+    <div class="pill">Práctica 21 · Desarrollo Global · Gestión y Oficina</div>
+    <h1>Automatización de Procedimientos Administrativos</h1>
+        <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+    <p>Descubre qué herramientas existen, para qué sirve cada una y cómo combinarlas con Inteligencia Artificial para eliminar tareas repetitivas en tu oficina o institución. Complemento práctico: <a href="gemini-sheets.html" style="color:#93c5fd">Google Sheets + Gemini (Práctica 20)</a>.</p>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <strong>5 Categorías</strong>
+        <span>De herramientas clave</span>
+      </div>
+      <div class="stat-box">
+        <strong>12+ Herramientas</strong>
+        <span>Gratis y de pago</span>
+      </div>
+      <div class="stat-box">
+        <strong>4 Flujos Reales</strong>
+        <span>Listos para replicar</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- 1. Cómo funciona -->
+    <section id="como-funciona">
+      <div class="section-header">
+        <h2>1. ¿Cómo funciona una automatización administrativa?</h2>
+        <p>Cualquier procedimiento administrativo repetitivo (recibir documentos, registrar datos, responder correos o emitir constancias) se puede automatizar dividiéndolo en 4 piezas:</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-num">PIEZA 1 · DISPARADOR</span>
+          <h3>Entrada de datos</h3>
+          <p>El evento que inicia todo: llega un correo, alguien llena un formulario web, se sube un PDF a una carpeta o llega una fecha límite.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">PIEZA 2 · CONECTOR</span>
+          <h3>Puente o Flujo</h3>
+          <p>El software que detecta el evento y mueve la información automáticamente de una aplicación a otra sin que tengas que copiar y pegar.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">PIEZA 3 · CEREBRO</span>
+          <h3>Reglas o IA</h3>
+          <p>Decide qué hacer: clasifica por urgencia, extrae montos de una factura, resume un informe largo o redacta un borrador de respuesta.</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-num">PIEZA 4 · SALIDA</span>
+          <h3>Acción final</h3>
+          <p>Guarda el registro en una hoja de cálculo, genera un PDF oficial, crea un borrador en Gmail o avisa por WhatsApp/correo al responsable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Catálogo de herramientas -->
+    <section id="herramientas">
+      <div class="section-header">
+        <h2>2. Catálogo de herramientas y para qué sirve cada una</h2>
+        <p>Filtra por categoría para ver qué herramienta encaja mejor con el procedimiento que necesitas automatizar.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar herramientas por categoría">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="conectores">Conectores y Flujos</button>
+        <button class="filter-btn" data-filter="ia">Inteligencia Artificial</button>
+        <button class="filter-btn" data-filter="datos">Formularios y Bases de Datos</button>
+        <button class="filter-btn" data-filter="documentos">Documentos y PDFs</button>
+        <button class="filter-btn" data-filter="comunicacion">Correo y Notificaciones</button>
+      </div>
+
+      <div class="tools-grid" id="tools-grid">
+
+        <!-- CONECTORES -->
+        <article class="tool-card" data-category="conectores">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Conectores y Flujos</span>
+                <div class="tool-name">Google Apps Script</div>
+              </div>
+              <span class="badge free">100% Gratis</span>
+            </div>
+            <p class="tool-desc">Lenguaje integrado dentro de Google Sheets, Docs, Forms y Gmail. Permite automatizar todo dentro del ecosistema Google sin pagar suscripciones.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Leer correos de Gmail y registrarlos en Sheets.</li>
+              <li>Generar constancias o certificados en PDF desde una tabla.</li>
+              <li>Conectar hojas de cálculo con la API gratuita de Gemini.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="conectores">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Conectores y Flujos</span>
+                <div class="tool-name">Make (antes Integromat)</div>
+              </div>
+              <span class="badge freemium">Gratis hasta 1.000 ops/mes</span>
+            </div>
+            <p class="tool-desc">Plataforma visual sin código donde conectas aplicaciones arrastrando círculos y flechas. Muy potente para flujos con múltiples pasos y filtros.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Conectar formularios, correo, Drive, IA y WhatsApp sin programar.</li>
+              <li>Dividir rutas según el tipo de trámite (ej. Queja vs. Consulta).</li>
+              <li>Procesar archivos adjuntos automáticamente.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="conectores">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Conectores y Flujos</span>
+                <div class="tool-name">n8n</div>
+              </div>
+              <span class="badge free">Gratis (autoalojado)</span>
+            </div>
+            <p class="tool-desc">Herramienta de automatización avanzada de código abierto. Si la instalas en tu propia PC o servidor, no tiene límite de ejecuciones y los datos no salen de tu control.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Flujos con gran volumen de trámites diarios.</li>
+              <li>Agentes de IA que consultan bases de datos internas.</li>
+              <li>Procesos con requisitos estrictos de privacidad de datos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="conectores">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Conectores y Flujos</span>
+                <div class="tool-name">Microsoft Power Automate</div>
+              </div>
+              <span class="badge freemium">Incluido en Microsoft 365</span>
+            </div>
+            <p class="tool-desc">El estándar para oficinas que trabajan con Outlook, Excel, SharePoint y Teams. Permite crear flujos en la nube y robots de escritorio (RPA).</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Flujos de aprobación de vacaciones, compras o viáticos.</li>
+              <li>Guardar adjuntos de Outlook automáticamente en SharePoint/OneDrive.</li>
+              <li>Automatizar clics en sistemas administrativos antiguos de Windows.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- INTELIGENCIA ARTIFICIAL -->
+        <article class="tool-card" data-category="ia">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Inteligencia Artificial</span>
+                <div class="tool-name">Google AI Studio (Gemini API)</div>
+              </div>
+              <span class="badge free">Capa gratuita sin tarjeta</span>
+            </div>
+            <p class="tool-desc">Permite conectar el modelo de IA Gemini directamente a tus hojas de cálculo, Make o n8n para analizar texto, imágenes y documentos PDF.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Clasificar correos y solicitudes por área y prioridad.</li>
+              <li>Extraer datos (RUC, fecha, monto) de fotos de boletas o facturas.</li>
+              <li>Redactar borradores de respuestas, oficios y resúmenes de actas.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="ia">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Inteligencia Artificial</span>
+                <div class="tool-name">OpenAI API / Claude API</div>
+              </div>
+              <span class="badge paid">Pago por uso (bajo costo)</span>
+            </div>
+            <p class="tool-desc">APIs de modelos avanzados de lenguaje ideales para redacción formal compleja, análisis jurídico-administrativo y estructuración precisa de datos.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Revisar contratos o expedientes extensos buscando inconsistencias.</li>
+              <li>Convertir notas desordenadas de reuniones en actas formales.</li>
+              <li>Asistentes de atención al ciudadano o cliente 24/7.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- FORMULARIOS Y BASES DE DATOS -->
+        <article class="tool-card" data-category="datos">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Formularios y Bases de Datos</span>
+                <div class="tool-name">Google Forms + Google Sheets</div>
+              </div>
+              <span class="badge free">100% Gratis</span>
+            </div>
+            <p class="tool-desc">La combinación más rápida y universal para recibir solicitudes ordenadas y llevar el control en una tabla compartida en tiempo real.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Mesa de partes virtual para recepción de expedientes.</li>
+              <li>Registro de inscripciones, asistencias o encuestas.</li>
+              <li>Base de datos central para disparar automatizaciones.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="datos">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Formularios y Bases de Datos</span>
+                <div class="tool-name">Tally / Jotform</div>
+              </div>
+              <span class="badge freemium">Freemium</span>
+            </div>
+            <p class="tool-desc">Formularios modernos con lógica condicional avanzada (muestran u ocultan preguntas según lo que responda el usuario) y carga de archivos.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Formularios de trámites con requisitos distintos según el tipo de usuario.</li>
+              <li>Recolección de firmas digitales simples dentro del mismo formulario.</li>
+              <li>Envío directo de datos a Notion, Airtable o Make.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="datos">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Formularios y Bases de Datos</span>
+                <div class="tool-name">Airtable / Notion</div>
+              </div>
+              <span class="badge freemium">Freemium</span>
+            </div>
+            <p class="tool-desc">Bases de datos visuales que superan a Excel: permiten ver los mismos trámites como tabla, tablero Kanban (Pendiente / En proceso / Listo) o calendario.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Seguimiento visual del estado de cada expediente o trámite.</li>
+              <li>Gestión de proveedores, inventario y vencimiento de contratos.</li>
+              <li>Portal interno de procedimientos y manuales de oficina.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- DOCUMENTOS Y PDFS -->
+        <article class="tool-card" data-category="documentos">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Documentos y PDFs</span>
+                <div class="tool-name">Google Docs + Autocrat</div>
+              </div>
+              <span class="badge free">Gratis (Complemento)</span>
+            </div>
+            <p class="tool-desc">Autocrat es un complemento gratuito para Google Sheets que toma una plantilla de Google Docs con etiquetas (ej. <code>&lt;&lt;Nombre&gt;&gt;</code>) y genera PDFs masivos.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Emitir 200 certificados, constancias o memorandos en un minuto.</li>
+              <li>Guardar cada PDF ordenado en Google Drive con el nombre del usuario.</li>
+              <li>Enviar cada documento automáticamente por correo electrónico.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tool-card" data-category="documentos">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Documentos y PDFs</span>
+                <div class="tool-name">DocuSign / SignWell</div>
+              </div>
+              <span class="badge freemium">Freemium / Pago</span>
+            </div>
+            <p class="tool-desc">Plataformas de firma electrónica con validez legal y registro de auditoría (fecha, hora e IP de quien firmó).</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Firma remota de contratos, actas de conformidad o declaraciones juradas.</li>
+              <li>Recordatorios automáticos a quienes aún no han firmado.</li>
+              <li>Archivado automático del documento firmado en la nube.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- COMUNICACIÓN -->
+        <article class="tool-card" data-category="comunicacion">
+          <div>
+            <div class="tool-top">
+              <div>
+                <span class="tool-cat">Correo y Notificaciones</span>
+                <div class="tool-name">Gmail / Outlook + Telegram o Slack</div>
+              </div>
+              <span class="badge free">Gratis</span>
+            </div>
+            <p class="tool-desc">Canales de salida para notificar al ciudadano, cliente o equipo interno en el momento exacto en que cambia el estado de un trámite.</p>
+          </div>
+          <div class="tool-uses">
+            <strong>¿Para qué usarlo en administración?</strong>
+            <ul>
+              <li>Confirmar recepción de un trámite con número de expediente automático.</li>
+              <li>Alertar al jefe de área por Telegram/Slack si hay un caso urgente.</li>
+              <li>Enviar recordatorios de vencimiento de plazos 48 horas antes.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3. Procedimientos reales -->
+    <section id="procedimientos">
+      <div class="section-header">
+        <h2>3. Ejemplos de procedimientos administrativos automatizados</h2>
+        <p>Así es como se combinan las herramientas anteriores para resolver problemas cotidianos de oficina:</p>
+      </div>
+
+      <div class="workflow-list">
+
+        <div class="workflow-card">
+          <h3>A. Mesa de Partes y Atención de Solicitudes</h3>
+          <div class="workflow-meta">Google Forms + Sheets + Gemini API + Gmail</div>
+          <ol class="flow-steps">
+            <li><strong>Ingreso:</strong> El usuario llena un Google Form con su pedido y adjunta su documento.</li>
+            <li><strong>Registro:</strong> Los datos caen automáticamente en Google Sheets y se genera un código único de expediente.</li>
+            <li><strong>Análisis IA:</strong> Gemini lee el pedido, lo clasifica (Urgente / Normal) y determina a qué área corresponde.</li>
+            <li><strong>Respuesta:</strong> Gmail envía automáticamente un acuse de recibo al usuario con su número de expediente y prepara un borrador de respuesta para el encargado.</li>
+          </ol>
+        </div>
+
+        <div class="workflow-card">
+          <h3>B. Registro Automático de Boletas y Facturas</h3>
+          <div class="workflow-meta">Google Drive + Make.com + Gemini API + Sheets</div>
+          <ol class="flow-steps">
+            <li><strong>Carga:</strong> Subes la foto o PDF de una boleta/factura a una carpeta específica de Google Drive (ej. "Gastos del Mes").</li>
+            <li><strong>Lectura IA:</strong> Make detecta el archivo nuevo y se lo envía a Gemini para que lea la imagen (OCR inteligente).</li>
+            <li><strong>Extracción:</strong> La IA extrae proveedor, RUC, fecha, número de comprobante, concepto y monto total.</li>
+            <li><strong>Contabilidad:</strong> Make agrega una fila nueva en tu Google Sheets de control de gastos con el enlace al archivo original.</li>
+          </ol>
+        </div>
+
+        <div class="workflow-card">
+          <h3>C. Emisión Masiva de Constancias o Certificados</h3>
+          <div class="workflow-meta">Google Sheets + Google Docs + Autocrat + Gmail</div>
+          <ol class="flow-steps">
+            <li><strong>Base de datos:</strong> Tienes en Google Sheets la lista de personas (Nombre, DNI, Curso/Motivo, Fecha, Correo).</li>
+            <li><strong>Plantilla:</strong> Diseñas una sola vez el formato oficial en Google Docs con marcadores como <code>&lt;&lt;Nombre&gt;&gt;</code>.</li>
+            <li><strong>Generación:</strong> Ejecutas Autocrat y el sistema crea un archivo PDF individual y personalizado para cada fila.</li>
+            <li><strong>Entrega:</strong> Cada PDF se guarda en Drive y se envía automáticamente por correo electrónico a su destinatario.</li>
+          </ol>
+        </div>
+
+        <div class="workflow-card">
+          <h3>D. Control de Vencimientos y Renovaciones</h3>
+          <div class="workflow-meta">Google Sheets + Apps Script + Gmail / Telegram</div>
+          <ol class="flow-steps">
+            <li><strong>Inventario:</strong> Registras en una tabla tus contratos, licencias, seguros o plazos administrativos con su fecha de vencimiento.</li>
+            <li><strong>Revisión diaria:</strong> Un activador de Apps Script revisa la tabla automáticamente todos los días a las 8:00 a.m.</li>
+            <li><strong>Detección:</strong> Si detecta que faltan 15 días o 3 días para algún vencimiento, dispara una alerta.</li>
+            <li><strong>Aviso:</strong> Envía un correo o mensaje al responsable detallando qué documento vence y qué acción debe tomar.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. Tabla comparativa -->
+    <section id="comparativa">
+      <div class="section-header">
+        <h2>4. ¿Qué herramienta elegir según tu situación?</h2>
+        <p>Usa esta tabla rápida para decidir por dónde empezar sin complicarte de más.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tu perfil / necesidad</th>
+              <th>Herramienta recomendada</th>
+              <th>Costo</th>
+              <th>Curva de aprendizaje</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Presupuesto cero</strong> y ya usas Gmail / Google Sheets</td>
+              <td>Google Apps Script + Gemini API</td>
+              <td>Gratis</td>
+              <td>Media (la IA escribe el código por ti)</td>
+            </tr>
+            <tr>
+              <td><strong>No quieres ver código</strong> y quieres conectar varias apps</td>
+              <td>Make.com + Google Workspace</td>
+              <td>Gratis (hasta 1.000 ops/mes)</td>
+              <td>Baja (arrastrar y soltar bloques)</td>
+            </tr>
+            <tr>
+              <td><strong>Tu oficina usa Microsoft 365</strong> (Outlook, Excel, Teams)</td>
+              <td>Microsoft Power Automate</td>
+              <td>Incluido en licencia M365</td>
+              <td>Baja a Media</td>
+            </tr>
+            <tr>
+              <td><strong>Emitir muchos documentos PDF</strong> desde una lista</td>
+              <td>Google Docs + Sheets + Autocrat</td>
+              <td>Gratis</td>
+              <td>Muy baja (15 minutos)</td>
+            </tr>
+            <tr>
+              <td><strong>Alto volumen de trámites</strong> y control total de privacidad</td>
+              <td>n8n (instalado en servidor propio)</td>
+              <td>Gratis (solo costo de servidor/PC)</td>
+              <td>Alta (requiere perfil técnico)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Buenas prácticas -->
+    <section id="buenas-practicas">
+      <div class="tips-box">
+        <h3>5. Reglas de oro antes de automatizar un procedimiento administrativo</h3>
+        <ul>
+          <li><strong>No automatices el caos:</strong> Primero ordena y simplifica el procedimiento en papel o en una tabla. Automatizar un proceso desordenado solo genera errores más rápido.</li>
+          <li><strong>Mantén supervisión humana ("Human in the loop"):</strong> Cuando uses IA para redactar respuestas o decisiones oficiales, haz que guarde el resultado como <em>Borrador</em> para que una persona lo revise antes de enviarlo.</li>
+          <li><strong>Cuida los datos sensibles:</strong> Evita enviar información confidencial (contraseñas, historiales médicos o datos bancarios) a servicios gratuitos de IA sin revisar sus políticas de privacidad.</li>
+          <li><strong>Empieza en pequeño:</strong> Automatiza una sola tarea molesta que hagas todos los días (por ejemplo, clasificar correos o generar un reporte semanal). Cuando funcione bien, pasa a la siguiente.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong style="color:var(--text)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+    <p>Práctica 21 · Automatización de Procedimientos Administrativos · Material didáctico. Relacionada: <a href="gemini-sheets.html">Práctica 20 · Google Sheets + Gemini</a>. Puedes imprimir en PDF con Ctrl + P.</p>
+  </footer>
+
+  <script>
+    // Filtro interactivo de herramientas por categoría
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const toolCards = document.querySelectorAll('.tool-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+
+        toolCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
