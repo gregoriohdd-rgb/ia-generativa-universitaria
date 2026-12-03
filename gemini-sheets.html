@@ -387,6 +387,49 @@
       line-height: 1.55;
     }
 
+    .prompt-block {
+      margin: 18px 0 8px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      overflow: hidden;
+    }
+
+    .prompt-block .code-header {
+      background: #1e40af;
+      color: #dbeafe;
+    }
+
+    .prompt-block .code-header .copy-btn {
+      background: #ffffff;
+      color: #1e40af;
+    }
+
+    .prompt-block .code-header .copy-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .prompt-block .code-header .copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .prompt-block pre {
+      background: #0f172a;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .prompt-note {
+      font-size: 0.92rem;
+      color: #374151;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
     /* Preguntas frecuentes (Acordeón) */
     .faq-card {
       background: var(--card);
@@ -563,15 +606,47 @@
       <ol class="instructions">
         <li>Dentro de tu hoja de Google Sheets, ve al menú superior y haz clic en <span class="ui-btn">Extensiones</span> → <span class="ui-btn">Apps Script</span>.</li>
         <li>Se abrirá una nueva pestaña con un editor de código. Selecciona todo el texto que aparece por defecto (<code>function myFunction()...</code>) y <strong>bórralo</strong>.</li>
-        <li>Haz clic en el botón <strong>Copiar código</strong> de abajo y pégalo en el editor vacío.</li>
+        <li>(Opcional) Si quieres que la IA te genere un script para <strong>otra estructura de hoja</strong>, copia el <strong>prompt maestro</strong> de abajo, completa los campos entre corchetes y pégalo en Claude, ChatGPT o Gemini.</li>
+        <li>Haz clic en el botón <strong>Copiar código</strong> del <code>Código.gs</code> listo y pégalo en el editor vacío.</li>
         <li>En la línea 3, reemplaza <code>PEGA_AQUI_TU_CLAVE</code> por la clave que copiaste en el Paso 1 (manteniendo las comillas).</li>
         <li>Haz clic en el ícono de guardar <span class="ui-btn">💾 Guardar proyecto</span> (o presiona <code>Ctrl + S</code>).</li>
       </ol>
 
+      <p class="prompt-note"><strong>¿Cómo se generó este Código.gs?</strong> Se usó el prompt maestro de abajo (con columnas A = solicitud, B = urgencia, C = respuesta). Cópialo y adáptalo a tus propias columnas cuando necesites otra automatización.</p>
+
+      <div class="prompt-block">
+        <div class="code-header">
+          <span>Prompt maestro · Generar Apps Script + Gemini</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-gas">Copiar prompt</button>
+        </div>
+        <pre><code id="prompt-gas">Actúa como un experto en Google Apps Script y automatización en Google Sheets.
+Necesito un script completo, limpio y listo para pegar que automatice mi hoja de cálculo con la API de Google Gemini.
+
+1. ESTRUCTURA DE MI GOOGLE SHEETS:
+- Nombre de la pestaña: [Ej. "Hoja 1" o "Trámites"]
+- Fila de encabezados: Fila 1 (los datos empiezan en la Fila 2).
+- Columnas que DEBE LEER (entrada): [Ej. Columna A (Nombre), Columna B (Descripción del caso)].
+- Columnas que DEBE LLENAR la IA (salida): [Ej. Columna C (Categoría), Columna D (Resumen), Columna E (Respuesta)].
+
+2. TAREA DE LA IA:
+Con los datos de entrada de cada fila, la IA debe:
+- [Ej. Clasificar el caso en: "Soporte", "Pagos" o "Queja"].
+- [Ej. Hacer un resumen de máximo 15 palabras].
+- [Ej. Redactar un correo cordial de respuesta].
+
+3. REGLAS TÉCNICAS OBLIGATORIAS (NO OMITIR):
+- Usa la API de Gemini con el modelo: gemini-3.5-flash-lite
+- Envía la API_KEY en los headers usando "x-goog-api-key" (NO en la URL).
+- Usa responseMimeType: "application/json" para asegurar que los datos lleguen ordenados para cada columna.
+- Solo procesa filas que tengan datos de entrada y cuya primera columna de salida esté vacía o diga "Error" / "Error API".
+- Incluye try/catch y usa muteHttpExceptions: true. Si Google devuelve json.error, escribe "Error API" en la celda y muestra json.error.message en Logger.log.
+- Agrega también una función onOpen() para crear un botón en el menú superior de Google Sheets y poder ejecutarlo con un clic.</code></pre>
+      </div>
+
       <div class="code-wrapper">
         <div class="code-header">
-          <span>Código.gs (Google Apps Script)</span>
-          <button class="copy-btn" id="copy-code-btn" type="button">Copiar código</button>
+          <span>Código.gs (Google Apps Script) · Resultado listo</span>
+          <button class="copy-btn" type="button" data-copy-target="script-code">Copiar código</button>
         </div>
         <pre><code id="script-code">function procesarSolicitudesConIA() {
   // Pega aquí tu clave de Google AI Studio (mantén las comillas)
@@ -631,6 +706,13 @@
       }
     }
   }
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu("Automatización IA")
+    .addItem("Procesar solicitudes con Gemini", "procesarSolicitudesConIA")
+    .addToUi();
 }</code></pre>
       </div>
     </article>
@@ -740,36 +822,36 @@
     checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
     updateProgress();
 
-    // 2. Botón para copiar el código de Google Apps Script
-    const copyBtn = document.getElementById('copy-code-btn');
-    const codeEl = document.getElementById('script-code');
-
-    copyBtn.addEventListener('click', async () => {
-      const text = codeEl.innerText;
-      try {
-        await navigator.clipboard.writeText(text);
-        showCopied();
-      } catch (err) {
-        // Método alternativo para navegadores locales estrictos
-        const textarea = document.createElement('textarea');
-        textarea.value = text;
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textarea);
-        showCopied();
-      }
-    });
-
-    function showCopied() {
-      const original = copyBtn.textContent;
-      copyBtn.textContent = '¡Código copiado!';
-      copyBtn.classList.add('copied');
-      setTimeout(() => {
-        copyBtn.textContent = original;
-        copyBtn.classList.remove('copied');
-      }, 2200);
+    // 2. Botones para copiar prompt maestro y Código.gs
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
     }
+
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const text = el.innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          fallbackCopy(text);
+        }
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 2200);
+      });
+    });
   </script>
 </body>
 </html>
