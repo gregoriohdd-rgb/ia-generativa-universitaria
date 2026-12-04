@@ -44,7 +44,8 @@
         { n: '14', title: 'Google Colab con IA', desc: 'Python, pandas, KPIs y proyecciones', href: 'colab-datos.html' },
         { n: '15', title: 'Posit Cloud (RStudio)', desc: 'Scripts en R, gráficos y forecast', href: 'posit-cloud.html' },
         { n: '20', title: 'Google Sheets + Gemini', desc: 'Clasificar solicitudes y borradores con Apps Script', href: 'gemini-sheets.html' },
-        { n: '21', title: 'Automatización Admin', desc: 'Catálogo de herramientas y 4 flujos reales', href: 'automatizacion-admin.html' }
+        { n: '21', title: 'Automatización Admin', desc: 'Catálogo de herramientas y 4 flujos reales', href: 'automatizacion-admin.html' },
+        { n: '22', title: 'Mesa de Partes + Gemini', desc: 'Forms, Sheets, cargo PDF y Gmail', href: 'mesa-partes-gemini.html' }
       ]
     }
   ];

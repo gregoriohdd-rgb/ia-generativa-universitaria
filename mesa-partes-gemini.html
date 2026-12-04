@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctica 22 · Mesa de Partes Universitaria con Gemini + Google Workspace</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --border: #e5e7eb;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    /* Encabezado */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 48px 20px 58px;
+      text-align: center;
+    }
+
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      max-width: 820px;
+      margin: 0 auto 12px;
+      line-height: 1.2;
+    }
+
+    header p {
+      font-size: 1.04rem;
+      max-width: 690px;
+      margin: 0 auto;
+      opacity: 0.93;
+    }
+
+    header .author {
+      margin: 18px auto 0;
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      opacity: 1;
+      max-width: 680px;
+    }
+
+    header .author span {
+      display: block;
+      margin-top: 4px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 920px;
+      margin: -28px auto 0;
+      padding: 0 20px;
+    }
+
+    /* Barra de progreso */
+    .progress-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Diagrama de flujo */
+    .flow-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .flow-card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .flow-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    .flow-item strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .flow-icon {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Tarjetas de cada fase */
+    .step-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.25s ease;
+    }
+
+    .step-card.completed {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card.completed .step-number {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .step-title-group h2 {
+      font-size: 1.28rem;
+      color: var(--text);
+    }
+
+    .step-title-group small {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: block;
+    }
+
+    /* Checkbox de completado */
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .check-label:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .step-card.completed .check-label {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+
+    /* Listas */
+    ol.instructions {
+      padding-left: 22px;
+      margin-bottom: 18px;
+    }
+
+    ol.instructions li {
+      margin-bottom: 12px;
+    }
+
+    ul.sublist {
+      margin-top: 8px;
+      padding-left: 20px;
+    }
+
+    ul.sublist li {
+      margin-bottom: 6px;
+      font-size: 0.94rem;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.88em;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border-radius: 0;
+      font-size: 1em;
+    }
+
+    .ui-btn {
+      display: inline-block;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #111827;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .link-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .link-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Cajas de aviso */
+    .callout {
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      margin-top: 14px;
+    }
+
+    .callout.info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      color: #1e3a8a;
+    }
+
+    .callout.warning {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      color: #92400e;
+    }
+
+    .callout.success {
+      background: var(--success-soft);
+      border-left: 4px solid var(--success);
+      color: #166534;
+    }
+
+    .callout.purple {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      color: #92400e;
+    }
+
+    /* Caja visual de URL / ID */
+    .url-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.84rem;
+      margin: 10px 0;
+      overflow-x: auto;
+      color: #475569;
+    }
+
+    .url-box .highlight-id {
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    /* Plantilla visual de Google Docs */
+    .doc-preview {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 6px solid var(--primary);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 16px 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+      font-size: 0.92rem;
+    }
+
+    .doc-preview h3 {
+      text-align: center;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .doc-preview p {
+      margin-bottom: 8px;
+    }
+
+    .tag-var {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.86em;
+    }
+
+    /* Simulación de tabla Google Sheets */
+    .sheet-preview {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.85rem;
+      overflow-x: auto;
+      display: block;
+    }
+
+    .sheet-preview table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+
+    .sheet-preview th,
+    .sheet-preview td {
+      border: 1px solid #cbd5e1;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .sheet-preview thead th {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+
+    .sheet-preview .row-num {
+      background: #f1f5f9;
+      color: #475569;
+      font-weight: 700;
+      text-align: center;
+      width: 34px;
+    }
+
+    .sheet-preview .header-row td.col-form {
+      background: #e0f2fe;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .sheet-preview .header-row td.col-ai {
+      background: #dcfce7;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    .sheet-preview .ai-cell {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Bloque de código */
+    .code-wrapper {
+      background: var(--code-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 16px 0;
+      border: 1px solid #1e293b;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e293b;
+      padding: 10px 16px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+    }
+
+    pre {
+      padding: 18px;
+      overflow-x: auto;
+      color: var(--code-text);
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .prompt-block {
+      margin: 18px 0 12px;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      background: #eff6ff;
+      overflow: hidden;
+    }
+
+    .prompt-block .code-header {
+      background: #1e40af;
+      color: #dbeafe;
+    }
+
+    .prompt-block .code-header .copy-btn {
+      background: #ffffff;
+      color: #1e40af;
+    }
+
+    .prompt-block .code-header .copy-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .prompt-block .code-header .copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .prompt-block pre {
+      background: #0f172a;
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .prompt-note {
+      font-size: 0.92rem;
+      color: #374151;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+    }
+
+    /* Grid de casos de uso extra */
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .idea-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .idea-card h3 {
+      font-size: 0.98rem;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .idea-card p {
+      font-size: 0.89rem;
+      color: #374151;
+    }
+
+    /* Preguntas frecuentes */
+    .faq-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .faq-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    details p {
+      margin-top: 10px;
+      color: #374151;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+
+  <header>
+    <div class="badge">Práctica 22 · Desarrollo Global · Mesa de Partes + Gemini</div>
+    <h1>Mesa de Partes Virtual Universitaria Automatizada con Gemini + Google Workspace</h1>
+    <p>Aprende paso a paso a construir un flujo administrativo de punta a punta: recibe solicitudes por formulario, clasifícalas con IA, genera un cargo oficial en PDF y responde automáticamente por correo, sin pagar suscripciones.</p>
+    <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+  </header>
+
+  <main class="container">
+
+    <!-- Barra de progreso -->
+    <section class="progress-card" aria-label="Progreso del tutorial">
+      <div class="progress-header">
+        <span>Tu progreso en el taller</span>
+        <span id="progress-text">0 de 6 pasos completados</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Arquitectura del flujo -->
+    <section class="flow-card" aria-label="Flujo completo de automatización">
+      <h2>¿Qué vamos a construir en este taller? (Flujo automático en tiempo real)</h2>
+      <div class="flow-steps">
+        <div class="flow-item">
+          <span class="flow-icon">📝</span>
+          <strong>1. Google Forms</strong>
+          El estudiante envía su solicitud desde el celular o PC.
+        </div>
+        <div class="flow-item">
+          <span class="flow-icon">📊</span>
+          <strong>2. Google Sheets</strong>
+          Registra los datos y genera un N° de Expediente único.
+        </div>
+        <div class="flow-item">
+          <span class="flow-icon">🤖</span>
+          <strong>3. Gemini API</strong>
+          Clasifica área, trámite, urgencia y redacta respuesta.
+        </div>
+        <div class="flow-item">
+          <span class="flow-icon">📄</span>
+          <strong>4. Docs + Drive</strong>
+          Crea el Cargo de Recepción en PDF y guarda el enlace.
+        </div>
+        <div class="flow-item">
+          <span class="flow-icon">📧</span>
+          <strong>5. Gmail</strong>
+          Envía el PDF al estudiante y alerta si la urgencia es Alta.
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 1 -->
+    <article class="step-card" data-step="1">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">1</div>
+          <div>
+            <h2>Consigue tu clave gratuita de IA en Google AI Studio</h2>
+            <small>No requiere tarjeta de crédito · Cada participante usa su propia clave</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>
+          Abre Google AI Studio e inicia sesión con tu cuenta de Google:<br />
+          <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="link-btn">Abrir Google AI Studio ↗</a>
+        </li>
+        <li>Si entras a la pantalla de <strong>Proyectos</strong> y está vacía, haz clic arriba a la derecha en <span class="ui-btn">+ Crear un proyecto nuevo</span>.</li>
+        <li>Ponle un nombre sencillo (por ejemplo: <code>MesaPartesIA</code>) y confirma.</li>
+        <li>En el menú lateral izquierdo, haz clic en <span class="ui-btn">🔑 Claves de API</span>.</li>
+        <li>Haz clic en <span class="ui-btn">Crear clave de API</span> y selecciona el proyecto que acabas de crear.</li>
+        <li>Se generará un texto que empieza con <code>AIza...</code>. Haz clic en <span class="ui-btn">Copiar</span> y guárdalo en un bloc de notas temporal (lo pegarás en el Paso 4).</li>
+      </ol>
+
+      <div class="callout warning">
+        <strong>Importante para talleres grupales:</strong> Tu clave API es personal (como una contraseña). Nunca la publiques ni compartas una sola clave entre 30 asistentes, porque superarían el límite gratuito de solicitudes por minuto.
+      </div>
+    </article>
+
+    <!-- PASO 2 -->
+    <article class="step-card" data-step="2">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">2</div>
+          <div>
+            <h2>Crea el Formulario de Mesa de Partes y vincúlalo a Google Sheets</h2>
+            <small>El punto de entrada para estudiantes y administrativos</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>
+          Crea un formulario nuevo en Google Forms:<br />
+          <a href="https://forms.new" target="_blank" rel="noopener noreferrer" class="link-btn">Crear Google Form nuevo ↗</a>
+        </li>
+        <li>Ponle el título: <strong>Mesa de Partes Virtual · Atención Universitaria</strong>.</li>
+        <li>Agrega exactamente estas <strong>4 preguntas obligatorias</strong> en este orden:
+          <ul class="sublist">
+            <li><strong>Pregunta 1:</strong> <code>Nombre completo del solicitante</code> (Tipo: Respuesta corta).</li>
+            <li><strong>Pregunta 2:</strong> <code>Correo electrónico</code> (Tipo: Respuesta corta · Activa validación de texto → Correo electrónico).</li>
+            <li><strong>Pregunta 3:</strong> <code>Facultad o Escuela Profesional</code> (Tipo: Lista desplegable · Opciones: <em>Ingeniería, Ciencias Económicas, Derecho, Educación, Ciencias de la Salud, Posgrado</em>).</li>
+            <li><strong>Pregunta 4:</strong> <code>Describe detalladamente tu solicitud o trámite</code> (Tipo: Párrafo).</li>
+          </ul>
+        </li>
+        <li>En la parte superior del formulario, haz clic en la pestaña <span class="ui-btn">Respuestas</span> y luego en <span class="ui-btn">Vincular con Hojas de cálculo</span> → <span class="ui-btn">Crear</span>.</li>
+        <li>Se abrirá tu Google Sheet vinculado. En la <strong>Fila 1</strong> verás que Google ya creó las columnas <strong>A hasta E</strong> (en celeste). Ahora escribe manualmente los encabezados de las columnas <strong>F hasta L</strong> (en verde):</li>
+      </ol>
+
+      <div class="sheet-preview">
+        <table>
+          <thead>
+            <tr>
+              <th></th>
+              <th>A (Form)</th>
+              <th>B (Form)</th>
+              <th>C (Form)</th>
+              <th>D (Form)</th>
+              <th>E (Form)</th>
+              <th>F (Script)</th>
+              <th>G (IA)</th>
+              <th>H (IA)</th>
+              <th>I (IA)</th>
+              <th>J (IA)</th>
+              <th>K (Drive)</th>
+              <th>L (Estado)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="header-row">
+              <td class="row-num">1</td>
+              <td class="col-form">Marca temporal</td>
+              <td class="col-form">Nombre completo</td>
+              <td class="col-form">Correo electrónico</td>
+              <td class="col-form">Facultad</td>
+              <td class="col-form">Solicitud</td>
+              <td class="col-ai">N° Expediente</td>
+              <td class="col-ai">Área destino</td>
+              <td class="col-ai">Tipo de trámite</td>
+              <td class="col-ai">Urgencia</td>
+              <td class="col-ai">Respuesta generada</td>
+              <td class="col-ai">Cargo PDF</td>
+              <td class="col-ai">Estado</td>
+            </tr>
+            <tr>
+              <td class="row-num">2</td>
+              <td class="ai-cell">(Automático)</td>
+              <td class="ai-cell">María Pérez</td>
+              <td class="ai-cell">maria@uni.edu.pe</td>
+              <td class="ai-cell">Ingeniería</td>
+              <td class="ai-cell">Necesito constancia de estudios urgente para beca...</td>
+              <td class="ai-cell">EXP-2026-0001</td>
+              <td class="ai-cell">Registros Académicos</td>
+              <td class="ai-cell">Constancia</td>
+              <td class="ai-cell">Alta</td>
+              <td class="ai-cell">Estimada María...</td>
+              <td class="ai-cell">https://drive...</td>
+              <td class="ai-cell">Procesado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- PASO 3 -->
+    <article class="step-card" data-step="3">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">3</div>
+          <div>
+            <h2>Crea la plantilla del Cargo en Google Docs y la carpeta en Drive</h2>
+            <small>Para emitir automáticamente un comprobante oficial en PDF por cada trámite</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>
+          Abre Google Drive y crea una carpeta nueva llamada <strong>Cargos Mesa de Partes IA</strong>:<br />
+          <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="link-btn">Abrir Google Drive ↗</a>
+        </li>
+        <li>Entra a esa carpeta y copia su <strong>ID de carpeta</strong> desde la barra de direcciones del navegador (el código largo que aparece después de <code>/folders/</code>):
+          <div class="url-box">https://drive.google.com/drive/folders/<span class="highlight-id">1AbCdEfGhIjKlMnOpQrStUvWxYz</span></div>
+        </li>
+        <li>
+          Ahora crea un documento nuevo en Google Docs llamado <strong>Plantilla Cargo Mesa de Partes</strong>:<br />
+          <a href="https://docs.new" target="_blank" rel="noopener noreferrer" class="link-btn">Crear Google Doc nuevo ↗</a>
+        </li>
+        <li>Copia y pega dentro de ese documento el texto de la plantilla de abajo (respeta las llaves dobles <code>{{...}}</code> exactamente como están; puedes darle formato, logo universitario y colores):</li>
+      </ol>
+
+      <div class="doc-preview">
+        <h3>Cargo de Recepción · Mesa de Partes Virtual Universitaria</h3>
+        <p><strong>N° de Expediente:</strong> <span class="tag-var">{{EXPEDIENTE}}</span> &nbsp;|&nbsp; <strong>Fecha de registro:</strong> <span class="tag-var">{{FECHA}}</span></p>
+        <p><strong>Solicitante:</strong> <span class="tag-var">{{NOMBRE}}</span></p>
+        <p><strong>Facultad / Escuela:</strong> <span class="tag-var">{{FACULTAD}}</span></p>
+        <p><strong>Oficina derivada:</strong> <span class="tag-var">{{AREA}}</span> &nbsp;|&nbsp; <strong>Tipo de trámite:</strong> <span class="tag-var">{{TIPO}}</span> &nbsp;|&nbsp; <strong>Prioridad:</strong> <span class="tag-var">{{URGENCIA}}</span></p>
+        <hr style="border:none;border-top:1px solid #e2e8f0;margin:12px 0;" />
+        <p><strong>Detalle de la solicitud registrada:</strong><br /><span class="tag-var">{{SOLICITUD}}</span></p>
+        <p><strong>Orientación preliminar de Mesa de Partes:</strong><br /><span class="tag-var">{{RESPUESTA}}</span></p>
+        <p style="margin-top:14px;font-size:0.84rem;color:#64748b;"><em>Documento generado automáticamente por el Sistema de Mesa de Partes Virtual. Conserve su número de expediente para seguimiento.</em></p>
+      </div>
+
+      <ol class="instructions" start="5">
+        <li>Copia el <strong>ID de la plantilla</strong> desde la URL de tu Google Doc (el texto entre <code>/d/</code> y <code>/edit</code>):
+          <div class="url-box">https://docs.google.com/document/d/<span class="highlight-id">1ZyXwVuTsRqPoNmLkJiHgFeDcBa</span>/edit</div>
+        </li>
+      </ol>
+    </article>
+
+    <!-- PASO 4 -->
+    <article class="step-card" data-step="4">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">4</div>
+          <div>
+            <h2>Pega el código en Google Apps Script</h2>
+            <small>El motor gratuito que conecta Forms, Sheets, Gemini, Docs, Drive y Gmail</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>Vuelve a tu hoja de <strong>Google Sheets</strong> (la vinculada al formulario) y haz clic en <span class="ui-btn">Extensiones</span> → <span class="ui-btn">Apps Script</span>.</li>
+        <li>Borra todo el código de ejemplo que aparece en el editor (<code>function myFunction()...</code>).</li>
+        <li>(Opcional) Si luego quieres adaptar este proyecto a otro trámite (ej. <em>Bienestar, Postgrado o Recursos Humanos</em>), usa el <strong>Prompt Maestro</strong> de abajo para pedirle a tu IA favorita una nueva versión a medida.</li>
+        <li>Haz clic en <strong>Copiar código</strong> en el bloque <code>Código.gs</code> y pégalo en el editor vacío.</li>
+        <li>En las <strong>primeras 6 líneas</strong> del código, reemplaza únicamente tus 4 datos:
+          <ul class="sublist">
+            <li><code>API_KEY</code> → tu clave de Google AI Studio (Paso 1).</li>
+            <li><code>ID_PLANTILLA_DOC</code> → el ID de tu Google Doc (Paso 3).</li>
+            <li><code>ID_CARPETA_PDF</code> → el ID de tu carpeta en Google Drive (Paso 3).</li>
+            <li><code>CORREO_ALERTA_URGENTE</code> → tu propio correo para recibir alertas cuando llegue un caso con urgencia <strong>Alta</strong>.</li>
+          </ul>
+        </li>
+        <li>Haz clic en <span class="ui-btn">💾 Guardar proyecto</span> (o presiona <code>Ctrl + S</code>).</li>
+      </ol>
+
+      <p class="prompt-note"><strong>Prompt Maestro actualizado:</strong> Úsalo en clase para enseñar cómo se diseña un script profesional de automatización universitaria con Gemini, PDF y Gmail sin escribir código desde cero.</p>
+
+      <div class="prompt-block">
+        <div class="code-header">
+          <span>Prompt maestro · Automatización Universitaria (Forms + Sheets + Docs PDF + Gmail + Gemini)</span>
+          <button class="copy-btn" type="button" data-copy-target="prompt-gas">Copiar prompt</button>
+        </div>
+        <pre><code id="prompt-gas">Actúa como un experto en Google Apps Script y automatización administrativa universitaria con Google Workspace.
+Necesito un script completo, limpio y listo para pegar en Google Sheets (vinculado a Google Forms) que integre la API gratuita de Google Gemini, Google Docs (para generar PDF) y Gmail.
+
+1. ESTRUCTURA DE MI GOOGLE SHEETS (Fila 1 = encabezados, datos desde Fila 2):
+- Columnas de ENTRADA (vienen del Google Form):
+  Col A: Marca temporal | Col B: Nombre completo | Col C: Correo | Col D: Facultad | Col E: Solicitud.
+- Columnas de SALIDA (llena el script):
+  Col F: N° Expediente (formato EXP-AÑO-0001) | Col G: Área destino | Col H: Tipo de trámite | Col I: Urgencia | Col J: Respuesta generada | Col K: Enlace Cargo PDF | Col L: Estado.
+
+2. TAREA DE LA IA Y AUTOMATIZACIÓN:
+- Usar LockService para evitar choques si varios estudiantes envían el formulario a la vez.
+- Enviar la solicitud y facultad a Gemini pidiendo JSON estricto con: "area_destino" (Registros Académicos, Tesorería, Bienestar Universitario, Decanato o Soporte TI), "tipo_tramite", "urgencia" (Alta, Media o Baja) y "respuesta" (orientación cordial e institucional).
+- Duplicar una plantilla de Google Docs (ID_PLANTILLA_DOC), reemplazar etiquetas {{EXPEDIENTE}}, {{FECHA}}, {{NOMBRE}}, {{FACULTAD}}, {{AREA}}, {{TIPO}}, {{URGENCIA}}, {{SOLICITUD}}, {{RESPUESTA}}, exportar a PDF en una carpeta de Drive (ID_CARPETA_PDF), borrar la copia temporal y guardar el enlace en la Columna K.
+- Enviar un correo al solicitante con el PDF adjunto (incluir una variable booleana MODO_BORRADOR para poder alternar entre envío automático y crear borrador en Gmail para revisión humana).
+- Si la urgencia es "Alta", enviar un correo de alerta a CORREO_ALERTA_URGENTE.
+
+3. REGLAS TÉCNICAS OBLIGATORIAS:
+- Modelo de Gemini: gemini-3.5-flash-lite (con comentario para actualizar el ID si Google lo cambia).
+- Enviar API_KEY en headers como "x-goog-api-key" (nunca en la URL).
+- Usar responseMimeType: "application/json".
+- Procesar solo filas con solicitud en Col E y donde Col L (Estado) esté vacía o tenga "Error" / "Error API".
+- Usar try/catch y muteHttpExceptions: true.
+- Incluir función onOpen() con menú personalizado para ejecución manual.</code></pre>
+      </div>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <span>Código.gs (Google Apps Script) · Mesa de Partes Universitaria Completa</span>
+          <button class="copy-btn" type="button" data-copy-target="script-code">Copiar código</button>
+        </div>
+        <pre><code id="script-code">// ==================== CONFIGURACIÓN PERSONAL ====================
+const API_KEY = "PEGA_AQUI_TU_CLAVE_AI_STUDIO";
+const ID_PLANTILLA_DOC = "PEGA_AQUI_EL_ID_DE_TU_GOOGLE_DOC";
+const ID_CARPETA_PDF = "PEGA_AQUI_EL_ID_DE_TU_CARPETA_DRIVE";
+const CORREO_ALERTA_URGENTE = "tu.correo@ejemplo.com";
+
+// Cambia a true si deseas que los correos queden en "Borradores" para revisión humana
+const MODO_BORRADOR = false;
+
+// Verifica en Google AI Studio si el ID del modelo gratuito cambió
+const MODELO_GEMINI = "gemini-3.5-flash-lite";
+// ================================================================
+
+function procesarSolicitudesConIA() {
+  // Bloqueo para evitar conflictos si varios asistentes envían el Form al mismo tiempo
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) {
+    Logger.log("Otra ejecución está en curso. Se omitió esta llamada.");
+    return;
+  }
+
+  try {
+    const URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO_GEMINI}:generateContent`;
+    const hoja = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    const datos = hoja.getDataRange().getValues();
+    const carpetaDestino = DriveApp.getFolderById(ID_CARPETA_PDF);
+    const anioActual = new Date().getFullYear();
+
+    for (let i = 1; i &lt; datos.length; i++) {
+      const fila = i + 1;
+      const fechaRegistro = datos[i][0]; // Col A
+      const nombre = datos[i][1];        // Col B
+      const correo = datos[i][2];        // Col C
+      const facultad = datos[i][3];      // Col D
+      const solicitud = datos[i][4];     // Col E
+      const estadoActual = datos[i][11]; // Col L
+
+      // Solo procesa filas con solicitud que aún no fueron procesadas
+      if (solicitud !== "" &amp;&amp; (estadoActual === "" || estadoActual === "Error" || estadoActual === "Error API")) {
+        const numExpediente = `EXP-${anioActual}-${String(i).padStart(4, "0")}`;
+        const fechaTexto = fechaRegistro
+          ? Utilities.formatDate(new Date(fechaRegistro), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm")
+          : Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy HH:mm");
+
+        const prompt = `Actúa como el asistente oficial de la Mesa de Partes Virtual de una universidad.
+Analiza la siguiente solicitud enviada por un estudiante:
+- Solicitante: ${nombre}
+- Facultad: ${facultad}
+- Solicitud: "${solicitud}"
+
+Devuelve estrictamente un objeto JSON con exactamente estos 4 campos:
+- "area_destino": elige solo una opción entre "Registros Académicos", "Tesorería", "Bienestar Universitario", "Decanato" o "Soporte TI".
+- "tipo_tramite": nombre corto del trámite (máximo 5 palabras, ej. "Constancia de estudios", "Reserva de matrícula", "Consulta de pagos").
+- "urgencia": clasifica estrictamente en "Alta", "Media" o "Baja". Usa "Alta" solo si hay plazos inmediatos, problemas críticos de matrícula/notas o becas por vencer.
+- "respuesta": redacta una respuesta institucional breve, cordial y clara (máximo 60 palabras) confirmando la recepción, indicando a qué oficina fue derivada y dando una orientación útil.`;
+
+        const payload = {
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: "application/json" }
+        };
+
+        const opciones = {
+          method: "post",
+          contentType: "application/json",
+          headers: { "x-goog-api-key": API_KEY },
+          payload: JSON.stringify(payload),
+          muteHttpExceptions: true
+        };
+
+        try {
+          // 1. Llamada a Gemini
+          const respuestaHttp = UrlFetchApp.fetch(URL, opciones);
+          const json = JSON.parse(respuestaHttp.getContentText());
+
+          if (json.error) {
+            hoja.getRange(fila, 12).setValue("Error API");
+            Logger.log(`Error API en fila ${fila}: ${json.error.message}`);
+            continue;
+          }
+
+          const textoIA = json.candidates[0].content.parts[0].text;
+          const resultado = JSON.parse(textoIA);
+
+          // 2. Generar Cargo de Recepción en PDF desde la plantilla de Google Docs
+          const copiaDoc = DriveApp.getFileById(ID_PLANTILLA_DOC).makeCopy(`Cargo_${numExpediente}`, carpetaDestino);
+          const doc = DocumentApp.openById(copiaDoc.getId());
+          const body = doc.getBody();
+
+          body.replaceText("{{EXPEDIENTE}}", numExpediente);
+          body.replaceText("{{FECHA}}", fechaTexto);
+          body.replaceText("{{NOMBRE}}", String(nombre));
+          body.replaceText("{{FACULTAD}}", String(facultad));
+          body.replaceText("{{AREA}}", resultado.area_destino);
+          body.replaceText("{{TIPO}}", resultado.tipo_tramite);
+          body.replaceText("{{URGENCIA}}", resultado.urgencia);
+          body.replaceText("{{SOLICITUD}}", String(solicitud));
+          body.replaceText("{{RESPUESTA}}", resultado.respuesta);
+          doc.saveAndClose();
+
+          const pdfBlob = copiaDoc.getAs(MimeType.PDF).setName(`Cargo_${numExpediente}.pdf`);
+          const archivoPdf = carpetaDestino.createFile(pdfBlob);
+          const enlacePdf = archivoPdf.getUrl();
+
+          // Elimina el Google Doc temporal y conserva solo el PDF final
+          copiaDoc.setTrashed(true);
+
+          // 3. Guardar resultados en Google Sheets (Columnas F a L)
+          hoja.getRange(fila, 6, 1, 7).setValues([[
+            numExpediente,
+            resultado.area_destino,
+            resultado.tipo_tramite,
+            resultado.urgencia,
+            resultado.respuesta,
+            enlacePdf,
+            MODO_BORRADOR ? "Borrador creado" : "Procesado y enviado"
+          ]]);
+
+          // 4. Enviar correo al estudiante (o guardar como borrador)
+          if (correo &amp;&amp; String(correo).includes("@")) {
+            const asunto = `[${numExpediente}] Confirmación de trámite - Mesa de Partes Virtual`;
+            const cuerpoCorreo = `Estimado(a) ${nombre},\n\n` +
+              `Hemos registrado su solicitud con el número de expediente ${numExpediente}.\n\n` +
+              `• Oficina derivada: ${resultado.area_destino}\n` +
+              `• Tipo de trámite: ${resultado.tipo_tramite}\n` +
+              `• Prioridad asignada: ${resultado.urgencia}\n\n` +
+              `Orientación preliminar:\n${resultado.respuesta}\n\n` +
+              `Se adjunta su Cargo de Recepción oficial en formato PDF.\n\n` +
+              `Atentamente,\nMesa de Partes Virtual Universitaria`;
+
+            if (MODO_BORRADOR) {
+              GmailApp.createDraft(correo, asunto, cuerpoCorreo, { attachments: [pdfBlob] });
+            } else {
+              GmailApp.sendEmail(correo, asunto, cuerpoCorreo, { attachments: [pdfBlob] });
+            }
+          }
+
+          // 5. Alerta automática al coordinador si la urgencia es Alta
+          if (resultado.urgencia === "Alta" &amp;&amp; CORREO_ALERTA_URGENTE.includes("@")) {
+            GmailApp.sendEmail(
+              CORREO_ALERTA_URGENTE,
+              `🚨 ALERTA URGENTE [${numExpediente}] - ${resultado.area_destino}`,
+              `Se registró una solicitud de prioridad ALTA.\n\n` +
+              `Solicitante: ${nombre} (${facultad})\n` +
+              `Trámite: ${resultado.tipo_tramite}\n` +
+              `Detalle: ${solicitud}\n` +
+              `Cargo PDF: ${enlacePdf}`
+            );
+          }
+
+        } catch (errorFila) {
+          hoja.getRange(fila, 12).setValue("Error");
+          Logger.log(`Error en fila ${fila}: ${errorFila}`);
+        }
+      }
+    }
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu("🎓 Mesa de Partes IA")
+    .addItem("Procesar solicitudes pendientes", "procesarSolicitudesConIA")
+    .addToUi();
+}</code></pre>
+      </div>
+
+      <div class="callout info">
+        <strong>Tip pedagógico para tu taller:</strong> Fíjate en la línea <code>const MODO_BORRADOR = false;</code>. Si la cambias a <code>true</code>, el script no envía el correo directamente sino que lo deja listo en <strong>Gmail → Borradores</strong> con el PDF adjunto. Es ideal para explicar el concepto de <em>supervisión humana (Human-in-the-Loop)</em> en la administración pública y universitaria.
+      </div>
+    </article>
+
+    <!-- PASO 5 -->
+    <article class="step-card" data-step="5">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">5</div>
+          <div>
+            <h2>Autoriza permisos y activa el piloto automático en tiempo real</h2>
+            <small>Para que todo se ejecute solo al instante de enviar el formulario</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>En el editor de Apps Script, asegúrate de que arriba diga <code>procesarSolicitudesConIA</code> y haz clic en <span class="ui-btn">▶ Ejecutar</span> una vez para autorizar los permisos.</li>
+        <li>Haz clic en <span class="ui-btn">Revisar permisos</span> → elige tu cuenta de Google.</li>
+        <li>Si aparece la advertencia <em>"Google no ha verificado esta aplicación"</em>, haz clic en <span class="ui-btn">Configuración avanzada</span> → <span class="ui-btn">Ir a Proyecto sin título (no seguro)</span> → <span class="ui-btn">Permitir</span> (esto autoriza a tu propio script a usar Sheets, Docs, Drive y Gmail).</li>
+        <li>Ahora configuraremos el <strong>disparador en tiempo real</strong>: en el menú lateral izquierdo de Apps Script, haz clic en <span class="ui-btn">⏰ Activadores</span> (ícono de reloj).</li>
+        <li>Haz clic abajo a la derecha en <span class="ui-btn">+ Añadir activador</span> y configúralo exactamente así:
+          <ul class="sublist">
+            <li><strong>Función que se ejecutará:</strong> <code>procesarSolicitudesConIA</code></li>
+            <li><strong>Fuente del evento:</strong> <code>De una hoja de cálculo</code></li>
+            <li><strong>Tipo de evento:</strong> <code>Al enviar formulario</code></li>
+          </ul>
+        </li>
+        <li>Haz clic en <span class="ui-btn">Guardar</span>.</li>
+      </ol>
+    </article>
+
+    <!-- PASO 6 -->
+    <article class="step-card" data-step="6">
+      <div class="step-top">
+        <div class="step-title-group">
+          <div class="step-number">6</div>
+          <div>
+            <h2>Prueba en vivo (Demo del Taller) y más usos de la API gratuita</h2>
+            <small>Comprueba el flujo completo en menos de 15 segundos</small>
+          </div>
+        </div>
+        <label class="check-label">
+          <input type="checkbox" class="step-checkbox" />
+          Marcar listo
+        </label>
+      </div>
+
+      <ol class="instructions">
+        <li>Abre el enlace público de tu <strong>Google Form</strong> (botón <span class="ui-btn">👁 Vista previa</span> o comparte el enlace/QR con los asistentes del taller).</li>
+        <li>Envía una solicitud de prueba usando tu propio correo, por ejemplo: <em>"Buen día, necesito urgentemente mi constancia de estudios firmada para presentar mi postulación a una beca que cierra mañana a las 5 pm."</em></li>
+        <li>Abre tu <strong>Google Sheets</strong> y espera entre 5 y 10 segundos. Verás aparecer automáticamente el <strong>N° de Expediente</strong>, el <strong>Área destino</strong>, la <strong>Urgencia (Alta)</strong>, la <strong>Respuesta</strong> y el <strong>Enlace al PDF</strong>.</li>
+        <li>Revisa tu bandeja de entrada en <strong>Gmail</strong>: tendrás dos correos — el cargo oficial en PDF dirigido al solicitante y la alerta de urgencia alta dirigida al coordinador.</li>
+      </ol>
+
+      <div class="callout success">
+        <strong>¡Felicidades!</strong> Acabas de implementar una Mesa de Partes Virtual inteligente de nivel institucional usando únicamente herramientas gratuitas de Google.
+      </div>
+
+      <div class="callout purple" style="margin-top:20px;">
+        <strong>¿De qué otras maneras puedes usar la API gratuita de Google AI Studio en la universidad?</strong>
+      </div>
+
+      <div class="ideas-grid">
+        <div class="idea-card">
+          <h3>🧾 Lectura de vouchers y DNI (Multimodal)</h3>
+          <p>Agrega un campo de subida de archivo en Google Forms. Apps Script convierte la foto del voucher o PDF a Base64 y Gemini extrae automáticamente el número de operación, banco, fecha y monto para Tesorería.</p>
+        </div>
+        <div class="idea-card">
+          <h3>📥 Asistente automático en Gmail</h3>
+          <p>Un script independiente que revisa cada 15 minutos correos no leídos de una oficina, aplica etiquetas automáticas (<code>Matrícula</code>, <code>Pagos</code>, <code>Urgente</code>) y deja un borrador de respuesta listo.</p>
+        </div>
+        <div class="idea-card">
+          <h3>📑 Redactor de oficios en Google Docs</h3>
+          <p>Crea un menú personalizado en Google Docs para que el personal seleccione un texto informal o un acta de reunión extensa y Gemini genere un oficio formal o una tabla de acuerdos y responsables.</p>
+        </div>
+        <div class="idea-card">
+          <h3>🌐 Orientador web de trámites (Web App)</h3>
+          <p>Publica una micro-página HTML gratuita desde Apps Script que protege tu clave API en el servidor y permite a los estudiantes consultar requisitos del TUPA o reglamentos universitarios 24/7.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- FAQ -->
+    <section class="faq-card">
+      <h2>Solución rápida de problemas comunes</h2>
+
+      <details>
+        <summary>Me apareció "Error API" en la columna Estado</summary>
+        <p>Revisa dos cosas: 1) Que hayas pegado correctamente tu clave <code>AIza...</code> sin borrar las comillas en la línea 2. 2) En Apps Script, haz clic en <strong>Ejecuciones</strong> (menú izquierdo) para leer el mensaje exacto de Google; si indica que el modelo no existe, actualiza la constante <code>MODELO_GEMINI</code> con el nombre vigente en Google AI Studio. Luego borra "Error API" de la celda y ejecuta de nuevo desde el menú <strong>🎓 Mesa de Partes IA</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Me apareció "Error" (sin la palabra API) en la columna Estado</summary>
+        <p>Lo más habitual es que el <code>ID_PLANTILLA_DOC</code> o el <code>ID_CARPETA_PDF</code> esté incompleto o tenga espacios de más. Verifica que hayas copiado solo el código alfanumérico de la URL (sin barras <code>/</code>) y que ambos archivos pertenezcan a la misma cuenta de Google que ejecuta el script.</p>
+      </details>
+
+      <details>
+        <summary>¿Esto tiene algún costo o límite en cuentas gratuitas?</summary>
+        <p>No cuesta dinero ni pide tarjeta de crédito. Como referencia general, las cuentas gratuitas de Gmail permiten enviar alrededor de 100 correos diarios desde Apps Script (en cuentas Google Workspace institucionales el límite suele ser mayor, hasta unos 1,500 diarios), y Google AI Studio ofrece una cuota diaria gratuita amplia para prácticas y oficinas con volumen moderado.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo agregar las reglas o el TUPA real de mi universidad al prompt?</summary>
+        <p>Sí. Solo añade un bloque de texto dentro de la variable <code>prompt</code> en <code>Código.gs</code> con los plazos, costos o requisitos oficiales (por ejemplo: <em>"Constancia de estudios: costo S/ 20, plazo 48 horas hábiles"</em>). Así Gemini orientará al estudiante usando las normas exactas de tu institución.</p>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong style="color:var(--text)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+      <p>Práctica 22 · Mesa de Partes con Forms, Sheets, Docs, Drive, Gmail y Gemini · Material didáctico. La clave API es personal: no la compartas ni la publiques. Relacionadas: <a href="gemini-sheets.html">Práctica 20 · Google Sheets + Gemini</a> y <a href="automatizacion-admin.html">Práctica 21 · Automatización de procedimientos</a>.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // 1. Barra de progreso y guardado local en el navegador
+    const checkboxes = document.querySelectorAll('.step-checkbox');
+    const progressFill = document.getElementById('progress-fill');
+    const progressText = document.getElementById('progress-text');
+    const STORAGE_KEY = 'practica22_mesa_partes_ia_progreso_v1';
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      let completed = 0;
+      const state = [];
+
+      checkboxes.forEach((cb) => {
+        const card = cb.closest('.step-card');
+        if (cb.checked) {
+          completed++;
+          card.classList.add('completed');
+          state.push(true);
+        } else {
+          card.classList.remove('completed');
+          state.push(false);
+        }
+      });
+
+      const percent = Math.round((completed / total) * 100);
+      progressFill.style.width = percent + '%';
+      progressText.textContent = `${completed} de ${total} pasos completados`;
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(saved)) {
+        checkboxes.forEach((cb, i) => {
+          if (saved[i]) cb.checked = true;
+        });
+      }
+    } catch (e) {}
+
+    checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+    updateProgress();
+
+    // 2. Botones de copiado para Prompt Maestro y Código.gs
+    function fallbackCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+
+    document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        const text = el.innerText;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (err) {
+          fallbackCopy(text);
+        }
+        const original = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>
