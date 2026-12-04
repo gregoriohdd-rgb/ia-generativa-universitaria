@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Práctica 22 · Diagrama de actividades · Mesa de Partes con Gemini</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e5e7eb;--pri:#2563eb;--ps:#eff6ff;--ok:#16a34a;--os:#f0fdf4;--pu:#7c3aed;--pus:#f5f3ff;--wa:#d97706;--ws:#fffbeb;--lane:#f8fafc;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:48px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;text-align:center;padding:36px 20px 42px}
+header .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+header h1{font-size:clamp(1.35rem,3.6vw,2rem);max-width:760px;margin:0 auto 10px;line-height:1.25}
+header p{max-width:680px;margin:0 auto;opacity:.93}
+header .author{margin-top:16px;font-weight:800}
+header .author span{display:block;margin-top:4px;font-weight:500;opacity:.9}
+.w{max-width:980px;margin:-22px auto 0;padding:0 16px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 12px}
+.back{display:inline-block;margin:0 0 14px;color:var(--pri);font-weight:700;text-decoration:none}
+.back:hover{text-decoration:underline}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctl button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.ctl .p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ctl .u{margin-left:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:720px;width:100%;height:auto}
+.lh{font:700 12px sans-serif;fill:var(--tx)}
+.nd rect,.nd polygon,.nd circle{fill:var(--card);stroke:var(--mu);stroke-width:1.5;transition:all .3s}
+.nd text{font:11px sans-serif;fill:var(--tx);text-anchor:middle;pointer-events:none}
+.nd.ia rect{stroke:var(--pu)}
+.nd.act rect,.nd.act polygon{fill:var(--ps);stroke:var(--pri);stroke-width:3}
+.nd.ia.act rect{fill:var(--pus);stroke:var(--pu)}
+.nd.act circle.t{fill:var(--pri)}
+.nd.done rect,.nd.done polygon{fill:var(--os);stroke:var(--ok)}
+.nd.done circle.o{stroke:var(--ok)}
+.nd.act{animation:pl 1s infinite}
+@keyframes pl{50%{filter:drop-shadow(0 0 6px var(--pri))}}
+.nd.ia.act{animation-name:pi}@keyframes pi{50%{filter:drop-shadow(0 0 7px var(--pu))}}
+.ed{fill:none;stroke:var(--mu);stroke-width:1.5;opacity:.6}
+.ed.done{stroke:var(--ok);opacity:1;stroke-width:2}
+.lb{font:700 10px sans-serif;fill:var(--wa)}
+.info{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:12px}
+@media(max-width:640px){.info{grid-template-columns:1fr}.ctl .u{margin-left:0}}
+.now{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:86px}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;background:var(--ps);color:var(--pri);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.chip.ia{background:var(--pus);color:var(--pu)}
+.cnt{float:right;color:var(--mu);font-size:.8rem}
+.lg{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:.8rem;color:var(--mu);line-height:1.9}
+footer{text-align:center;margin-top:28px;color:var(--mu);font-size:.88rem}
+footer a{color:var(--pri);font-weight:700}
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+<header>
+  <div class="badge">Práctica 22 · Desarrollo Global · Diagrama de actividades</div>
+  <h1>Diagrama de actividades · Mesa de Partes Virtual con IA</h1>
+  <p>Un token recorre el flujo: quién hace cada acción (calles), qué decide la IA y cómo se bifurca según la urgencia.</p>
+  <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+</header>
+<main class="w">
+<p><a class="back" href="mesa-partes-gemini.html">← Volver al taller de la Práctica 22</a></p>
+<div class="ctl"><button class="p" id="pl" type="button">▶ Iniciar</button><button id="nx" type="button">Paso ▶</button><button id="rs" type="button">↺ Reiniciar</button><button class="u" id="ur" type="button">Urgencia: Alta</button></div>
+<div class="card"><svg id="sv" viewBox="0 0 900 940" role="img" aria-label="Diagrama de actividades de la mesa de partes"></svg></div>
+<div class="info"><div class="now"><span class="cnt" id="cn"></span><span class="chip" id="ch">Listo</span><div id="tx">Pulsa <b>Iniciar</b> para ver el proceso, o <b>Paso</b> para avanzarlo manualmente.</div></div>
+<div class="lg">● Inicio &nbsp; ▭ Acción &nbsp; ◇ Decisión &nbsp; ◉ Fin<br>Morado = trabajo de la IA<br>Verde = ya ejecutado</div></div>
+<footer>
+  <p><strong style="color:var(--tx)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+  <p>Práctica 22 · Diagrama de actividades. Parte del taller <a href="mesa-partes-gemini.html">Mesa de Partes con Gemini</a>.</p>
+</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg",Y0=56;
+const L=["👩‍🎓 Estudiante","📊 Sheets","⚙️ Apps Script","🤖 Gemini IA","📄 Docs + Drive","📧 Gmail"];
+const N={
+S:{l:0,y:0,k:"s",c:"Estudiante",d:"Nodo inicial: el estudiante necesita un trámite."},
+n1:{l:0,y:65,t:"Llena el|formulario",c:"Estudiante",d:"Completa nombre, correo, facultad y describe su solicitud en Google Forms."},
+n2:{l:0,y:130,t:"Envía la|solicitud",c:"Estudiante",d:"Pulsa «Enviar». Desde aquí el estudiante ya no hace nada más."},
+n3:{l:1,y:195,t:"Registra fila|(columnas A–E)",c:"Sheets",d:"Google Forms escribe la respuesta como una fila nueva en la hoja vinculada."},
+n4:{l:2,y:260,t:"Se dispara el|activador",c:"Apps Script",d:"El disparador «Al enviar formulario» ejecuta procesarSolicitudesConIA()."},
+n5:{l:2,y:325,t:"LockService +|N° de expediente",c:"Apps Script",d:"Bloquea ejecuciones simultáneas y genera el N° EXP-2026-0001. Solo procesa filas con Estado vacío."},
+n6:{l:3,y:390,t:"Clasifica y redacta|(JSON)",c:"Gemini IA",ia:1,d:"Gemini recibe la solicitud y devuelve JSON: área destino, tipo de trámite, urgencia y respuesta cordial."},
+n7:{l:4,y:455,t:"Copia plantilla y|reemplaza {{ }}",c:"Docs + Drive",d:"Se duplica la plantilla de Google Docs y se reemplazan las 9 etiquetas con los datos."},
+n8:{l:4,y:520,t:"Exporta PDF|a Drive",c:"Docs + Drive",d:"Genera el Cargo de Recepción en PDF, lo guarda en la carpeta y borra el Doc temporal."},
+n9:{l:1,y:585,t:"Guarda F–L|y Estado",c:"Sheets",d:"Escribe N° expediente, área, trámite, urgencia, respuesta, enlace al PDF y Estado."},
+n10:{l:5,y:650,t:"Envía PDF al|estudiante",c:"Gmail",d:"Correo con el cargo adjunto. Con MODO_BORRADOR=true queda como borrador para revisión humana."},
+d1:{l:5,y:722,k:"d",t:"¿Urgencia|Alta?",c:"Decisión",d:"El script evalúa el campo «urgencia» que devolvió Gemini."},
+n11:{l:5,y:795,t:"Alerta al|coordinador",c:"Gmail",d:"Urgencia Alta: se envía un correo 🚨 al coordinador con el detalle y el enlace al PDF."},
+E:{l:5,y:860,k:"e",c:"Fin",d:"Nodo final: expediente registrado, clasificado, con PDF y notificado."}};
+const ids=Object.keys(N),X=i=>N[i].l*150+75,Yy=i=>N[i].y+Y0;
+const hb=i=>({s:12,e:12,d:24}[N[i].k]||20);
+const edges=[["S","n1"],["n1","n2"],["n2","n3"],["n3","n4"],["n4","n5"],["n5","n6"],["n6","n7"],["n7","n8"],["n8","n9"],["n9","n10"],["n10","d1"],["d1","n11"],["n11","E"],["d1","E"]];
+function path(a,b){if(a=="d1"&&b=="E")return`M ${X(a)+55} ${Yy(a)} H 893 V ${Yy(b)} H ${X(b)+12}`;
+ const sx=X(a),sy=Yy(a)+hb(a),ex=X(b),ey=Yy(b)-hb(b),m=(sy+ey)/2;return sx==ex?`M${sx} ${sy} V${ey}`:`M${sx} ${sy} V${m} H${ex} V${ey}`}
+let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>`;
+L.forEach((n,i)=>{h+=`<rect x="${i*150}" y="0" width="150" height="940" fill="${i%2?"transparent":"var(--lane)"}" stroke="var(--bd)"/><text class="lh" x="${i*150+75}" y="26" text-anchor="middle">${n}</text><line x1="${i*150}" x2="${i*150+150}" y1="40" y2="40" stroke="var(--bd)"/>`});
+edges.forEach(([a,b])=>h+=`<path class="ed" id="e_${a}_${b}" d="${path(a,b)}" marker-end="url(#ar)"/>`);
+h+=`<text class="lb" x="${X("d1")+5}" y="${Yy("d1")+42}">Sí</text><text class="lb" x="868" y="${Yy("d1")+22}">No</text>`;
+ids.forEach(i=>{const n=N[i],x=X(i),y=Yy(i);let s;
+ if(n.k=="s")s=`<circle class="o t" cx="${x}" cy="${y}" r="12" style="fill:var(--tx)"/>`;
+ else if(n.k=="e")s=`<circle class="o" cx="${x}" cy="${y}" r="14"/><circle class="t" cx="${x}" cy="${y}" r="8" style="fill:var(--tx);stroke:none"/>`;
+ else if(n.k=="d")s=`<polygon points="${x},${y-24} ${x+55},${y} ${x},${y+24} ${x-55},${y}"/>`;
+ else s=`<rect x="${x-65}" y="${y-20}" width="130" height="40" rx="10"/>`;
+ if(n.t){const p=n.t.split("|");s+=p.map((t,j)=>`<text x="${x}" y="${y+(p.length==1?4:j*13-2)}">${t}</text>`).join("")}
+ h+=`<g class="nd${n.ia?" ia":""}" id="${i}">${s}</g>`});
+h+=`<circle id="tk" r="8" fill="#7c3aed" stroke="#fff" stroke-width="2" cx="-20" cy="-20" style="filter:drop-shadow(0 0 6px #7c3aed)"/>`;
+$("sv").innerHTML=h;
+
+let alta=true,seq=[],pos=-1,playing=false,busy=false,tok=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const build=()=>{seq=ids.filter(i=>i!="n11"||alta)};
+function move(a,b,t){return new Promise(res=>{const p=$(`e_${a}_${b}`),len=p.getTotalLength(),T=650,t0=performance.now(),k=$("tk");
+ (function f(now){if(t!==tok)return res();const q=Math.min(1,(now-t0)/T),pt=p.getPointAtLength(q*len);k.setAttribute("cx",pt.x);k.setAttribute("cy",pt.y);q<1?requestAnimationFrame(f):res()})(t0)})}
+async function go(){if(busy||pos>=seq.length-1)return;busy=true;const t=tok,i=pos+1,id=seq[i];
+ if(i>0){const a=seq[i-1];$(a).classList.replace("act","done");await move(a,id,t);if(t!==tok){busy=false;return}$(`e_${a}_${id}`).classList.add("done")}
+ pos=i;const n=N[id];$(id).classList.add("act");$("ch").textContent=n.c;$("ch").className="chip"+(n.ia?" ia":"");
+ $("tx").textContent=id=="d1"?n.d+(alta?" → Sí: es Alta.":" → No: es Media/Baja."):n.d;$("cn").textContent=`Paso ${i+1} de ${seq.length}`;
+ if(id=="E"){$(id).classList.replace("act","done");playing=false;$("pl").textContent="▶ Repetir"}
+ busy=false}
+async function loop(){const t=tok;while(playing&&t===tok&&pos<seq.length-1){await go();await sleep(1300);}}
+function reset(){tok++;busy=false;playing=false;pos=-1;build();document.querySelectorAll(".nd").forEach(e=>e.setAttribute("class",e.getAttribute("class").replace(/ ?(act|done)/g,"")));
+ document.querySelectorAll(".ed").forEach(e=>e.classList.remove("done"));$("tk").setAttribute("cx",-20);$("pl").textContent="▶ Iniciar";$("cn").textContent="";$("ch").textContent="Listo";$("ch").className="chip";$("tx").innerHTML="Pulsa <b>Iniciar</b> para ver el proceso, o <b>Paso</b> para avanzarlo manualmente."}
+$("pl").onclick=()=>{if(pos>=seq.length-1)reset();playing=!playing;$("pl").textContent=playing?"⏸ Pausar":"▶ Reanudar";if(playing)loop()};
+$("nx").onclick=()=>{playing=false;$("pl").textContent="▶ Reanudar";if(pos>=seq.length-1)reset();go()};
+$("rs").onclick=reset;
+$("ur").onclick=()=>{alta=!alta;$("ur").textContent="Urgencia: "+(alta?"Alta":"Baja");reset()};
+reset();
+</script>
+</body>
+</html>
