@@ -63,6 +63,7 @@ h1{font:700 clamp(30px,6vw,44px)/1.1 "Trebuchet MS",system-ui,sans-serif;margin:
 <div class="panel-actions">
 <a class="go" id="pg" href="gestion.html">Entrar a la práctica</a>
 <a class="go-sec" id="pex" href="#" hidden>Ver material</a>
+<a class="go-sec" id="pex2" href="#" hidden>Ver ejemplo</a>
 <a class="go-sec" id="pdl" href="#" download hidden>Descargar plantilla</a>
 </div>
 </div>
@@ -142,8 +143,8 @@ steps:["Activá el acceso remoto en Configuración de QwenWork en tu PC.","Ingre
 steps:["Consigue gratis tu clave de API en Google AI Studio (sin tarjeta).","Prepara la hoja de Google Sheets con las columnas de solicitud, urgencia y respuesta.","Pega el Apps Script, reemplaza PEGA_AQUI_TU_CLAVE y autoriza UrlFetchApp.","Prueba con solicitudes ficticias, marca tu progreso y ajusta el tono del asistente."]},
 {id:"automatizacion-admin",k:"Práctica 21",t:"Automatización de Procedimientos",d:"Guía de referencia: herramientas gratis/freemium/pago (Apps Script, Make, n8n, Power Automate, Gemini) y 4 flujos reales para oficina e institución.",href:"automatizacion-admin.html",
 steps:["Entendé las 4 piezas de una automatización: disparador, conector, cerebro (IA) y salida.","Explorá el catálogo filtrable de herramientas y su costo (gratis, freemium o pago).","Revisá los 4 flujos reales listos para replicar (solicitudes, facturas, constancias, etc.).","Elegí una herramienta según tu perfil y aplicá las reglas de oro (humano en el bucle y datos sensibles)."]},
-{id:"mesa-partes",k:"Práctica 22",t:"Mesa de Partes con Gemini",d:"Taller de punta a punta con APIs gratuitas: Google Forms, Sheets, Gemini, un cargo PDF en Drive, la respuesta por Gmail y el diagrama de actividades animado.",href:"mesa-partes-gemini.html",extra:"diagrama-mesa-partes.html",extraLabel:"Ver diagrama de actividades",
-steps:["Recorre el diagrama de actividades: calles del estudiante, Sheets, Apps Script, Gemini, Docs y Gmail.","Consigue tu clave personal en Google AI Studio (sin tarjeta y sin compartirla en el taller).","Crea el formulario, vincula la hoja y deja las columnas de salida para el script.","Arma la plantilla de Google Docs del cargo y la carpeta de Drive para los PDF.","Pega el Código.gs, reemplaza la clave, los dos ID y el correo de alerta, y guarda.","Autoriza permisos y activa el disparador Al enviar formulario.","Envía una solicitud de prueba y comprueba expediente, PDF y correos."]}
+{id:"mesa-partes",k:"Práctica 22",t:"Mesa de Partes con Gemini",d:"Taller de punta a punta con APIs gratuitas: Google Forms, Sheets, Gemini, un cargo PDF en Drive, la respuesta por Gmail, el diagrama de actividades y el ejemplo TUPA de constancia de egresado.",href:"mesa-partes-gemini.html",extra:"diagrama-mesa-partes.html",extraLabel:"Ver diagrama de actividades",extra2:"tupa-constancia-egresado.html",extra2Label:"Ejemplo TUPA: constancia de egresado",
+steps:["Recorre el diagrama de actividades y compara el trámite TUPA de constancia de egresado hoy y con la propuesta de IA.","Consigue tu clave personal en Google AI Studio (sin tarjeta y sin compartirla en el taller).","Crea el formulario, vincula la hoja y deja las columnas de salida para el script.","Arma la plantilla de Google Docs del cargo y la carpeta de Drive para los PDF.","Pega el Código.gs, reemplaza la clave, los dos ID y el correo de alerta, y guarda.","Autoriza permisos y activa el disparador Al enviar formulario.","Envía una solicitud de prueba y comprueba expediente, PDF y correos."]}
 ];
 var box=document.getElementById("mods"),panel=document.getElementById("panel"),cur=null;
 mods.forEach(function(m){
@@ -163,6 +164,8 @@ go.href=m.href;
 go.textContent="Entrar a "+m.t;
 var pex=document.getElementById("pex");
 if(m.extra){pex.href=m.extra;pex.textContent=m.extraLabel||"Ver material";pex.hidden=false;}else{pex.hidden=true;}
+var pex2=document.getElementById("pex2");
+if(m.extra2){pex2.href=m.extra2;pex2.textContent=m.extra2Label||"Ver ejemplo";pex2.hidden=false;}else{pex2.hidden=true;}
 var pdl=document.getElementById("pdl");
 if(m.dl){pdl.href=m.dl;pdl.textContent=m.dlLabel||"Descargar plantilla";pdl.hidden=false;}else{pdl.hidden=true;}
 panel.hidden=false;

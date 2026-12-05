@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Práctica 22 · TUPA UNI · Constancia de Egresado · Hoy vs. con IA</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1f2937;--mu:#6b7280;--bd:#e5e7eb;--pri:#2563eb;--ps:#eff6ff;--ok:#16a34a;--os:#f0fdf4;--pu:#7c3aed;--pus:#f5f3ff;--wa:#d97706;--ws:#fffbeb;--lane:#f8fafc;--rd:#dc2626;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:48px}
+header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;text-align:center;padding:36px 20px 42px}
+header .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:14px}
+header h1{font-size:clamp(1.35rem,3.6vw,2rem);max-width:820px;margin:0 auto 10px;line-height:1.25}
+header p{max-width:720px;margin:0 auto;opacity:.93}
+header .author{margin-top:16px;font-weight:800}
+header .author span{display:block;margin-top:4px;font-weight:500;opacity:.9}
+.w{max-width:980px;margin:-22px auto 0;padding:0 16px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 12px}
+.back{display:inline-block;margin:0 0 14px;color:var(--pri);font-weight:700;text-decoration:none}
+.back:hover{text-decoration:underline}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.facts span{background:var(--ws);border:1px solid var(--wa);color:var(--tx);border-radius:999px;padding:3px 10px;font-size:.78rem}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctl button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;font-size:.9rem;cursor:pointer;font-family:inherit}
+.ctl .m.on{background:var(--pri);color:#fff;border-color:var(--pri);font-weight:700}
+.ctl .m.ia.on{background:var(--pu);border-color:var(--pu)}
+.ctl .p{border-color:var(--ok);color:var(--ok);font-weight:700}
+.ctl .u{margin-left:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px;overflow-x:auto}
+svg{display:block;min-width:720px;width:100%;height:auto}
+.lh{font:700 12px sans-serif;fill:var(--tx)}
+.nd rect,.nd polygon,.nd circle.o{fill:var(--card);stroke:var(--mu);stroke-width:1.5;transition:all .3s}
+.nd text{font:11px sans-serif;fill:var(--tx);text-anchor:middle;pointer-events:none}
+.nd.ia rect,.nd.ia polygon{stroke:var(--pu)}
+.nd.act rect,.nd.act polygon{fill:var(--ps);stroke:var(--pri);stroke-width:3}
+.nd.ia.act rect,.nd.ia.act polygon{fill:var(--pus);stroke:var(--pu)}
+.nd.done rect,.nd.done polygon{fill:var(--os);stroke:var(--ok)}
+.nd.act{animation:pl 1s infinite}@keyframes pl{50%{filter:drop-shadow(0 0 6px var(--pri))}}
+.nd.ia.act{animation-name:pi}@keyframes pi{50%{filter:drop-shadow(0 0 7px var(--pu))}}
+.ed{fill:none;stroke:var(--mu);stroke-width:1.5;opacity:.6}
+.ed.lp{stroke:var(--rd);stroke-dasharray:5 4;opacity:.8}
+.ed.done{stroke:var(--ok);opacity:1;stroke-width:2}
+.lb{font:700 10px sans-serif;fill:var(--wa)}.lb.r{fill:var(--rd)}
+.info{margin-top:12px}
+.now{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;min-height:86px}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;background:var(--ps);color:var(--pri);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.chip.ia{background:var(--pus);color:var(--pu)}
+.cnt{float:right;color:var(--mu);font-size:.8rem}
+.cmp{width:100%;border-collapse:collapse;margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;font-size:.84rem}
+.cmp th,.cmp td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.cmp th{background:var(--lane);font-size:.78rem}.cmp th.a{color:var(--rd)}.cmp th.b{color:var(--pu)}
+.cmp td:first-child{font-weight:700;white-space:nowrap}
+.cmp td:nth-child(3){background:var(--pus)}
+.nt{font-size:.78rem;color:var(--mu);margin-top:10px}
+footer{text-align:center;margin-top:28px;color:var(--mu);font-size:.88rem}
+footer a{color:var(--pri);font-weight:700}
+@media(max-width:640px){.ctl .u{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="site-nav-root"></div>
+<script src="site-nav.js"></script>
+<header>
+  <div class="badge">Práctica 22 · Desarrollo Global · Ejemplo de automatización</div>
+  <h1>Constancia de Egresado · UNI — del trámite actual al trámite con IA</h1>
+  <p>Diagrama de actividades animado. Procedimiento PA5400BEB7 del TUPA UNI 2024 (R.R. N° 3698-2024-UNI, pág. 43).</p>
+  <p class="author">ING. GREGORIO BAUTISTA OBLITAS<br><span>Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</span></p>
+</header>
+<main class="w">
+<p><a class="back" href="mesa-partes-gemini.html">← Volver al taller de la Práctica 22</a></p>
+<div class="facts"><span>S/ 80.00</span><span>30 días hábiles</span><span>Solo presencial · ORCE</span><span>L–V 08:00–13:00 y 14:00–15:30</span><span>Aprobación automática</span></div>
+<div class="ctl"><button class="m on" id="m1" type="button">Hoy (según TUPA)</button><button class="m ia" id="m2" type="button">Con IA (propuesta)</button><button class="p" id="pl" type="button">▶ Iniciar</button><button id="nx" type="button">Paso ▶</button><button id="rs" type="button">↺</button><button class="u" id="ur" type="button" style="display:none">Caso: Normal</button></div>
+<div class="card"><svg id="sv" viewBox="0 0 900 770" role="img" aria-label="Diagrama de actividades de la constancia de egresado"></svg></div>
+<div class="info"><div class="now"><span class="cnt" id="cn"></span><span class="chip" id="ch">Listo</span><div id="tx"></div></div></div>
+<table class="cmp"><tr><th></th><th class="a">Hoy (TUPA)</th><th class="b">Con IA (propuesta)</th></tr>
+<tr><td>Canal</td><td>Solo presencial</td><td>Portal web / chat, 24/7</td></tr>
+<tr><td>Requisitos</td><td>Revisión manual en ventanilla; si falta algo, hay que volver</td><td>IA valida foto y voucher en segundos y dice qué corregir</td></tr>
+<tr><td>Créditos 100%</td><td>Verificación manual en DIRCE</td><td>Regla automática en el sistema académico; humano solo en alertas</td></tr>
+<tr><td>Entrega</td><td>Recoger en persona</td><td>PDF con firma digital y QR de verificación</td></tr>
+<tr><td>Plazo</td><td>Hasta 30 días hábiles</td><td>Meta propuesta: 1–3 días hábiles (por validar)</td></tr></table>
+<p class="nt">Nota: el TUPA define requisitos, pago, plazo y canal; los pasos internos de ORCE y DIRCE están modelados como supuesto. La versión con IA es una propuesta: requeriría actualizar el TUPA/directiva para habilitar el canal digital, integrar el sistema académico y cumplir la Ley 29733 de protección de datos personales.</p>
+<footer>
+  <p><strong style="color:var(--tx)">ING. GREGORIO BAUTISTA OBLITAS</strong> · Maestro en Inteligencia Artificial · DESARROLLO GLOBAL — Escuela de Gestión Pública</p>
+  <p>Práctica 22 · Ejemplo de automatización del TUPA. Parte del taller <a href="mesa-partes-gemini.html">Mesa de Partes con Gemini</a>. También: <a href="diagrama-mesa-partes.html">diagrama de actividades</a>.</p>
+</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),W=225,Y0=56;
+const M={
+asis:{lanes:["👩‍🎓 Egresado","🏦 Caja / Banco","🗂️ Trámite Documentario","🏛️ DIRCE"],
+n:{S:{l:0,y:0,k:"s",c:"Egresado",d:"Un egresado necesita su constancia de egresado."},
+a1:{l:0,y:62,t:"Descarga el formato|de solicitud",c:"Egresado",d:"Descarga el formato PDF de solicitud (SUT) y lo completa, dirigido al Rector."},
+a2:{l:1,y:124,t:"Paga S/ 80|(caja o banco)",c:"Caja / Banco",d:"Paga en Caja UNI o agencia bancaria (BCP, Scotiabank, Niubiz) con una orden de pago generada por su facultad."},
+a3:{l:0,y:190,t:"Reúne solicitud, foto|y comprobante",c:"Egresado",d:"Junta la solicitud, 1 foto carné a color (fondo blanco, sin lentes) y el comprobante de pago."},
+a4:{l:2,y:252,t:"Entrega en|ventanilla",c:"Trámite Documentario",d:"Debe ir en persona a la ORCE (Pabellón Central, 2.º piso) en el horario de L–V. No existe canal virtual."},
+d1:{l:2,y:322,k:"d",t:"¿Requisitos|completos?",c:"Decisión",d:"El personal revisa a mano. Si falta algo, el trámite vuelve al egresado (flecha roja) y debe regresar otro día."},
+a5:{l:2,y:392,t:"Registra y deriva|a DIRCE",c:"Trámite Documentario",d:"Registra el expediente y lo deriva a la Dirección de Registro Central y Estadística."},
+a6:{l:3,y:458,t:"Verifica 100% de|créditos (manual)",c:"DIRCE",d:"Comprueba que aprobó todos los créditos de su plan de estudios. Paso interno modelado."},
+a7:{l:3,y:524,t:"Emite y firma|la constancia",c:"DIRCE",d:"Emite la constancia en papel. El plazo de atención es de hasta 30 días hábiles."},
+a8:{l:0,y:592,t:"Recoge la constancia|en persona",c:"Egresado",d:"El egresado vuelve a la universidad a recoger el documento."},
+E:{l:0,y:660,k:"e",c:"Fin",d:"Constancia entregada. Todo el flujo dependió de desplazamientos y revisiones manuales."}},
+e:[["S","a1"],["a1","a2"],["a2","a3"],["a3","a4"],["a4","d1"],["d1","a5"],["a5","a6"],["a6","a7"],["a7","a8"],["a8","E"],["d1","a3","lp"]],
+lb:[["Sí",282,"d1",0,34],["No: falta algo",160,"d1",-6,0,"r"]]},
+tobe:{lanes:["👩‍🎓 Egresado","🤖 Asistente IA","⚙️ Sistemas UNI","🏛️ DIRCE (humano)"],
+n:{S:{l:0,y:0,k:"s",c:"Egresado",d:"El egresado necesita su constancia."},
+b1:{l:0,y:62,t:"Solicita en portal|web o chat",c:"Egresado",d:"Inicia desde el celular, 24/7. El formulario se pre-llena con sus datos académicos."},
+b2:{l:0,y:124,t:"Sube foto y|voucher",c:"Egresado",d:"Sube su foto carné y la foto del comprobante de pago de S/ 80."},
+b3:{l:1,y:190,ia:1,t:"IA valida foto y|lee voucher (OCR)",c:"Asistente IA",d:"Visión por computadora revisa la foto (fondo blanco, sin lentes, formal) y OCR extrae monto, fecha y N° de operación."},
+d1:{l:1,y:258,k:"d",ia:1,t:"¿Documentos|válidos?",c:"Asistente IA",d:"Si algo no cumple, la IA le indica al instante qué corregir (flecha roja) y el egresado lo vuelve a subir, sin viajar."},
+b4:{l:2,y:326,t:"Valida pago y|créditos 100%",c:"Sistemas UNI",d:"Concilia el pago con Tesorería y consulta el sistema académico con reglas automáticas, sin digitación."},
+b6:{l:1,y:392,ia:1,t:"IA puntúa|inconsistencias",c:"Asistente IA",d:"Detecta nombres distintos, pagos duplicados o créditos al límite para decidir si se necesita un ojo humano."},
+d2:{l:2,y:462,k:"d",t:"¿Requiere|revisión?",c:"Decisión",d:"Si el riesgo es bajo, sigue automático; si hay alerta, pasa a un funcionario."},
+b7:{l:3,y:462,t:"Revisa y aprueba|(1 clic)",c:"DIRCE",d:"Solo en casos con alerta: un funcionario revisa y aprueba. Supervisión humana (Human-in-the-Loop)."},
+b5:{l:2,y:536,t:"Genera PDF con firma|digital y QR",c:"Sistemas UNI",d:"Emite la constancia en PDF con firma digital y código QR de verificación."},
+b8:{l:0,y:604,t:"Recibe constancia|por correo / WhatsApp",c:"Egresado",d:"Descarga el PDF sin ir a la universidad. Terceros pueden verificar su autenticidad escaneando el QR."},
+E:{l:0,y:668,k:"e",c:"Fin",d:"Constancia entregada de forma digital, sin colas ni desplazamientos."}},
+e:[["S","b1"],["b1","b2"],["b2","b3"],["b3","d1"],["d1","b4"],["b4","b6"],["b6","d2"],["d2","b7","h"],["b7","b5"],["d2","b5"],["b5","b8"],["b8","E"],["d1","b2","lp"]],
+lb:[["Sí",337,"d1",5,40],["No: corrige",160,"d1",-6,0,"r"],["Sí",642,"d2",0,-6],["No",562,"d2",6,40]]}};
+let mode="asis",N,D,seq=[],pos=-1,playing=false,busy=false,tok=0,alta=false;
+const X=i=>N[i].l*W+W/2,Y=i=>N[i].y+Y0,hb=i=>({s:12,e:14,d:24}[N[i].k]||20),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function path(a,b,c){if(c=="lp")return`M${X(a)-70} ${Y(a)} H152 V${Y(b)+20}`;if(c=="h")return`M${X(a)+70} ${Y(a)} H${X(b)-75}`;
+ const sx=X(a),sy=Y(a)+hb(a),ex=X(b),ey=Y(b)-hb(b),m=(sy+ey)/2;return sx==ex?`M${sx} ${sy} V${ey}`:`M${sx} ${sy} V${m} H${ex} V${ey}`}
+function load(m){tok++;mode=m;D=M[m];N=D.n;busy=playing=false;pos=-1;
+ seq=Object.keys(N).filter(i=>i!="b7"||alta);
+ let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>`;
+ D.lanes.forEach((n,i)=>h+=`<rect x="${i*W}" y="0" width="${W}" height="770" fill="${i%2?"transparent":"var(--lane)"}" stroke="var(--bd)"/><text class="lh" x="${i*W+W/2}" y="26" text-anchor="middle" ${m=="tobe"&&i==1?'style="fill:var(--pu)"':""}>${n}</text><line x1="${i*W}" x2="${i*W+W}" y1="40" y2="40" stroke="var(--bd)"/>`);
+ D.e.forEach(([a,b,c])=>h+=`<path class="ed ${c=="lp"?"lp":""}" id="e_${a}_${b}" d="${path(a,b,c)}" marker-end="url(#ar)"/>`);
+ D.lb.forEach(([t,x,id,dx,dy,c])=>h+=`<text class="lb ${c||""}" x="${x+dx}" y="${Y(id)+dy+(dy==0?4:0)}" ${dy==0&&dx<0?'text-anchor="end"':""}>${t}</text>`);
+ Object.keys(N).forEach(i=>{const n=N[i],x=X(i),y=Y(i);let s;
+  if(n.k=="s")s=`<circle class="o" cx="${x}" cy="${y}" r="12" style="fill:var(--tx)"/>`;
+  else if(n.k=="e")s=`<circle class="o" cx="${x}" cy="${y}" r="14"/><circle cx="${x}" cy="${y}" r="8" style="fill:var(--tx);stroke:none"/>`;
+  else if(n.k=="d")s=`<polygon points="${x},${y-24} ${x+70},${y} ${x},${y+24} ${x-70},${y}"/>`;
+  else s=`<rect x="${x-75}" y="${y-20}" width="150" height="40" rx="10"/>`;
+  if(n.t){const p=n.t.split("|");s+=p.map((t,j)=>`<text x="${x}" y="${y+(p.length==1?4:j*13-2)}">${t}</text>`).join("")}
+  h+=`<g class="nd${n.ia?" ia":""}" id="${i}">${s}</g>`});
+ h+=`<circle id="tk" r="8" fill="#7c3aed" stroke="#fff" stroke-width="2" cx="-20" cy="-20" style="filter:drop-shadow(0 0 6px #7c3aed)"/>`;
+ $("sv").innerHTML=h;$("m1").classList.toggle("on",m=="asis");$("m2").classList.toggle("on",m=="tobe");$("ur").style.display=m=="tobe"?"":"none";
+ $("pl").textContent="▶ Iniciar";$("cn").textContent="";$("ch").textContent="Listo";$("ch").className="chip";
+ $("tx").innerHTML=m=="asis"?"<b>Proceso actual:</b> pulsa <b>Iniciar</b> para seguir al egresado por el trámite presencial.":"<b>Proceso propuesto:</b> el mismo trámite, automatizado con IA y con supervisión humana solo cuando hace falta."}
+function move(a,b,t){return new Promise(res=>{const p=$(`e_${a}_${b}`),L=p.getTotalLength(),t0=performance.now(),k=$("tk");
+ (function f(n){if(t!==tok)return res();const q=Math.min(1,(n-t0)/650),pt=p.getPointAtLength(q*L);k.setAttribute("cx",pt.x);k.setAttribute("cy",pt.y);q<1?requestAnimationFrame(f):res()})(t0)})}
+async function go(){if(busy||pos>=seq.length-1)return;busy=true;const t=tok,i=pos+1,id=seq[i];
+ if(i>0){const a=seq[i-1];$(a).classList.replace("act","done");await move(a,id,t);if(t!==tok){busy=false;return}$(`e_${a}_${id}`).classList.add("done")}
+ pos=i;const n=N[id];$(id).classList.add("act");$("ch").textContent=n.c;$("ch").className="chip"+(n.ia?" ia":"");$("tx").textContent=n.d;$("cn").textContent=`Paso ${i+1} de ${seq.length}`;
+ if(id=="E"){$(id).classList.replace("act","done");playing=false;$("pl").textContent="▶ Repetir"}busy=false}
+async function loop(){const t=tok;while(playing&&t===tok&&pos<seq.length-1){await go();await sleep(1700)}}
+$("pl").onclick=()=>{if(pos>=seq.length-1)load(mode);playing=!playing;$("pl").textContent=playing?"⏸ Pausar":"▶ Reanudar";if(playing)loop()};
+$("nx").onclick=()=>{playing=false;$("pl").textContent="▶ Reanudar";if(pos>=seq.length-1)load(mode);go()};
+$("rs").onclick=()=>load(mode);$("m1").onclick=()=>load("asis");$("m2").onclick=()=>load("tobe");
+$("ur").onclick=()=>{alta=!alta;$("ur").textContent="Caso: "+(alta?"Con alerta":"Normal");load(mode)};
+load("asis");
+</script>
+</body>
+</html>
